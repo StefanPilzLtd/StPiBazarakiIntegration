@@ -21,6 +21,15 @@
 Προβλέπεται δωρεάν βασική επέκταση και προαιρετικές συνδρομές αποκλειστικά μέσω Shopware IAP. Οι εξωτερικές χρεώσεις Bazaraki θα περιγράφονται χωριστά μετά την επιβεβαίωση. Αναπτύσσουμε επίσης ανεξάρτητες διασυνδέσεις Skroutz και BestPrice, χωρίς ισχυρισμό πιστοποίησης από τους φορείς τους.
 
 Με εκτίμηση,
-Stefan Pilz Ltd
-Κύπρος
-https://stefanpilz.ltd
+Stefan Pilz
+STEFAN PILZ LTD
+Τηλ.: +357 94 05 64 24
+E-Mail: contact@stefanpilz.ltd
+Web: https://stefanpilz.ltd/el/
+
+Makedonias 11, House 19
+8270 Tremithousa
+Cyprus
+
+VAT ID: 10427994K
+Reg. No.: HE 427994

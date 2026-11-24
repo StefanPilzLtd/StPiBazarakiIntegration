@@ -1,0 +1,36 @@
+{
+  "target": "https://pro.bazaraki.com/",
+  "language": "en",
+  "messageSha256": "477c2fc6b78b602fe2af45b3d987b4b15ec358197476d8d8303e30b63e01e777",
+  "manufacturerApproved": true,
+  "updatedFooterProvidedByManufacturer": true,
+  "contact": {
+    "name": "Stefan Pilz",
+    "email": "contact@stefanpilz.ltd",
+    "phone": "+35794056424"
+  },
+  "sent": true,
+  "submissionConfirmed": true,
+  "postRequests": [
+    {
+      "origin": "https://forms.tildaapi.one",
+      "path": "/procces/",
+      "method": "POST"
+    }
+  ],
+  "startedAtUtc": "2026-11-24T20:32:32.622Z",
+  "state": "form success notice confirmed",
+  "serverResponses": [
+    {
+      "origin": "https://forms.tildaapi.one",
+      "path": "/procces/",
+      "status": 200,
+      "message": "OK"
+    }
+  ],
+  "successNotice": "Thank you! Data submitted successfully Done",
+  "completedAtUtc": "2026-11-24T20:32:33.776Z",
+  "formErrors": [],
+  "scope": "Public Bazaraki Pro contact-form acknowledgement only. No recipient inbox delivery, reply, account creation, XML access, partnership approval or directory activation verified.",
+  "requestFile": "docs/partner/bazaraki/request.en.md"
+}

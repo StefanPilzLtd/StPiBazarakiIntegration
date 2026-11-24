@@ -7,12 +7,12 @@ Stand: 24.11.2026. Der Auftrag ist **nicht vollständig abgeschlossen** und die 
 | 1 | Projektziel | Teilweise | Lokale Erweiterung implementiert; kein vollständig validierter Bazaraki-Produktivbetrieb. |
 | 2 | Hersteller und Projektidentität | Vorbereitet | Eigenständiger Namespace und Hersteller-Metadaten; keine Zertifizierungsbehauptung. |
 | 3 | Bestehende Shopware-Integrationen berücksichtigen | Recherchiert | Nachbarprojekte nur gelesen, nicht verändert; gemeinsame Positionierung dokumentiert. |
-| 4 | Registrierung bei Bazaraki Pro und Technologiepartnerschaft | Blockiert | Partneranfrage EN/EL vorbereitet. Versandfreigabe durch automatische Prüfung abgelehnt; explizite Zustimmung steht aus. Keine Registrierung oder Partnerschaft. |
-| 5 | Entwicklerzugang und technische Anfrage | Blockiert | Technischer Fragenkatalog vollständig vorbereitet; kein Entwicklerzugang. |
+| 4 | Registrierung bei Bazaraki Pro und Technologiepartnerschaft | Blockiert | Englische Partner-/Entwickleranfrage nach ausdrücklicher Freigabe einmal über das Pro-Formular eingereicht; HTTP 200 und sichtbare Bestätigung. Betreiberantwort, tatsächliche Registrierung und Partnerschaft fehlen. |
+| 5 | Entwicklerzugang und technische Anfrage | Blockiert | Technischer Fragenkatalog eingereicht; Antwort ausstehend und kein Entwicklerzugang. |
 | 6 | Schnittstellenrecherche | Recherchiert | Offizielle XML-Hinweise bestätigt; kompletter Transport und weitere APIs nicht bestätigt. docs/api/capabilities.md. |
 | 7 | Nutzungsbedingungen und Anzeigenregeln | Teilweise getestet | Dokumentierte Regeln lokal geprüft; Besitz, Bildinhalt und individuelle Pro-Verträge bleiben Händler-/Betreiberprüfung. |
 | 8 | Wettbewerbsanalyse | Recherchiert | Primärquellenbasierter begrenzter Marktvergleich; keine unbelegte Alleinstellungsbehauptung. |
-| 9 | GitHub-Repository | Teilweise / Zugriff fehlt | Eigenständiges lokales Git. Privates Remote-Repository, Branchschutz und Remote-CI benötigen Hersteller-Authentifizierung. |
+| 9 | GitHub-Repository | Teilweise / Zugriff fehlt | Eigenständiges lokales Git. Hersteller wählte privates Repository plus App-Zugriff; die verbundene App erhält für das Ziel weiterhin 404. Privates Remote, Branchschutz und Remote-CI fehlen. |
 | 10 | Shopware-Kompatibilität | Teilweise getestet | Nur Shopware 6.7.16.1 / PHP 8.4.19 lokal geprüft; keine größere Kompatibilitätsmatrix behauptet. |
 | 11 | Shopware-Store-Anforderungen | Teilweise | Öffentliche Store-Anforderungen geprüft und CLI validiert; authentifizierte Account- und manuelle QA fehlen. |
 | 12 | Geschäftsmodell: dauerhaft kostenlose Basisversion | Implementiert, extern gesperrt | Basic ohne Produktlimit, notwendige Validierung und Sicherheit gratis. Produktionsfähiger Gratisfeed erst mit vollständigem bestätigtem Transport. |
@@ -73,7 +73,7 @@ Stand: 24.11.2026. Der Auftrag ist **nicht vollständig abgeschlossen** und die 
 
 ## Freigabereihenfolge
 
-1. Zustimmung zum vorbereiteten Kontakt und Betreiberantwort mit vollständigem XML-Vertrag, Berechtigungen, Taxonomierechten und Testverfahren erhalten.
+1. Betreiberantwort auf die eingereichte Anfrage mit vollständigem XML-Vertrag, Berechtigungen, Taxonomierechten und Testverfahren erhalten. Keine erneute automatische Sendung.
 2. Transport und bestätigte Import-/Update-/Entfernungssemantik implementieren. Externe Schnittstellen erweitern nur bei offizieller Autorisierung.
 3. Noch offene lokale Funktionen, UI-Flows, Regelprioritäten und vollständige Integration-/Lifecycle-/Regressionsmatrix abschließen. Abdeckungsziel erreichen.
 4. Hersteller-GitHub und Shopware-Account anbinden; privates Remote, Branchschutz, echte CI, registrierte IAP-Tarife und offizielle Wildcard testen.

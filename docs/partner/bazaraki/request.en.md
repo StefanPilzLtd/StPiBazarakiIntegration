@@ -19,6 +19,15 @@ Please also confirm trademark/product-name rules, permissible logo assets, comme
 The extension is intended as a standalone free Basic Shopware plugin with optional subscriptions handled exclusively by Shopware IAP. Bazaraki account fees are separate and will be transparently described after confirmation. We are also developing independent Skroutz and BestPrice integrations; none is represented as an operator-certified integration.
 
 Kind regards,
-Stefan Pilz Ltd
+Stefan Pilz
+STEFAN PILZ LTD
+Tel.: +357 94 05 64 24
+E-Mail: contact@stefanpilz.ltd
+Web: https://stefanpilz.ltd
+
+Makedonias 11, House 19
+8270 Tremithousa
 Cyprus
-https://stefanpilz.ltd
+
+VAT ID: 10427994K
+Reg. No.: HE 427994

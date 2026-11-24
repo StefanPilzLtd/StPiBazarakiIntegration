@@ -1,0 +1,10 @@
+{
+  "repository": "StefanPilzLtd/StPiBazarakiIntegration",
+  "checkedAtUtc": "2026-11-24T20:34:14.396025+00:00",
+  "connectedAppGetRepoHttpStatus": 404,
+  "interpretation": "Repository missing or not accessible to this App; existence and private visibility not verified",
+  "manufacturerChosenMethod": "Create private repository and grant GitHub App access",
+  "repositoryCreationExposedByApp": false,
+  "remoteSourceUploaded": false,
+  "remoteSettingsModified": false
+}
