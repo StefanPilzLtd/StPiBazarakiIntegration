@@ -5,8 +5,8 @@
     <template #content>
         <sw-card-view>
             <mt-banner variant="warning">{{ t('contractNotice') }}</mt-banner>
-            <sw-tabs :default-item="tab" @new-item-active="tab = $event">
-                <sw-tabs-item v-for="item in ['overview','setup','mappings','listings','tools','plans','help']" :key="item" :name="item" :active="tab === item" @click="tab = item">{{ t(item) }}</sw-tabs-item>
+            <sw-tabs :default-item="tab">
+                <sw-tabs-item v-for="item in availableTabs" :key="item" :name="item" :active="tab === item" @click="tab = item">{{ t(item) }}</sw-tabs-item>
             </sw-tabs>
             <mt-card v-if="tab === 'overview'" :title="t('overview')" :is-loading="busy">
                 <p>{{ t('localOnly') }}</p>
@@ -71,21 +71,22 @@
                     <mt-text-field v-else :model-value="mapping.attributes[field.key]?.value" :label="`${field.label}${field.required ? ' *' : ''}`" @update:model-value="setAttribute(field.key,$event)" />
                 </div>
                 <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId || !mapping.shopwareCategoryId || !mapping.bazarakiCategory || !acl.can('stpi_bazaraki.mapping')" @click="save('mapping',mapping)">{{ t('save') }}</mt-button><mt-button @click="newMapping">{{ t('new') }}</mt-button></div>
-                <ul><li v-for="row in mappings.filter(x => x.feedId === feedId)" :key="row.id"><mt-button variant="secondary" @click="editMapping(row)">{{ taxonomy.categories[row.bazarakiCategory]?.label }} · {{ row.shopwareCategoryId }}</mt-button></li></ul>
+                <ul><li v-for="row in mappings.filter(x => x.feedId === feedId)" :key="row.id"><mt-button variant="secondary" @click="editMapping(row)">{{ categoryLabel(row.bazarakiCategory) }} · {{ row.shopwareCategoryId }}</mt-button></li></ul>
             </mt-card>
             <mt-card v-if="tab === 'listings'" :title="t('listings')">
                 <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
                 <mt-text-field v-model="search" :label="t('search')" @keyup.enter="page = 1; loadProducts()" />
                 <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId" @click="page = 1; loadProducts()">{{ t('loadProducts') }}</mt-button><mt-button v-if="acl.can('stpi_bazaraki.export')" :disabled="busy || !feedId" @click="exportReport">{{ t('export') }}</mt-button></div>
                 <sw-data-grid v-if="products.length" :data-source="products" :columns="productColumns" :show-selection="false" :show-actions="true" :is-loading="busy" @row-click="inspect">
+                    <template #column-localState="{ item }">{{ stateLabel(item.localState) }}</template>
                     <template #actions="{ item }"><sw-context-menu-item @click="inspect(item)">{{ t('preview') }}</sw-context-menu-item></template>
                 </sw-data-grid>
                 <p v-else>{{ t('noProducts') }}</p>
                 <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || page <= 1" @click="page--; loadProducts()">{{ t('previous') }}</mt-button><span>{{ page }} · {{ total }}</span><mt-button :disabled="busy || page * 25 >= total" @click="page++; loadProducts()">{{ t('next') }}</mt-button></div>
             </mt-card>
             <template v-if="tab === 'tools'">
-                <mt-card :title="t('prices')"><p>{{ t('premiumNotice') }}</p><mt-text-field v-model="priceBase" :label="t('basePrice')" /><mt-text-field v-model="pricePercent" :label="t('percent')" /><mt-text-field v-model="priceFixed" :label="t('fixed')" /><mt-button :disabled="busy || !acl.can('stpi_bazaraki.prices')" @click="pricePreview">{{ t('preview') }}</mt-button><p>{{ priceResult }}</p></mt-card>
-                <mt-card :title="t('templates')"><mt-text-field v-model="titleTemplate" :label="t('template')" /><mt-text-field v-model="templateName" :label="t('productName')" /><mt-button :disabled="busy || !acl.can('stpi_bazaraki.templates')" @click="templatePreview">{{ t('preview') }}</mt-button><p>{{ templateResult }}</p></mt-card>
+                <mt-card v-if="acl.can('stpi_bazaraki.prices')" :title="t('prices')"><p>{{ t('premiumNotice') }}</p><mt-text-field v-model="priceBase" :label="t('basePrice')" /><mt-text-field v-model="pricePercent" :label="t('percent')" /><mt-text-field v-model="priceFixed" :label="t('fixed')" /><mt-button :disabled="busy || !acl.can('stpi_bazaraki.prices')" @click="pricePreview">{{ t('preview') }}</mt-button><p>{{ priceResult }}</p></mt-card>
+                <mt-card v-if="acl.can('stpi_bazaraki.templates')" :title="t('templates')"><mt-text-field v-model="titleTemplate" :label="t('template')" /><mt-text-field v-model="templateName" :label="t('productName')" /><mt-button :disabled="busy || !acl.can('stpi_bazaraki.templates')" @click="templatePreview">{{ t('preview') }}</mt-button><p>{{ templateResult }}</p></mt-card>
                 <mt-card v-if="acl.can('stpi_bazaraki.media')" :title="t('image-optimization')">
                     <p>{{ t('mediaNotice') }}</p><sw-entity-single-select v-model:value="mediaId" entity="media" :label="t('sourceMedia')" />
                     <mt-button :disabled="busy || !mediaId || !plans?.features?.['image-optimization']" @click="optimizeMedia">{{ t('optimizeImage') }}</mt-button>
@@ -101,14 +102,14 @@
             <mt-card v-if="tab === 'plans'" :title="t('plans')">
                 <p>{{ t('iapNotice') }}</p><p>{{ t('currentPlan') }}: {{ plans?.tier || 'basic' }}</p>
                 <table class="stpi-bazaraki__table"><thead><tr><th>{{ t('feature') }}</th><th>{{ t('status') }}</th></tr></thead><tbody><tr v-for="(active,key) in plans?.features" :key="key"><td>{{ t(key) }}</td><td>{{ active ? t('active') : t('locked') }}</td></tr></tbody></table>
-                <p>{{ t('downgradeNotice') }}</p>
-                <div class="stpi-bazaraki__actions"><mt-button v-for="plan in planOptions" :key="plan" :disabled="!acl.can('stpi_bazaraki.purchase') || !plans?.checkoutCatalogRegistered || activePlan(plan)" @click="purchase(plan)">{{ t(plan) }}</mt-button><mt-button :disabled="busy || !acl.can('stpi_bazaraki.purchase')" @click="refreshLicense">{{ t('refreshLicense') }}</mt-button></div>
+                <p>{{ t('downgradeNotice') }}</p><p v-if="!plans?.nativeRefreshAvailable">{{ t('refreshUnavailable') }}</p>
+                <div class="stpi-bazaraki__actions"><mt-button v-for="plan in planOptions" :key="plan" :disabled="!acl.can('stpi_bazaraki.purchase') || !plans?.checkoutCatalogRegistered || activePlan(plan)" @click="purchase(plan)">{{ t(plan) }}</mt-button><mt-button :disabled="busy || !acl.can('stpi_bazaraki.purchase') || !plans?.nativeRefreshAvailable" @click="refreshLicense">{{ t('refreshLicense') }}</mt-button></div>
             </mt-card>
             <mt-card v-if="tab === 'help'" :title="t('help')"><p>{{ t('helpText') }}</p><ul><li><a href="https://pro.bazaraki.com/" target="_blank" rel="noopener noreferrer">Bazaraki Pro</a></li><li><a href="https://www.bazaraki.com/business-xml-guide/" target="_blank" rel="noopener noreferrer">{{ t('xmlGuide') }}</a></li><li><a href="https://www.bazaraki.com/about/rules/" target="_blank" rel="noopener noreferrer">{{ t('listingRules') }}</a></li><li><a href="https://stefanpilz.ltd/kontakt" target="_blank" rel="noopener noreferrer">Stefan Pilz Ltd</a></li></ul></mt-card>
         </sw-card-view>
         <sw-modal v-if="preview" :title="t('preview')" variant="large" @modal-close="preview = null">
             <h3>{{ preview.title }}</h3><p class="stpi-bazaraki__description">{{ preview.description }}</p><p>{{ preview.price }} {{ preview.currency }}</p>
-            <p>{{ t('localState') }}: {{ preview.localState }} · {{ t('remoteStatus') }}: {{ t('unknown') }}</p>
+            <p>{{ t('localState') }}: {{ stateLabel(preview.localState) }} · {{ t('remoteStatus') }}: {{ t('unknown') }}</p>
             <ul><li v-for="code in preview.errors" :key="code">{{ code }}</li></ul>
             <template v-if="acl.can('stpi_bazaraki.listings')">
                 <mt-switch v-model="listing.settings.enabled" :label="t('include')" /><mt-switch v-model="listing.settings.representative" :label="t('representative')" /><mt-switch v-model="listing.settings.sold" :label="t('sold')" />

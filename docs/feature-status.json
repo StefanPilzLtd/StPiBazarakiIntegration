@@ -62,7 +62,7 @@
         "lokal getestet"
       ],
       "evidence": "tests/Integration/smoke.php",
-      "scope": "31 Assertions im realen Core; vollständige Varianten-/Vererbungsmatrix offen."
+      "scope": "34 Assertions im realen Core; vollständige Varianten-/Vererbungsmatrix offen."
     },
     {
       "feature": "Bestand / verkauft / deaktiviert / fehlend",
@@ -134,10 +134,11 @@
     {
       "feature": "Native Administration / Produktdetail",
       "statuses": [
-        "implementiert"
+        "implementiert",
+        "lokal getestet"
       ],
-      "evidence": "src/Resources/app/administration/src/module/stpi-bazaraki",
-      "scope": "Native Kompilierung erfolgreich; vollständige Browser-/Locale-Matrix noch offen."
+      "evidence": "docs/testing/evidence/browser-extended.json",
+      "scope": "23 Hauptchecks und 20 zusätzliche native Locale-/Viewer-/Produktdetail-Checks bestanden. Umfassende Bulk-/Fehler-/Premium-Matrix bleibt offen."
     },
     {
       "feature": "Signierte Core-IAP-Prüfung",

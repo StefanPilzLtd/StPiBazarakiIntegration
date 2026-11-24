@@ -80,6 +80,11 @@ final class DomainTest extends TestCase
         $this->expectException(IntegrationException::class);
         (new RemovalGuard())->removed(['a'], ['a'], 100);
     }
+    public function testFractionalCentMinimumCannotBeUndercutByTruncation(): void
+    {
+        $this->expectException(IntegrationException::class);
+        (new PriceStrategy($this->guard(new MutablePurchases(['professional']))))->calculate('1.99', ['minimum' => '1.999']);
+    }
     public function testPriceBoundsFailRatherThanAdvertiseBelowMargin(): void
     {
         $this->expectException(IntegrationException::class);
@@ -141,6 +146,23 @@ final class DomainTest extends TestCase
     {
         self::assertSame(ListingIdentity::externalId('a', 'b'), ListingIdentity::externalId('a', 'b'));
         self::assertNotSame(ListingIdentity::externalId('a', 'b'), ListingIdentity::externalId('a', 'c'));
+    }
+    /** @return array<string,array{array{?string,?string,?string,string},array{?string,?string,?string,string},bool}> */
+    public static function catalogIdentities(): array
+    {
+        return [
+            'manufacturer_is_not_product_identity' => [[null, 'brand', null, 'Laptop A'], [null, 'brand', null, 'Laptop B'], false],
+            'same_ean_is_same_goods' => [['123', 'a', null, 'A'], ['123', 'b', null, 'B'], true],
+            'scoped_mpn_is_same_goods' => [[null, 'brand', 'M1', 'A'], [null, 'brand', 'M1', 'B'], true],
+            'mpn_is_manufacturer_specific' => [[null, 'a', 'M1', 'A'], [null, 'b', 'M1', 'A'], false],
+            'unscoped_mpn_needs_model' => [[null, null, 'M1', 'A'], [null, null, 'M1', 'B'], false],
+            'normalized_title_fallback' => [[null, 'brand', null, ' Laptop  A '], [null, 'brand', null, 'laptop a'], true],
+        ];
+    }
+    #[DataProvider('catalogIdentities')]
+    public function testCatalogIdentityDoesNotCollapseUnrelatedModels(array $first, array $second, bool $same): void
+    {
+        self::assertSame($same, ListingIdentity::catalogKey(...$first) === ListingIdentity::catalogKey(...$second));
     }
     public function testFingerprintIgnoresCaseAndWhitespace(): void
     {

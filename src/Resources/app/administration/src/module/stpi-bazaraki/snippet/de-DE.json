@@ -117,6 +117,44 @@
     "cost": "Warenkosten netto",
     "listingFee": "Anzeigengebühr",
     "promotionFee": "Promotionkosten",
-    "calculateCosts": "Kostenszenario berechnen"
+    "calculateCosts": "Kostenszenario berechnen",
+    "refreshUnavailable": "Die native Lizenzaktualisierung ist hier nicht verfügbar. Prüfen Sie den Shopware-Store-Dienst und den Accountzugang.",
+    "categories": {
+      "263": "Laptops / Notebooks",
+      "101": "Sofas",
+      "94": "Waschmaschinen",
+      "91": "Kühl- und Gefrierschränke",
+      "309": "Werkzeuge",
+      "163": "Fahrräder",
+      "2282": "Herrenschuhe",
+      "81": "Fernseher"
+    },
+    "attributes": {
+      "bike-type": "Fahrradtyp",
+      "brand-name": "Marke",
+      "condition": "Zustand",
+      "cpu": "Prozessor",
+      "gpu": "Grafikkarte",
+      "hard-drive-type": "Laufwerkstyp",
+      "make": "Hersteller",
+      "ram": "Arbeitsspeicher",
+      "screen-size": "Bildschirmgröße",
+      "size": "Größe",
+      "storage": "Speicherkapazität",
+      "type": "Typ"
+    },
+    "states": {
+      "ready": "Bereit",
+      "invalid": "Fehlerhaft",
+      "excluded": "Ausgeschlossen",
+      "sold": "Verkauft",
+      "unavailable": "Nicht verfügbar"
+    },
+    "values": {
+      "condition": {
+        "1": "Gebraucht",
+        "2": "Neu"
+      }
+    }
   }
 }

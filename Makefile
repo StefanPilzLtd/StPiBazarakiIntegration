@@ -2,7 +2,7 @@ COMPOSE = docker compose --env-file dev/.env -f dev/compose.yaml
 APP = $(COMPOSE) exec -T app
 PLUGIN = custom/plugins/StPiBazarakiIntegration
 TOOLS = $(PLUGIN)/dev/tools/vendor/bin
-.PHONY: setup start stop workers install build lint test test-unit test-integration test-e2e test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
+.PHONY: setup start stop workers install build lint test test-unit test-integration test-integration-coverage test-e2e test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
 setup:
 	sh scripts/setup.sh
 start:
@@ -27,9 +27,12 @@ test-unit:
 	$(APP) /usr/local/bin/php $(TOOLS)/phpunit -c $(PLUGIN)/phpunit.xml
 test-integration:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php -d variables_order=EGPCS $(PLUGIN)/tests/Integration/smoke.php
+test-integration-coverage:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php
 test-e2e:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	$(COMPOSE) --profile browser run --rm browser
+	$(COMPOSE) --profile browser run --rm browser tests/e2e/extended.cjs
 test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap: test-unit
 
 test-live:

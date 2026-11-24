@@ -14,7 +14,7 @@
     "completeBrowserAndLocaleMatrix": false,
     "businessCoverageAtLeast90": false,
     "fullStorefrontRegression": false,
-    "freshFinalArchiveLifecycle": false,
+    "freshFinalArchiveLifecycle": true,
     "privateRemoteRepository": false,
     "remoteCiPassed": false,
     "storeAccountDraftVerified": false,

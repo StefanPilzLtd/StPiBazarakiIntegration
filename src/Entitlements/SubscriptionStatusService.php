@@ -9,14 +9,15 @@ final readonly class SubscriptionStatusService
     public function __construct(private EntitlementService $entitlements)
     {
     }
-    /**
-     * @return array<string, mixed> */
+    /** @return array<string, mixed> */
     public function status(): array
     {
         $features = [];
         foreach (Feature::cases() as $feature) {
             $features[$feature->value] = $this->entitlements->allows($feature);
         }
-        return ['tier' => $this->entitlements->tier()->value, 'features' => $features, 'checkoutCatalogRegistered' => false];
+        // Evaluation gates: no registered catalogue or confirmed native Store refresh service.
+        // Change only after the official account/Store integration has been configured and tested.
+        return ['tier' => $this->entitlements->tier()->value, 'features' => $features, 'checkoutCatalogRegistered' => false, 'nativeRefreshAvailable' => false];
     }
 }

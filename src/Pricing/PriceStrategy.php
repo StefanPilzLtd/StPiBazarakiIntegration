@@ -55,7 +55,7 @@ final readonly class PriceStrategy
             $result = DecimalPrice::round(bcadd($result, bcdiv((string) ($rule['stepCents'] ?? 1), '100', 2), 8), (int) ($rule['stepCents'] ?? 1));
         }
         foreach (['minimum' => -1, 'maximum' => 1] as $key => $comparison) {
-            if (isset($rule[$key]) && bccomp($result, DecimalPrice::checked((string) $rule[$key]), 2) === $comparison) {
+            if (isset($rule[$key]) && bccomp($result, DecimalPrice::checked((string) $rule[$key]), 6) === $comparison) {
                 throw new IntegrationException('price_out_of_bounds');
             }
         }

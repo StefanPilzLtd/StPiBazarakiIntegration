@@ -16,17 +16,18 @@ Shopware.Component.register('stpi-bazaraki-product', {
     mixins: [Shopware.Mixin.getByName('notification')],
     data() { return { feeds: [], feedId: '', taxonomy: { categories: {} }, savedId: null, busy: false, settings: { enabled: false, representative: false, sold: false, category: '', attributes: {} } }; },
     computed: {
-        categories() { return Object.entries(this.taxonomy.categories).map(([value, row]) => ({ value, label: row.label })); },
-        attributes() { return Object.entries(this.taxonomy.categories[this.settings.category]?.attributes || {}).map(([key, row]) => ({ key, ...row })); },
+        categories() { return Object.entries(this.taxonomy.categories).map(([value, row]) => ({ value, label: this.translated(`categories.${value}`, row.label) })); },
+        attributes() { return Object.entries(this.taxonomy.categories[this.settings.category]?.attributes || {}).map(([key, row]) => ({ key, ...row, label: this.translated(`attributes.${key}`, row.label) })); },
     },
     async created() {
         try { const [state, taxonomy] = await Promise.all([this.api('state'), this.api('taxonomy')]); this.feeds = state.feeds.map((x) => ({ value: x.id, label: x.name })); this.taxonomy = taxonomy; }
         catch { this.createNotificationError({ title: this.t('error'), message: this.t('requestFailed') }); }
     },
     methods: {
+        translated(key, fallback) { return this.$te(`stpi-bazaraki.${key}`) ? this.t(key) : fallback; },
         t(key) { return this.$tc(`stpi-bazaraki.${key}`); },
-        options(field) { return Object.entries(field.values || {}).map(([value, label]) => ({ value, label })); },
-        async api(path, data) { const client = Shopware.Application.getContainer('init').httpClient; const headers = Shopware.Service('loginService').getBasicHeaders(); const response = data ? await client.post(`_action/stpi-bazaraki/${path}`, data, { headers }) : await client.get(`_action/stpi-bazaraki/${path}`, { headers }); return response.data; },
+        options(field) { return Object.entries(field.values || {}).map(([value, label]) => ({ value, label: this.translated(`values.${field.key}.${value}`, label) })); },
+        async api(path, data) { const client = Shopware.Application.getContainer('init').httpClient; const headers = { Authorization: `Bearer ${Shopware.Service('loginService').getToken()}` }; const response = data ? await client.post(`_action/stpi-bazaraki/${path}`, data, { headers }) : await client.get(`_action/stpi-bazaraki/${path}`, { headers }); return response.data; },
         async load() {
             if (!this.feedId) return;
             this.busy = true;

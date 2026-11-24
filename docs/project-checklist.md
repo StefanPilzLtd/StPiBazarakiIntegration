@@ -40,24 +40,24 @@ Stand: 24.11.2026. Der Auftrag ist **nicht vollständig abgeschlossen** und die 
 | 34 | Marktbeobachtung und Wettbewerbsanalyse | Nicht verfügbar | Keine Markt- oder Konkurrenzanzeigen-Erfassung; keine privaten Endpunkte oder Scraping. |
 | 35 | Multi-Account und Multi-Feed | Teilweise getestet | Mehrkonten-/Feed-/Standortmodell, IAP-Gates und kontenübergreifende Duplikatsperre; offizielle Mehrkontenberechtigung fehlt. |
 | 36 | Professionelle Shopware-Administration | Teilweise | Native Ansichten und lokale Vorschau implementiert. Alle umfassenden UI-, Fehler-, Bulk- und Locale-Abläufe noch nicht bestanden. |
-| 37 | Produktdetail-Integration | Implementiert / UI-Test offen | Native Produktdetail-Route und Produktauswahl/Attribute, keine Garantie ungeprüfter Oberfläche. |
+| 37 | Produktdetail-Integration | Lokal teilweise getestet | Echte Feed-Auswahl und gespeicherte Produkteinstellung über UI und DAL geprüft; vollständige Attribut-/Premium-Matrix offen. |
 | 38 | Datenmodell | Lokal getestet | Sechs eigene DAL-Entitäten und Migration; keine unnötigen Buyer-/Lead-Daten. |
 | 39 | Automatisierung und Queue | Teilweise | Scheduled Task und Messenger, begrenzte Batches und Lizenzprüfung; kompletter Worker-/Retry-/Concurrency-Systemtest fehlt. |
 | 40 | Sicherheit und Datenschutz | Teilweise getestet | ACL, geschützte DAL-Felder, Schlüsselhashes, CSV-Schutz, Vorlagen-Allowlist, lokale Medien, Threat Model und Datenschutzbericht. Kein abgeschlossener Penetrationstest. |
 | 41 | ACL und Benutzerrechte | Teilweise getestet | Dedizierte Rechte, reale USER_SCOPE-Sperre und eigene API-Routen; vollständige negative HTTP-Matrix noch offen. |
-| 42 | Mehrsprachigkeit | Teilweise | 116 identische Snippet-Schlüssel DE/EN/EL und dreisprachige Dokumente. Echte Locale-UI- und abschließende Sprachprüfung fehlen. |
+| 42 | Mehrsprachigkeit | Teilweise | 144 identische Snippet-Schlüssel DE/EN/EL; echte DE-/EL-Ansichten mit Kategoriepflichtfeld/Zustand und IAP-Sperren geprüft. Abschließende Sprachprüfung und weitere Abläufe offen. |
 | 43 | Docker-Entwicklungsumgebung | Teilweise getestet | Eigene Docker-Umgebung real genutzt. make-setup/Compose-Reproduktion aus Null noch separat zu verifizieren; Bind-Mounts hier langsam. |
 | 44 | Automatisierte Unit-Tests | Teilweise bestanden | Unit-Tests tatsächlich ausgeführt; gemessene Gesamtabdeckung unter Ziel. Kein behauptetes 90-Prozent-Ergebnis. |
 | 45 | Integrationstests | Teilweise bestanden | Reale DAL-/Mapping-/Bestands-/Preis-/Token-/Basic-Sperrtests. Vollständige Matrix nicht erledigt. |
-| 46 | Playwright-End-to-End-Tests | Offen | Reale Browserprüfungen laufen beziehungsweise Fehler/Timeouts dokumentiert. Kein pauschales E2E-Erfolgsversprechen. |
+| 46 | Playwright-End-to-End-Tests | Teilweise bestanden | 23 Hauptchecks und 20 zusätzliche Locale-/Viewer-/Produktdetail-Checks bestanden. Keine vollständige Bulk-/Premium-/Remote-Matrix. |
 | 47 | Offizielle Shopware-IAP-Tests | Blockiert | Shopware-Wildcard und Herstellerrechte fehlen; lokale Fixtures sind ausdrücklich kein Ersatz. |
 | 48 | Echte Bazaraki-Integrationstests | Blockiert | Kein offizieller Validator/Import/Update/Löschung durchgeführt, kein Pro-Zugang und kein vollständiger Vertrag. |
 | 49 | Fehler- und Sicherheitstests | Teilweise bestanden | Reale lokale Validierungs-, Lock-, Rechte-, Eingabe-, Secret- und Dependency-Prüfungen. Komplette Security-Testmatrix offen. |
 | 50 | Performance und Skalierbarkeit | Teilweise gemessen | 100 bis 100.000 synthetische Datensätze durch Policy/Streaming; keine DAL-Großlast-, Queue- oder echte Importmessung. |
-| 51 | Plugin-Lifecycle | Teilweise | Keep-data-/Full-uninstall-Implementierung vorhanden. Exaktes Archiv und kompletter Lifecycle separat prüfen. |
+| 51 | Plugin-Lifecycle | Lokal teilweise getestet | Elf Prüfungen in sechs nativen Phasen des endgültigen ZIPs bestanden, alle 81 installierten Dateien verglichen. Künftiges Versions-Upgrade und vollständige Regression noch offen. |
 | 52 | Code Quality und GitHub Actions | Teilweise bestanden | PHPStan Level 8, PHP-Lint, PSR-12, ESLint und Snippet-Prüfung lokal; Workflows vorbereitet, Remote-CI nicht gelaufen. |
 | 53 | Storefront-Regressionsprüfung | Offen | Kein Storefront-JS/CSS hinzugefügt. Vollständiger Checkout-/Konto-/SEO-/Cache-Regressionsvergleich noch offen. |
-| 54 | Branding und Store-Grafiken | Teilweise | Eigenes Icon und dreisprachige Konzeptgrafiken; echte Screenshots nur bei erfolgreichem Browserlauf. Finale Store-Maße aus Account offen. |
+| 54 | Branding und Store-Grafiken | Teilweise | Eigenes Icon und dreisprachige Konzeptgrafiken; 14 tatsächliche Screenshots aus erfolgreichen Browserläufen. Finale Store-Maße aus Account offen. |
 | 55 | Shopware-Store-Texte | Entwürfe | Unveröffentlichte Store-Texte und Metadaten DE/EN/EL; Account-Feldprüfung und Sprachreview offen. |
 | 56 | IAP-Produkttexte | Entwürfe | Dreisprachige Tariftexte mit Scope-, Kosten- und Sperrhinweisen; keine kaufbaren Angebote. |
 | 57 | Marketing für Stefan Pilz Ltd | Entwürfe | Landingpage und Kommunikationsentwürfe; keine Veröffentlichung und keine behauptete Partnerschaft. |
@@ -65,9 +65,9 @@ Stand: 24.11.2026. Der Auftrag ist **nicht vollständig abgeschlossen** und die 
 | 59 | Händlerdokumentation | Entwürfe vorhanden | Händlerhandbücher DE/EN/EL mit Einrichtung, Validierung, IAP und Fehler-/Kostenhinweisen; finaler Importprozess fehlt. |
 | 60 | Entwicklerdokumentation | Dokumentiert | Architektur, Security, Privacy, Support, Releaseprozess und Grenzen dokumentiert; technische Freigaben weiterhin offen. |
 | 61 | Monitoring | Teilweise | Neun offizielle Quellen mit Hash-Baseline geprüft; wöchentlicher Issue-Workflow vorbereitet, ohne Remote nicht aktiv. |
-| 62 | Release-Erstellung | Teilweise | Deterministische Evaluierungspaketierung und Checksummen vorgesehen; kein produktiver Release ohne alle Gates. |
+| 62 | Release-Erstellung | Teilweise | Deterministisches ZIP und Prüfsumme vorhanden, exakter frischer Plugin-Lifecycle bestanden; kein produktiver Release ohne alle Gates. |
 | 63 | Shopware-Store-Einreichung | Blockiert | Unveröffentlichte lokale Store-Entwürfe; kein authentifizierter Store-Draft oder Upload. |
-| 64 | Definition of Done | Nicht erfüllt | Offizielle Freigaben, Tests, Abdeckung, UI-Vollständigkeit und Release-Lifecycle fehlen; Entwicklungsversion bleibt gesperrt. |
+| 64 | Definition of Done | Nicht erfüllt | Offizielle Freigaben, vollständige Tests, Abdeckungsziel, UI-Vollständigkeit und Upgrade-Regressionsmatrix fehlen; Entwicklungsversion bleibt gesperrt. |
 | 65 | Abschlussbericht | Dokumentiert | docs/release-report-1.0.0.md und Funktionsstatusmatrix enthalten konkrete Befunde und offene Punkte. |
 | 66 | Verbindliche Arbeitsweise | Angewendet | Parallele Unterstützung versucht; Agenten hatten keine Werkzeuge und lieferten nur Entwürfe. Tatsächliche Implementierung und Prüfungen lokal, keine erfundenen Ergebnisse. |
 

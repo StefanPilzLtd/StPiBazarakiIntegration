@@ -77,7 +77,18 @@ final readonly class ProductCatalog
                 }$overrides[$row->getProductId()] = $row->getSettings();
             }
         }
-        $mappings = $this->config->list('mapping', $context, $feed->getId());
+        // Query every mapping relevant to this product batch; a UI page limit must not truncate export mappings.
+        $categoryIds = [];
+        foreach ($result->getEntities() as $product) {
+            $categoryIds = [...$categoryIds, ...($product->getCategoryIds() ?? [])];
+        }
+        $mappings = [];
+        if ($categoryIds !== []) {
+            $rows = $this->config->repository('mapping')->search((new Criteria())->addFilter(new EqualsFilter('feedId', $feed->getId()), new EqualsAnyFilter('shopwareCategoryId', array_values(array_unique($categoryIds)))), $context);
+            foreach ($rows->getEntities() as $mapping) {
+                $mappings[] = $mapping->jsonSerialize();
+            }
+        }
         $locationIds = [];
         if (is_string($feed->getSettings()['locationId'] ?? null)) {
             $locationIds[] = $feed->getSettings()['locationId'];
@@ -102,7 +113,7 @@ final readonly class ProductCatalog
             $items[] = $this->map($product, $feed, $overrides[$product->getId()] ?? [], $mappings, $locations);
         }
         foreach (array_diff($requestedIds, $ids) as $missingId) {
-            $items[] = ['productId' => $missingId, 'productNumber' => $missingId, 'title' => '', 'description' => '', 'price' => null, 'currency' => 'EUR', 'category' => '', 'attributes' => [], 'images' => [], 'localState' => 'unavailable', 'remoteState' => null, 'errors' => ['product_missing_or_unavailable']];
+            $items[] = ['id' => $missingId, 'productId' => $missingId, 'productNumber' => $missingId, 'title' => '', 'description' => '', 'price' => null, 'currency' => 'EUR', 'category' => '', 'attributes' => [], 'images' => [], 'localState' => 'unavailable', 'remoteState' => null, 'errors' => ['product_missing_or_unavailable']];
         }
         return ['total' => $selectedTotal ?? $result->getTotal(),'items' => $items];
     }
@@ -248,11 +259,8 @@ final readonly class ProductCatalog
                 $errors[] = 'invalid_location';
             }
         }
-        $listing = ['productId' => $product->getId(),'productNumber' => $product->getProductNumber(),'externalId' => ListingIdentity::externalId($feed->getAccountId(), $physicalId),'physicalItemId' => $physicalId,'category' => $category,'title' => $title,'description' => $description,'price' => $price,'currency' => 'EUR','district' => $district,'attributes' => $attributes,'images' => array_values(array_unique($images))];
-        $catalogIdentity = $product->getEan() ?: (($product->getManufacturerId() ?? '') . ':' . ($product->getManufacturerNumber() ?? ''));
-        if ($catalogIdentity === ':') {
-            $catalogIdentity = mb_strtolower(trim($title));
-        }
+        $listing = ['id' => $product->getId(), 'productId' => $product->getId(),'productNumber' => $product->getProductNumber(),'externalId' => ListingIdentity::externalId($feed->getAccountId(), $physicalId),'physicalItemId' => $physicalId,'category' => $category,'title' => $title,'description' => $description,'price' => $price,'currency' => 'EUR','district' => $district,'attributes' => $attributes,'images' => array_values(array_unique($images))];
+        $catalogIdentity = ListingIdentity::catalogKey($product->getEan(), $product->getManufacturerId(), $product->getManufacturerNumber(), $title);
         $listing['deduplicationKey'] = \StPiBazarakiIntegration\Listings\ListingIdentity::contentFingerprint($catalogIdentity, (string) ($attributes['condition'] ?? ''), $listing['images']);
         $listing['errors'] = array_values(array_unique([...$errors,...$this->validator->validate($listing)]));
         $listing['localState'] = in_array('product_excluded', $errors, true) ? 'excluded' : (in_array('product_sold', $errors, true) ? 'sold' : (in_array('product_unavailable', $errors, true) ? 'unavailable' : ($listing['errors'] === [] ? 'ready' : 'invalid')));

@@ -60,7 +60,7 @@ For invalid data, correct the indicated category, condition, location, text, pri
 
 ## Privacy and uninstall
 
-No manufacturer tracking, buyer data, order import or messaging synchronization is included. Configuration and local code/count reports are stored in the merchant installation. Reports retain 30 days; only current/previous good feed artifacts are retained by normal cleanup. Keep-data uninstall preserves configuration, full uninstall removes only plugin tables and private feed artifacts. Optimized media copies remain merchant-managed Shopware media. Disabling/uninstalling removes feed availability and stops jobs; it does not prove remote withdrawal. Contact Bazaraki for already published advertisements.
+No manufacturer tracking, buyer data, order import or messaging synchronization is included. Configuration and local code/count reports are stored in the merchant installation. When a new report is saved, reports older than 30 days for that feed are deleted; inactive feeds require the merchant’s retention process; only current/previous good feed artifacts are retained by normal cleanup. Keep-data uninstall preserves configuration, full uninstall removes only plugin tables and private feed artifacts. Optimized media copies remain merchant-managed Shopware media. Disabling/uninstalling removes feed availability and stops jobs; it does not prove remote withdrawal. Contact Bazaraki for already published advertisements.
 
 Support: https://stefanpilz.ltd/kontakt. Share versions and anonymized codes; never send passwords, signed claims, private phone data or complete feed URLs in public tickets.
 

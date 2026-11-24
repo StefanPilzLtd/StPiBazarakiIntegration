@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 shopware-cli extension build .
 # The CLI also emits Core Storefront metadata into a standalone extension tree.
 # It is not part of this plugin; remove only the two recognized generated files.
-php -r '
+"${PHP_BIN:-php}" -r '
 $root=getcwd()."/src/Storefront";
 if (!is_dir($root)) { exit(0); }
 $expected=["Resources/public/administration/.vite/entrypoints.json","Resources/public/administration/.vite/manifest.json"];

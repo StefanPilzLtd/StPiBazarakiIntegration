@@ -19,8 +19,19 @@ $db = $c->get(Doctrine\DBAL\Connection::class);
 if ($db->fetchOne('SELECT DATABASE()') !== 'bazaraki') {
     throw new RuntimeException('Only synthetic bazaraki database allowed');
 }
+// Disposable test fixture only: skip the unrelated Core setup wizard. This does not connect a Store account or grant any IAP entitlement.
+$c->get(Shopware\Core\System\SystemConfig\SystemConfigService::class)->set('core.frw.completedAt', (new DateTimeImmutable())->format(DateTimeInterface::ATOM));
 $context = Context::createDefaultContext();
 $locale = $db->fetchOne("SELECT LOWER(HEX(id)) FROM locale WHERE code='en-GB'");
+// Native Admin locales come from configured shop languages. Add Greek only to this disposable test installation.
+$greekLocale = $db->fetchOne("SELECT LOWER(HEX(id)) FROM locale WHERE code='el-GR'");
+if (!is_string($greekLocale)) {
+    throw new RuntimeException('Greek locale metadata missing');
+}
+if (!$db->fetchOne('SELECT id FROM language WHERE locale_id=UNHEX(:locale)', ['locale' => $greekLocale])) {
+    $c->get('language.repository')->create([['id' => Uuid::randomHex(), 'name' => 'Greek — synthetic test', 'localeId' => $greekLocale, 'translationCodeId' => $greekLocale, 'parentId' => Shopware\Core\Defaults::LANGUAGE_SYSTEM]], $context);
+}
+
 $role = Uuid::randomHex();
 $c->get('acl_role.repository')->create([['id' => $role,'name' => 'Bazaraki synthetic viewer','privileges' => ['stpi_bazaraki.viewer']]], $context);
 $domainUrl = getenv('BAZARAKI_BASE_URL') ?: 'http://app:8000';

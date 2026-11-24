@@ -117,6 +117,44 @@
     "cost": "Net goods cost",
     "listingFee": "Listing fee",
     "promotionFee": "Promotion fee",
-    "calculateCosts": "Calculate cost scenario"
+    "calculateCosts": "Calculate cost scenario",
+    "refreshUnavailable": "Native license refresh is unavailable here. Check the Shopware Store service and account access.",
+    "categories": {
+      "263": "Laptops / notebooks",
+      "101": "Sofas",
+      "94": "Washing machines",
+      "91": "Refrigerators / freezers",
+      "309": "Tools",
+      "163": "Bicycles",
+      "2282": "Men’s shoes",
+      "81": "Televisions"
+    },
+    "attributes": {
+      "bike-type": "Bicycle type",
+      "brand-name": "Brand",
+      "condition": "Condition",
+      "cpu": "Processor",
+      "gpu": "Graphics card",
+      "hard-drive-type": "Drive type",
+      "make": "Manufacturer",
+      "ram": "RAM",
+      "screen-size": "Screen size",
+      "size": "Size",
+      "storage": "Storage capacity",
+      "type": "Type"
+    },
+    "states": {
+      "ready": "Ready",
+      "invalid": "Invalid",
+      "excluded": "Excluded",
+      "sold": "Sold",
+      "unavailable": "Unavailable"
+    },
+    "values": {
+      "condition": {
+        "1": "Used",
+        "2": "New"
+      }
+    }
   }
 }

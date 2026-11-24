@@ -7,3 +7,5 @@ Shopware's public extension documentation checked 2026-11-24 specifies a 1 MB im
 The desired full screenshot set includes capabilities still blocked or unfinished. Do not manufacture a functioning analytics/status/lead screen to fill those slots. Use the actual released feature matrix for the final set.
 
 The three feature-overview SVGs are original concept graphics, 1280 × 800, with truthful development notices. They are not interface screenshots or evidence of Store-accepted dimensions. Final Store uploads require the authenticated account specifications.
+
+Local evidence captured 2026-11-24: dashboard, mapping, listings and plan views in en-GB/de-DE/el-GR, plus restricted viewer and product-detail views (14 PNGs at 1440 × 1000). Source: real Playwright native-login runs in `tests/e2e/run.cjs` and `extended.cjs`; test results are in `docs/testing/evidence/browser*.json`. Greek is a configured synthetic Shopware language; Core fallback English is visible. These are evaluation screenshots with contract/IAP warnings, not proof of an official import, sale or production readiness.

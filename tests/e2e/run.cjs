@@ -19,6 +19,9 @@ function check(condition, name) { results.push({ name, passed: !!condition }); i
         const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
         context.request.setTimeout?.(180000);
         const page = await context.newPage();
+        await page.addLocatorHandler(page.locator('.sw-notifications').getByText('A new Shopware version', { exact: false }).first(), async () => {
+            await page.locator('.sw-notifications').getByRole('button', { name: 'Cancel', exact: true }).click();
+        });
         page.setDefaultTimeout(60000);
         const errors = [];
         page.on('pageerror', e => errors.push(e.message));
@@ -49,12 +52,21 @@ function check(condition, name) { results.push({ name, passed: !!condition }); i
         check(oversized.status() === 413, 'Oversized request rejected');
         const generic = await call('stpi-bz-feed', 'POST', { id: 'b'.repeat(32), accountId: fixture.accountId, name: 'Bypass', salesChannelId: fixture.salesChannelId, languageId: fixture.languageId, enabled: true, settings: {} });
         check(generic.status() >= 400 && generic.status() < 500, 'Generic DAL HTTP bypass rejected');
-        await page.goto(`${TARGET_URL}/admin`, { waitUntil: 'networkidle', timeout: 90000 });
+        const csv = await call(`_action/stpi-bazaraki/feed/${fixture.feedId}/report`);
+        const csvText = await csv.text();
+        check(csv.status() === 200 && csv.headers()['content-type'].startsWith('text/csv') && csvText.includes('product_number'), 'Real local CSV diagnostics stream successfully');
+        check(!csvText.includes(first) && !csvText.includes(second) && !csvText.includes('token_hash'), 'CSV diagnostics contain no feed secrets');
+        await page.goto(`${TARGET_URL}/admin`, { waitUntil: 'domcontentloaded', timeout: 90000 });
         await page.locator('input[name="sw-field--username"]').fill(credentials.admin.username);
         await page.locator('input[name="sw-field--password"]').fill(credentials.admin.password);
+        const nativeReload = page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === '/admin' && response.status() === 200, { timeout: 90000 });
         await page.getByRole('button', { name: 'Log in', exact: true }).click();
-        await page.waitForURL(url => !url.hash.includes('/login'), { timeout: 90000 });
-        await page.goto(`${TARGET_URL}/admin#/stpi/bazaraki/index`, { waitUntil: 'networkidle', timeout: 90000 });
+        await nativeReload;
+        await page.locator('.sw-admin-menu').waitFor({ timeout: 90000 });
+        check(true, 'Native administration reload completes after real UI login');
+        const pageReady = page.waitForResponse(response => response.url().endsWith('/api/_action/stpi-bazaraki/plans') && response.status() === 200, { timeout: 90000 });
+        await page.goto(`${TARGET_URL}/admin#/stpi/bazaraki/index`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+        await pageReady;
         await page.getByRole('heading', { name: 'Bazaraki Listing Manager', exact: true }).waitFor({ timeout: 90000 });
         check(await page.getByText('Development status:', { exact: false }).isVisible(), 'Unapproved XML status is visible');
         const shots = path.join(pluginRoot, 'store/assets/screenshots'); fs.mkdirSync(shots, { recursive: true });

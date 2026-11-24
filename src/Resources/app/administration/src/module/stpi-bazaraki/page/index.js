@@ -19,14 +19,23 @@ Shopware.Component.register('stpi-bazaraki-page', {
         };
     },
     computed: {
-        categoryOptions() { return Object.entries(this.taxonomy.categories).map(([value, x]) => ({ value, label: `${x.label} (${value})` })); },
+        availableTabs() {
+            const tabs = ['overview'];
+            if (this.acl.can('stpi_bazaraki.configure')) tabs.push('setup', 'mappings');
+            tabs.push('listings');
+            if (['prices', 'templates', 'media', 'analytics'].some(right => this.acl.can(`stpi_bazaraki.${right}`))) tabs.push('tools');
+            if (this.acl.can('stpi_bazaraki.plans')) tabs.push('plans');
+            tabs.push('help');
+            return tabs;
+        },
+        categoryOptions() { return Object.entries(this.taxonomy.categories).map(([value]) => ({ value, label: `${this.categoryLabel(value)} (${value})` })); },
         districtOptions() { return Object.entries(this.taxonomy.districts).map(([value, label]) => ({ value, label: `${label} (${value})` })).sort((a, b) => a.label.localeCompare(b.label)); },
         accountOptions() { return this.accounts.map((x) => ({ value: x.id, label: x.name })); },
         locationOptions() { return this.locations.filter((x) => x.accountId === this.feed.accountId).map((x) => ({ value: x.id, label: x.name })); },
         feedOptions() { return this.state.feeds.map((x) => ({ value: x.id, label: x.name })); },
-        mappingAttributes() { return Object.entries(this.taxonomy.categories[this.mapping.bazarakiCategory]?.attributes || {}).map(([key, x]) => ({ key, ...x })); },
-        listingAttributes() { return Object.entries(this.taxonomy.categories[this.listing.settings.category]?.attributes || {}).map(([key, x]) => ({ key, ...x })); },
-        productColumns() { return ['productNumber', 'title', 'price', 'localState'].map((property) => ({ property, label: this.$tc(`stpi-bazaraki.${property}`), primary: property === 'productNumber', allowResize: true })); },
+        mappingAttributes() { return Object.entries(this.taxonomy.categories[this.mapping.bazarakiCategory]?.attributes || {}).map(([key, x]) => ({ key, ...x, label: this.translated(`attributes.${key}`, x.label) })); },
+        listingAttributes() { return Object.entries(this.taxonomy.categories[this.listing.settings.category]?.attributes || {}).map(([key, x]) => ({ key, ...x, label: this.translated(`attributes.${key}`, x.label) })); },
+        productColumns() { return ['productNumber', 'title', 'price', 'localState'].map((property) => ({ property, label: this.t(property === 'title' ? 'productName' : property), primary: property === 'productNumber', allowResize: true })); },
         planOptions() { return ['professional', 'advanced']; },
         selectedFeed() { return this.feeds.find((x) => x.id === this.feedId); },
     },
@@ -34,10 +43,13 @@ Shopware.Component.register('stpi-bazaraki-page', {
     methods: {
         clone(value) { return value === undefined ? undefined : JSON.parse(JSON.stringify(value)); },
         activePlan(plan) { return Shopware.InAppPurchase.isActive('StPiBazarakiIntegration', plan); },
+        translated(key, fallback) { return this.$te(`stpi-bazaraki.${key}`) ? this.t(key) : fallback; },
+        categoryLabel(id) { return this.translated(`categories.${id}`, this.taxonomy.categories[id]?.label || id); },
+        stateLabel(state) { return this.translated(`states.${state}`, state); },
         t(key) { return this.$tc(`stpi-bazaraki.${key}`); },
         client() { return Shopware.Application.getContainer('init').httpClient; },
         async api(path, data = null, method = 'get') {
-            const headers = { ...Shopware.Service('loginService').getBasicHeaders(), 'Content-Type': 'application/json' };
+            const headers = { ...{ Authorization: `Bearer ${Shopware.Service('loginService').getToken()}` }, 'Content-Type': 'application/json' };
             const url = `_action/stpi-bazaraki/${path}`;
             const response = method === 'get' ? await this.client().get(url, { headers }) : await this.client().post(url, data || {}, { headers });
             return response.data;
@@ -86,7 +98,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
             this.mapping = Object.fromEntries(['id', 'feedId', 'shopwareCategoryId', 'bazarakiCategory', 'attributes'].map((key) => [key, this.clone(row[key])]));
         },
         newMapping() { this.mapping = { feedId: this.feedId, shopwareCategoryId: null, bazarakiCategory: '', attributes: {} }; },
-        attributeOptions(field) { return Object.entries(field.values || {}).map(([value, label]) => ({ value, label })); },
+        attributeOptions(field) { return Object.entries(field.values || {}).map(([value, label]) => ({ value, label: this.translated(`values.${field.key}.${value}`, label) })); },
         changeCategory() { this.mapping.attributes = {}; },
         setAttribute(key, value) { this.mapping.attributes[key] = { source: 'static', value }; },
         async loadProducts() {
@@ -97,7 +109,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
         async generate() { if (!this.feedId) return; await this.work(async () => { this.report = await this.api(`feed/${this.feedId}/generate`, {}, 'post'); }); },
         async token() {
             if (!this.feedId) return;
-            await this.work(async () => { const data = await this.api(`feed/${this.feedId}/token`, {}, 'post'); this.feedUrl = `${window.location.origin}/stpi-bazaraki/feed/${this.feedId}/${data.token}.xml`; });
+            await this.work(async () => { const data = await this.api(`feed/${this.feedId}/token`, {}, 'post'); this.feedUrl = `${window.location.origin}${Shopware.Context.api.basePath || ''}/stpi-bazaraki/feed/${this.feedId}/${data.token}.xml`; });
         },
         async inspect(row) {
             row = row?.item || row;
@@ -113,7 +125,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
         async exportReport() {
             if (!this.feedId) return;
             await this.work(async () => {
-                const response = await this.client().get(`_action/stpi-bazaraki/feed/${this.feedId}/report`, { headers: Shopware.Service('loginService').getBasicHeaders(), responseType: 'blob' });
+                const response = await this.client().get(`_action/stpi-bazaraki/feed/${this.feedId}/report`, { headers: { Authorization: `Bearer ${Shopware.Service('loginService').getToken()}` }, responseType: 'blob' });
                 const url = URL.createObjectURL(new Blob([response.data], { type: 'text/csv' }));
                 const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'bazaraki-local-report.csv'; anchor.click(); URL.revokeObjectURL(url);
             });
@@ -128,7 +140,8 @@ Shopware.Component.register('stpi-bazaraki-page', {
             Shopware.Store.get('inAppPurchaseCheckout').request({ identifier }, 'StPiBazarakiIntegration');
         },
         async refreshLicense() {
-            await this.work(async () => { await this.client().post('_action/in-app-purchases/refresh', {}, { headers: Shopware.Service('loginService').getBasicHeaders() }); this.plans = await this.api('plans'); });
+            if (!this.plans?.nativeRefreshAvailable) return;
+            await this.work(async () => { await this.client().post('_action/in-app-purchases/refresh', {}, { headers: { Authorization: `Bearer ${Shopware.Service('loginService').getToken()}` } }); this.plans = await this.api('plans'); });
         },
     },
 });

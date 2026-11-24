@@ -56,7 +56,7 @@ Verwenden Sie Shopwares Lizenzaktualisierung und Kontoverwaltung. Offizielle Wil
 
 Korrigieren Sie gemeldete Kategorie-, Zustands-, Orts-, Text-, Preis- oder Bildfehler und prüfen Sie erneut. Bei überschrittener Entfernungsgrenze vergleichen Sie Sortiment und letzten Stand, bevor Sie Grenzen ändern. Ersetzen Sie eine ausgefallene Datenquelle niemals durch einen leeren Feed. Offene externe Voraussetzungen stehen im Releasebericht.
 
-Es gibt kein Herstellertracking, keinen Kunden-/Bestellimport und keine Nachrichtensynchronisation. Lokale Berichte werden 30 Tage aufbewahrt. Deaktivierung und Deinstallation stoppen Jobs und Feed-Abruf, bestätigen aber keine Entfernung bereits veröffentlichter Anzeigen. Bei Datenbeibehaltung bleiben Einstellungen erhalten; vollständige Deinstallation entfernt nur Plugin-Tabellen und private Feed-Dateien. Optimierte Medienkopien verbleiben in der Händler-Medienverwaltung.
+Es gibt kein Herstellertracking, keinen Kunden-/Bestellimport und keine Nachrichtensynchronisation. Beim Speichern eines Berichts werden ältere Berichte desselben Feeds nach 30 Tagen gelöscht. Für inaktive Feeds ist eine eigene Aufbewahrungsroutine nötig; es gibt keinen unabhängigen periodischen Löschlauf. Deaktivierung und Deinstallation stoppen Jobs und Feed-Abruf, bestätigen aber keine Entfernung bereits veröffentlichter Anzeigen. Bei Datenbeibehaltung bleiben Einstellungen erhalten; vollständige Deinstallation entfernt nur Plugin-Tabellen und private Feed-Dateien. Optimierte Medienkopien verbleiben in der Händler-Medienverwaltung.
 
 Support: https://stefanpilz.ltd/kontakt. Teilen Sie Versionen und anonymisierte Fehlercodes, keine Passwörter, Feed-URLs, privaten Kontaktdaten oder signierten Lizenzdaten.
 
