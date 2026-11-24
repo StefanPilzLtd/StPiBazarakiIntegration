@@ -7,8 +7,8 @@ Stand: 24.11.2026. Der Auftrag ist **nicht vollständig abgeschlossen** und die 
 | 1 | Projektziel | Teilweise | Lokale Erweiterung implementiert; kein vollständig validierter Bazaraki-Produktivbetrieb. |
 | 2 | Hersteller und Projektidentität | Vorbereitet | Eigenständiger Namespace und Hersteller-Metadaten; keine Zertifizierungsbehauptung. |
 | 3 | Bestehende Shopware-Integrationen berücksichtigen | Recherchiert | Nachbarprojekte nur gelesen, nicht verändert; gemeinsame Positionierung dokumentiert. |
-| 4 | Registrierung bei Bazaraki Pro und Technologiepartnerschaft | Blockiert | Englische Partner-/Entwickleranfrage nach ausdrücklicher Freigabe einmal über das Pro-Formular eingereicht; HTTP 200 und sichtbare Bestätigung. Betreiberantwort, tatsächliche Registrierung und Partnerschaft fehlen. |
-| 5 | Entwicklerzugang und technische Anfrage | Blockiert | Technischer Fragenkatalog eingereicht; Antwort ausstehend und kein Entwicklerzugang. |
+| 4 | Registrierung bei Bazaraki Pro und Technologiepartnerschaft | Blockiert | Englische Partner-/Entwickleranfrage nach ausdrücklicher Freigabe einmal über das Pro-Formular eingereicht; HTTP 200 und sichtbare Bestätigung. Automatische Eingangsbestätigung liegt laut Hersteller vor; fachliche Betreiberantwort, tatsächliche Registrierung und Partnerschaft fehlen. |
+| 5 | Entwicklerzugang und technische Anfrage | Blockiert | Technischer Fragenkatalog eingereicht und automatisch bestätigt; fachliche Antwort ausstehend und kein Entwicklerzugang. |
 | 6 | Schnittstellenrecherche | Recherchiert | Offizielle XML-Hinweise bestätigt; kompletter Transport und weitere APIs nicht bestätigt. docs/api/capabilities.md. |
 | 7 | Nutzungsbedingungen und Anzeigenregeln | Teilweise getestet | Dokumentierte Regeln lokal geprüft; Besitz, Bildinhalt und individuelle Pro-Verträge bleiben Händler-/Betreiberprüfung. |
 | 8 | Wettbewerbsanalyse | Recherchiert | Primärquellenbasierter begrenzter Marktvergleich; keine unbelegte Alleinstellungsbehauptung. |

@@ -31,6 +31,7 @@
   "successNotice": "Thank you! Data submitted successfully Done",
   "completedAtUtc": "2026-11-24T20:32:33.776Z",
   "formErrors": [],
-  "scope": "Public Bazaraki Pro contact-form acknowledgement only. No recipient inbox delivery, reply, account creation, XML access, partnership approval or directory activation verified.",
-  "requestFile": "docs/partner/bazaraki/request.en.md"
+  "scope": "Public Bazaraki Pro contact-form acknowledgement. Subsequent manufacturer-reported automatic email receipt is summarized separately in acknowledgement.json. No technical reply, account creation, XML access, partnership approval or directory activation verified.",
+  "requestFile": "docs/partner/bazaraki/request.en.md",
+  "subsequentAcknowledgement": "docs/partner/bazaraki/acknowledgement.json"
 }

@@ -1,0 +1,17 @@
+{
+  "source": "Bazaraki automatic acknowledgement pasted by the manufacturer in this conversation",
+  "reportedByManufacturerOn": "2026-11-24",
+  "operatorReceiptAcknowledged": true,
+  "automaticAcknowledgement": true,
+  "languages": [
+    "en",
+    "el"
+  ],
+  "summary": "The supplied automatic message confirms receipt of the inquiry and says Bazaraki will respond. It provides no technical specification, account, rights or approval.",
+  "technicalReplyReceived": false,
+  "partnerApprovalReceived": false,
+  "developerAccountGranted": false,
+  "xmlAccessGranted": false,
+  "mailboxIndependentlyInspected": false,
+  "privacy": "Only this status summary is retained. Full email quotation, tracking/request identifiers, private unsubscribe link and its token are omitted."
+}
