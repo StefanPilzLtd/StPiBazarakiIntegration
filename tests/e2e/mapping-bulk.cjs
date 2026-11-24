@@ -70,7 +70,7 @@ async function chooseEntity(page, label, search, resultLabel) {
     // visible selection surface first, just as a merchant does.
     await page.locator('.sw-select').filter({ has: input }).locator('.sw-select__selection').click();
     await input.fill(search);
-    await page.locator('.sw-select-result-list').getByText(resultLabel, { exact: true }).last().click();
+    await page.locator('.sw-select-result').getByText(resultLabel, { exact: true }).last().click();
 }
 
 (async () => {
@@ -149,7 +149,7 @@ async function chooseEntity(page, label, search, resultLabel) {
                 const input = page.getByLabel(t.bulkProducts, { exact: true });
                 await input.click();
                 await input.fill(nativeProduct.productNumber);
-                await page.locator('.sw-select-result-list').getByText(nativeProduct.name || nativeProduct.translated?.name, { exact: true }).last().click();
+                await page.locator('.sw-select-result').getByText(nativeProduct.name || nativeProduct.translated?.name, { exact: true }).last().click();
                 await input.press('Escape');
             };
             const batch = async (buttonLabel, expected, name) => {

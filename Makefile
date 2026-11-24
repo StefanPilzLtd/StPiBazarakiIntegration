@@ -51,7 +51,7 @@ test-live:
 	python3 scripts/live-prerequisites.py
 validate:
 	$(APP) /usr/local/bin/composer validate --no-check-publish $(PLUGIN)/composer.json
-	$(APP) /usr/local/bin/shopware-cli extension validate $(PLUGIN) --store-compliance
+	$(APP) /usr/local/bin/shopware-cli extension validate $(PLUGIN) --full --store-compliance
 screenshots: test-e2e
 package:
 	python3 scripts/package.py
