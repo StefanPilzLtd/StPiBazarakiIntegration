@@ -1,0 +1,4 @@
+{% block sw_product_detail_content_tabs_general %}
+    {% parent %}
+    <sw-tabs-item v-if="acl.can('stpi_bazaraki.viewer')" :route="{ name: 'sw.product.detail.stpiBazaraki', params: { id: $route.params.id } }">{{ $tc('stpi-bazaraki.title') }}</sw-tabs-item>
+{% endblock %}

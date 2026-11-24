@@ -1,0 +1,207 @@
+{
+  "reviewDate": "2026-11-24",
+  "statusVocabulary": [
+    "nicht verfügbar",
+    "recherchiert",
+    "implementiert",
+    "lokal getestet",
+    "gegen Mock getestet",
+    "offiziell validiert",
+    "offiziell getestet",
+    "produktiv getestet",
+    "produktiv freigegeben",
+    "aufgrund fehlender Berechtigungen blockiert"
+  ],
+  "officiallyValidated": false,
+  "officiallyTested": false,
+  "productionTested": false,
+  "productionApproved": false,
+  "features": [
+    {
+      "feature": "Offizielle Bazaraki-XML-Freigabe",
+      "statuses": [
+        "recherchiert",
+        "aufgrund fehlender Berechtigungen blockiert"
+      ],
+      "evidence": "docs/api/capabilities.md",
+      "scope": "Vollständiger Vertrag und Händlerfreigabe fehlen."
+    },
+    {
+      "feature": "XML-Transportgenerator",
+      "statuses": [
+        "implementiert",
+        "lokal getestet",
+        "gegen Mock getestet"
+      ],
+      "evidence": "tests/Unit/FeedTest.php",
+      "scope": "Ausschließlich synthetischer Transportvertrag geprüft. Bundled-Vertrag absichtlich unvollständig."
+    },
+    {
+      "feature": "Öffentlicher Feed-Abruf",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "tests/e2e/run.cjs",
+      "scope": "Schlüsselwiderruf/disabled-503 über HTTP; kein offiziell valides Feed-Artefakt geliefert."
+    },
+    {
+      "feature": "Kategorie-/Attributprüfung",
+      "statuses": [
+        "recherchiert",
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "src/Resources/taxonomy/reviewed.json",
+      "scope": "Acht Profile, keine Volltaxonomie und keine offizielle Importabnahme."
+    },
+    {
+      "feature": "Native Produktzuordnung und Bruttopreis",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "tests/Integration/smoke.php",
+      "scope": "31 Assertions im realen Core; vollständige Varianten-/Vererbungsmatrix offen."
+    },
+    {
+      "feature": "Bestand / verkauft / deaktiviert / fehlend",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "tests/Integration/smoke.php",
+      "scope": "Lokale Zustände und Ausschluss. Keine bestätigte Fernlöschung."
+    },
+    {
+      "feature": "Atomare Speicherung und Duplikatsperren",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "tests/Unit/FeedTest.php",
+      "scope": "Letztes Artefakt, lokale und globale Sperre, Leerschutz; kein echter Bazaraki-Abruf."
+    },
+    {
+      "feature": "Standorte und Konten",
+      "statuses": [
+        "implementiert",
+        "lokal getestet",
+        "gegen Mock getestet"
+      ],
+      "evidence": "src/Configuration/ConfigurationService.php",
+      "scope": "Basic-Grenzen und kontobezogene lokale Zuordnung; keine bestätigten Betreiberrechte oder Filialbestände."
+    },
+    {
+      "feature": "Textvorlagen / Preisregeln",
+      "statuses": [
+        "implementiert",
+        "lokal getestet",
+        "gegen Mock getestet"
+      ],
+      "evidence": "tests/Unit/DomainTest.php",
+      "scope": "Reale Basic-Sperre geprüft; Premium nur Test-Provider. Umfangreiche Regelhierarchie nicht vollständig."
+    },
+    {
+      "feature": "Bildoptimierung",
+      "statuses": [
+        "implementiert",
+        "lokal getestet",
+        "gegen Mock getestet"
+      ],
+      "evidence": "tests/Unit/MediaTest.php",
+      "scope": "Original bleibt erhalten. Native Ablage/Medienauswahl und offizielle IAP noch umfassend zu testen."
+    },
+    {
+      "feature": "Lokale Kosten-/CSV-Berichte",
+      "statuses": [
+        "implementiert",
+        "lokal getestet",
+        "gegen Mock getestet"
+      ],
+      "evidence": "tests/Unit/AnalyticsTest.php",
+      "scope": "Manuell eingegebene Kosten, keine Plattform-Analysedaten."
+    },
+    {
+      "feature": "Offizielle Anzeigen-/Lead-/Analytics-/Promotion-API",
+      "statuses": [
+        "nicht verfügbar",
+        "recherchiert"
+      ],
+      "evidence": "docs/api/capabilities.md",
+      "scope": "Keine bestätigte autorisierte öffentliche Schnittstelle; kein Scraping und kein privater API-Ersatz."
+    },
+    {
+      "feature": "Native Administration / Produktdetail",
+      "statuses": [
+        "implementiert"
+      ],
+      "evidence": "src/Resources/app/administration/src/module/stpi-bazaraki",
+      "scope": "Native Kompilierung erfolgreich; vollständige Browser-/Locale-Matrix noch offen."
+    },
+    {
+      "feature": "Signierte Core-IAP-Prüfung",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "src/Entitlements/ShopwareInAppPurchaseAdapter.php",
+      "scope": "Echte Basic-Verweigerung; kein aktives offizielles Premium-Entitlement."
+    },
+    {
+      "feature": "IAP-Tarife und Add-on-Entscheidungen",
+      "statuses": [
+        "recherchiert",
+        "implementiert",
+        "gegen Mock getestet",
+        "aufgrund fehlender Berechtigungen blockiert"
+      ],
+      "evidence": "docs/monetization/iap-catalog.md",
+      "scope": "Katalog unregistriert. Offizielle Wildcard/Kauf/Upgrade/Downgrade nicht erfolgt. Leads immer gesperrt."
+    },
+    {
+      "feature": "Partner-/Pro-/Entwicklerzugang",
+      "statuses": [
+        "recherchiert",
+        "aufgrund fehlender Berechtigungen blockiert"
+      ],
+      "evidence": "docs/partner/bazaraki/status.md",
+      "scope": "Anfrage vorbereitet, automatischer Versand abgelehnt, keine Registrierung oder Zertifizierung."
+    },
+    {
+      "feature": "Privates GitHub / Remote-CI",
+      "statuses": [
+        "implementiert",
+        "aufgrund fehlender Berechtigungen blockiert"
+      ],
+      "evidence": ".github/workflows/quality.yml",
+      "scope": "Lokales Git und Workflows vorhanden; kein erstelltes Remote, kein CI-Lauf."
+    },
+    {
+      "feature": "Store-/Marketing-/IAP-Texte",
+      "statuses": [
+        "implementiert"
+      ],
+      "evidence": "store",
+      "scope": "Unveröffentlichte DE/EN/EL-Entwürfe; keine Account-Prüfung oder Veröffentlichung."
+    },
+    {
+      "feature": "Monitoring",
+      "statuses": [
+        "recherchiert",
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "docs/api/monitor-baseline.json",
+      "scope": "Neun offizielle Quellen mit erfolgreichem Abruf/Hash. Geplanter Workflow ohne Remote nicht aktiv."
+    },
+    {
+      "feature": "Produktiver Gesamtbetrieb",
+      "statuses": [
+        "nicht verfügbar"
+      ],
+      "evidence": "docs/developer/release-gates.json",
+      "scope": "Kein Eintrag ist produktiv freigegeben. Definition of Done nicht erfüllt."
+    }
+  ]
+}

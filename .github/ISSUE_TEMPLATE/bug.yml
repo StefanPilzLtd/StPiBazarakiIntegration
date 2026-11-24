@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible integration defect
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include versions and anonymized error codes. Never include tokens or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction and evidence
+    validations:
+      required: true

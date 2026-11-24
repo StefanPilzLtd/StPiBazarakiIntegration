@@ -1,0 +1,22 @@
+{
+  "name": "Bazaraki Listing Manager",
+  "shortDescription": "Prepare and locally validate Bazaraki product listings in Shopware. Development build; public XML import has not been approved.",
+  "highlights": [
+    "Native Shopware management and product-detail tab",
+    "Traceable category and required-attribute validation",
+    "Stock and variant checks without shop-price changes",
+    "Protected configuration and feed-key rotation",
+    "Free Basic validation and official Shopware IAP architecture"
+  ],
+  "keywords": [
+    "Bazaraki",
+    "XML feed",
+    "Shopware Cyprus",
+    "Listing manager",
+    "Product data"
+  ],
+  "status": "unpublished_draft",
+  "externalCosts": "Bazaraki charges require operator confirmation",
+  "certified": false,
+  "productionApproved": false
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Διαχείριση αγγελιών Bazaraki",
+  "shortDescription": "Προετοιμασία και τοπικός έλεγχος αγγελιών προϊόντων Bazaraki στο Shopware. Έκδοση ανάπτυξης χωρίς έγκριση δημόσιας εισαγωγής XML.",
+  "highlights": [
+    "Εγγενής διαχείριση Shopware και καρτέλα προϊόντος",
+    "Σαφής έλεγχος κατηγορίας και υποχρεωτικών χαρακτηριστικών",
+    "Έλεγχοι αποθέματος και παραλλαγών χωρίς αλλαγή τιμών καταστήματος",
+    "Προστατευμένες ρυθμίσεις και ανανέωση κλειδιού XML",
+    "Δωρεάν έλεγχοι Basic και επίσημη αρχιτεκτονική Shopware IAP"
+  ],
+  "keywords": [
+    "Διασύνδεση Bazaraki",
+    "Bazaraki XML",
+    "Shopware Κύπρος",
+    "Αγγελίες προϊόντων",
+    "Διαχείριση αγγελιών"
+  ],
+  "status": "unpublished_draft",
+  "externalCosts": "Bazaraki charges require operator confirmation",
+  "certified": false,
+  "productionApproved": false
+}

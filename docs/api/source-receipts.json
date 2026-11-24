@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=263",
+    "checked": "2026-11-24",
+    "sha256": "a514a37a1a7cad8d0702b709b94a8ab2584693939706298f74b8a78b2ba4e9eb",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  },
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=101",
+    "checked": "2026-11-24",
+    "sha256": "fd48108385997f37babb181be9b41ab65e0bad04bb11e41c48bb8390729b1599",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  },
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=94",
+    "checked": "2026-11-24",
+    "sha256": "3e8b0336e4f3b0d3134690587e8c2e2c3757a74e3b238137f9473e05d534efb8",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  },
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=91",
+    "checked": "2026-11-24",
+    "sha256": "6aba3e0606d2232b4f9eee5691c4ae6e132b816219bc47ede203aaf9e82f248d",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  },
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=309",
+    "checked": "2026-11-24",
+    "sha256": "8cec0eb0701b47295d7f614d612145593f5be7bd439887597787487df830cdc9",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  },
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=163",
+    "checked": "2026-11-24",
+    "sha256": "97fc038bfac52d59a20d2aa441f6be470c7f2d12597e3afeb316ac75713fbe19",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  },
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=2282",
+    "checked": "2026-11-24",
+    "sha256": "eda73c7cc8f9312ecaa8ac8542a1a243d60a5ddddd528541794935368b06eaa5",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  },
+  {
+    "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=81",
+    "checked": "2026-11-24",
+    "sha256": "cabd66a950344cf243cc497020d560e0d53172b3e049fa3f1c3fb33702d7e9e3",
+    "httpStatus": 200,
+    "scope": "documented category attributes only; no import acceptance"
+  }
+]

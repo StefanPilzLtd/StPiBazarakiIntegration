@@ -1,0 +1,22 @@
+{
+  "name": "Bazaraki Anzeigen & Produktintegration",
+  "shortDescription": "Produktdaten für Bazaraki in Shopware vorbereiten und lokal prüfen. Entwicklungsfassung; noch keine Freigabe für öffentliche XML-Imports.",
+  "highlights": [
+    "Native Shopware-Verwaltung und Produktdetail",
+    "Nachvollziehbare Kategorie- und Pflichtattributprüfung",
+    "Bestands- und Variantenprüfung ohne Shopänderungen",
+    "Geschützte Konfiguration und Feed-Schlüssel",
+    "Kostenlose Basic-Prüfungen, offizielle Shopware-IAP-Architektur"
+  ],
+  "keywords": [
+    "Bazaraki",
+    "XML Feed",
+    "Shopware Zypern",
+    "Anzeigenverwaltung",
+    "Produktdaten"
+  ],
+  "status": "unpublished_draft",
+  "externalCosts": "Bazaraki charges require operator confirmation",
+  "certified": false,
+  "productionApproved": false
+}

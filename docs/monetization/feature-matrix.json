@@ -1,0 +1,56 @@
+{
+  "extension": "StPiBazarakiIntegration",
+  "baseFree": true,
+  "group": "bazaraki-plans",
+  "catalogRegistered": false,
+  "features": {
+    "listing-optimizer": {
+      "professional": true,
+      "advanced": true,
+      "addonIdentifier": "listing-optimizer",
+      "implemented": true,
+      "officiallyTested": false,
+      "saleEnabled": false
+    },
+    "advanced-pricing": {
+      "professional": true,
+      "advanced": true,
+      "addonIdentifier": "advanced-pricing",
+      "implemented": true,
+      "officiallyTested": false,
+      "saleEnabled": false
+    },
+    "image-optimization": {
+      "professional": true,
+      "advanced": true,
+      "addonIdentifier": null,
+      "implemented": true,
+      "officiallyTested": false,
+      "saleEnabled": false
+    },
+    "multi-account": {
+      "professional": false,
+      "advanced": true,
+      "addonIdentifier": "multi-account",
+      "implemented": true,
+      "officiallyTested": false,
+      "saleEnabled": false
+    },
+    "analytics": {
+      "professional": false,
+      "advanced": true,
+      "addonIdentifier": "analytics",
+      "implemented": true,
+      "officiallyTested": false,
+      "saleEnabled": false
+    },
+    "lead-management": {
+      "professional": false,
+      "advanced": false,
+      "addonIdentifier": "lead-management",
+      "implemented": false,
+      "officiallyTested": false,
+      "saleEnabled": false
+    }
+  }
+}

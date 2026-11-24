@@ -1,0 +1,13 @@
+{
+  "name": "stpi-bazaraki-integration-dev",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint src/Resources/app/administration/src",
+    "test:e2e": "node tests/e2e/run.cjs"
+  },
+  "devDependencies": {
+    "eslint": "^10.15.0",
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,56 @@
+name: quality
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  quality:
+    name: php-and-admin-quality
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4']
+        shopware: ['6.7.16.1']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bcmath, dom, gd, intl, mbstring, pdo_mysql, sodium, xmlwriter, zip
+          coverage: xdebug
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: composer validate --no-check-publish
+      - run: composer install --working-dir=dev/tools --no-interaction --prefer-dist
+      - run: composer create-project shopware/production:${{ matrix.shopware }} "$RUNNER_TEMP/bazaraki-core" --no-scripts --no-interaction
+      - run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: dev/tools/vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --allow-risky=yes --dry-run --diff
+      - run: dev/tools/vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=512M
+        env: {SHOPWARE_ROOT: '${{ runner.temp }}/bazaraki-core'}
+      - run: dev/tools/vendor/bin/phpunit --coverage-clover artifacts/coverage.xml --log-junit artifacts/unit.xml
+        env:
+          SHOPWARE_ROOT: ${{ runner.temp }}/bazaraki-core
+          XDEBUG_MODE: coverage
+      - run: python3 scripts/check-coverage.py artifacts/coverage.xml > artifacts/business-coverage.json
+      - run: npm ci
+      - run: npm run lint
+      - run: python3 scripts/check-snippets.py
+      - run: composer audit --working-dir=dev/tools --locked --format=json > artifacts/dependency-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: quality-evidence, path: artifacts/}
+  integration:
+    name: integration-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: make setup
+      - run: make build
+      - run: make test-integration
+      - run: docker compose --env-file dev/.env -f dev/compose.yaml exec -T app /usr/local/bin/npm --prefix custom/plugins/StPiBazarakiIntegration ci
+      - run: make test-e2e
+      - run: make validate
+      - run: make package
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: integration-evidence, path: 'artifacts/'}

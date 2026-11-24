@@ -1,0 +1,12 @@
+# Integration-directory / backlink status
+
+Project: StPiBazarakiIntegration. Checked 24 November 2026.
+
+| Category | Actual state | Public evidence |
+|---|---|---|
+| Publicly verified backlink | None | No Bazaraki directory backlink verified |
+| Submitted directory entry | None | No entry submitted |
+| Awaiting directory activation | None | No approval or activation notice received |
+| Technology cooperation / test access inquiry | Prepared separately | See status.md; not a backlink submission |
+
+An outreach submission must not be labelled a verified backlink, partner certification or directory listing. No private confirmation URLs, mail archives, access tokens or verification codes belong in this file. Maintain the central copy under the globally requested project path whenever this tracker changes.

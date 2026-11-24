@@ -1,0 +1,68 @@
+# Merchant guide
+
+**Development build 1.0.0. No production release or operator approval.** Public feed delivery is intentionally disabled until the full Bazaraki XML contract and controlled test import are confirmed. The screens support local preparation and validation now.
+
+## Accounts and prerequisites
+
+Bazaraki Pro advertises business XML importing. Confirm your own account's eligibility, supported goods/categories, XML activation, costs, refresh schedule and removal behavior with Bazaraki. Do not create a developer test account as a fictitious retailer. Identity, SMS, terms, payment and contract steps belong to the authorized account holder. Official sources: https://pro.bazaraki.com/, https://www.bazaraki.com/help/, https://www.bazaraki.com/about/rules/.
+
+The current local test target is self-hosted Shopware 6.7.16.1 and PHP 8.4. Required extensions include BCMath, DOM, mbstring, XMLWriter and GD. No wider version range is claimed. Native Shopware IAP was introduced in 6.6.9.0; this does not establish plugin compatibility with 6.6. No additional storefront scripts, checkout changes or payment integration are installed.
+
+## Installation and permissions
+
+Use a staging shop and the exact reviewed ZIP. Install/activate through Shopware's extension management, then grant the necessary Bazaraki privileges in native roles. Viewer, configuration, accounts, locations, feeds, mappings, listing edits, generation, token management, pricing, templates, media, analytics, exports and plans are distinct capabilities. Grant purchase access only to authorized staff. System administrators retain normal Shopware permissions.
+
+## Setup in Shopware
+
+Open Catalogues → Bazaraki Listing Manager → Setup. Create a merchant label, then choose the actual locality from documented IDs. Never choose an invented branch. Choose a gross-price EUR sales channel and a configured listing language. Save one Basic feed. Choose a dynamic product group or explicitly opt products in through their Bazaraki product-detail tab. An empty group selection never silently exports all products. Basic has no artificial product-count cap.
+
+Public activation is currently blocked. There is no fake connection test or API-password field. After the operator contract is implemented, merchant account/import approval, ownership and image review must be confirmed before activation. Give a feed URL to Bazaraki only as part of an authorized import procedure.
+
+## Category and attribute mapping
+
+Map a Shopware category to one reviewed Bazaraki profile. The current profiles cover laptops, sofas, washing machines, refrigerators/freezers, tools, bicycles, men's shoes and televisions. A local profile is not an officially accepted category integration. Required fields are marked with an asterisk. Values must belong to the selected category: condition is not guessed; bicycles also need bike type and shoes need size. Unknown or ambiguous mappings are invalid.
+
+The UI configures static official values. The dedicated Administration API also supports explicit custom-field and property-group mappings with a value conversion table. It never evaluates expressions or automatically invents a manufacturer, model, colour, size or state. Review mappings when the dated taxonomy snapshot changes. Automatic taxonomy downloads are not enabled without operator permission.
+
+## Product selection, used goods and variants
+
+In a product's Bazaraki tab choose the feed, opt in/out, mark sold locally, choose the category and supply mandatory values. Used goods need accurate condition data and original images of their actual state. A product family may use one explicitly selected representative variant. Parent placeholders and automatically duplicated size/colour variants are not independent advertisements. No re-posting to reset expiry or improve visibility is performed.
+
+Stock, minimum purchase and a nonnegative safety buffer determine physical availability. Inactive, sold or insufficient-stock goods are locally invalid. Original Shopware stock and prices are never changed. One family/item must not be duplicated across feeds or locations. Review sold goods in Bazaraki separately; local sold status is not proof of remote deactivation.
+
+## Preview, validation and feed safety
+
+Products & listings is paginated and searchable. Preview the actual selected product text, price, official attributes, local state and validation codes. Required checks are free. Description HTML is converted to plain text; links, contact details, prohibited title phrases and the Bazaraki name in descriptions are rejected. Do not put contact information or misleading promotional words in photos. Ownership and visual truth still require human review.
+
+Local validation reports selected, valid and invalid counts. A ready local record is not a published, moderated or paid Bazaraki advertisement. Export a local CSV diagnostic report if required; dangerous formula prefixes are escaped. Reports never contain feed tokens.
+
+Generation uses streaming batches, an exclusive lock and atomic last-good snapshots. Empty, failed, duplicate or unusually reduced output cannot replace the previous valid artifact. Invalid selected goods hold publication rather than silently changing existing ads. Known transport activation remains blocked; no production import or remote deletion behavior has yet been tested.
+
+## Feed URL and automation
+
+Token rotation requires the separate secrets privilege. The URL is a bearer secret and appears once; rotation immediately revokes the previous key. Store it securely and configure web-server/proxy/APM logging to redact the entire feed path. Production requires HTTPS. A normal feed request only reads a prebuilt file; it never regenerates the catalogue or contacts external services. Disabled delivery returns an unsuccessful response, never an empty successful feed.
+
+The hourly local scheduled task queues builds only for enabled feeds. Configure Shopware's own worker and scheduler. Per-feed locks and execution-time entitlement checks remain active. A successful local task says nothing about when Bazaraki retrieves or moderates the file.
+
+## Plans, pricing, text and images
+
+Basic permanently includes every requirement for a valid compliant feed. Proposed Professional features are text templates, exact-decimal price rules and local image copies. Proposed Advanced adds multiple local accounts/locations and merchant-cost scenarios, subject to Bazaraki permission. These offers are not yet registered or sold. The official Shopware checkout must supply actual pricing and terms. There is no separate payment server or manufacturer licence key.
+
+Templates use supplied product variables only and never evaluate code. Price rules support fixed/percentage adjustments, cost/margin floors, rounding and explicit bounds; they affect the prospective ad only. Local image optimization reads the Shopware public filesystem, creates a derivative and preserves the original. It does not remove watermarks, add logos or invent product views. No private media or URL downloads are processed.
+
+Local cost scenarios distinguish merchant-entered costs from platform data. Bazaraki views, messages, inquiries, promotions and fees are not automatically retrieved. Lead management remains unavailable without an official authorized interface. Do not purchase it based on an assumed API.
+
+## Upgrade, downgrade, cancellation and errors
+
+Use the official Shopware licence refresh and account controls. Real wildcard tests are still required. On entitlement loss, dependent work stops and configurations are preserved. A feed depending on a lost paid feature is held at its last valid version; do not assume it continues to update stock. Review existing ads in Bazaraki. An unaffected Basic feed remains independent of premium purchases once the official transport is approved.
+
+For invalid data, correct the indicated category, condition, location, text, price or media issue and validate again. For excessive removals, compare the selected assortment and the previous snapshot before changing limits. Never replace a missing data source with an empty feed. Consult the release report for known blockers instead of retrying unconfirmed live imports.
+
+## Privacy and uninstall
+
+No manufacturer tracking, buyer data, order import or messaging synchronization is included. Configuration and local code/count reports are stored in the merchant installation. Reports retain 30 days; only current/previous good feed artifacts are retained by normal cleanup. Keep-data uninstall preserves configuration, full uninstall removes only plugin tables and private feed artifacts. Optimized media copies remain merchant-managed Shopware media. Disabling/uninstalling removes feed availability and stops jobs; it does not prove remote withdrawal. Contact Bazaraki for already published advertisements.
+
+Support: https://stefanpilz.ltd/kontakt. Share versions and anonymized codes; never send passwords, signed claims, private phone data or complete feed URLs in public tickets.
+
+
+Sold, explicitly excluded and unavailable products are tracked as local exclusions; invalid available products hold a rebuild. Any reduction is additionally protected by the removal threshold. A completely empty selection never replaces the last valid feed. In particular, removal of the final sold item must be resolved manually with the operator. These local states do not confirm remote deletion.

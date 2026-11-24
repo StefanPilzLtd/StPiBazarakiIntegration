@@ -1,0 +1,64 @@
+# Händlerhandbuch
+
+**Entwicklungsstand 1.0.0. Keine Produktions- oder Store-Freigabe.** Öffentliche Feeds bleiben gesperrt, bis die vollständige XML-Spezifikation und ein kontrollierter Bazaraki-Testimport bestätigt sind. Die Administration dient bereits der lokalen Vorbereitung und Prüfung.
+
+## Voraussetzungen und Händlerkonto
+
+Bazaraki Pro beschreibt den Business-XML-Import. Klären Sie für Ihr eigenes Händlerkonto Berechtigung, unterstützte Waren/Kategorien, XML-Freischaltung, Gebühren, Abrufintervall und Entfernen verkaufter Waren. Ein Entwickler darf keinen Einzelhändler mit erfundenem Bestand vortäuschen. Identitätsprüfung, SMS, Vertragsannahme und Zahlungen erledigt der berechtigte Kontoinhaber. Offizielle Informationen: https://pro.bazaraki.com/, https://www.bazaraki.com/help/, https://www.bazaraki.com/about/rules/.
+
+Lokales Testziel ist Shopware 6.7.16.1 Self-hosted mit PHP 8.4, BCMath, DOM, mbstring, XMLWriter und GD. Andere Versionen sind nicht als kompatibel freigegeben. Shopware-IAP existiert ab 6.6.9.0; daraus folgt keine getestete Plugin-Kompatibilität mit 6.6. Das Plugin ändert weder Checkout noch Shoppreise oder Lagerbestand und lädt keine Storefront-Ressourcen.
+
+## Installation, Rollen und Einrichtung
+
+Installieren und aktivieren Sie das exakt geprüfte ZIP zunächst in einer Staging-Installation. Die nativen Rollen trennen Ansicht, Konfiguration, Konten, Standorte, Feeds, Mapping, Produktfreigabe, Generierung, Schlüssel, Preise, Vorlagen, Medien, Analysen, Exporte und Tarife. Kaufrechte erhalten ausschließlich dafür zuständige Mitarbeiter.
+
+Öffnen Sie Kataloge → Bazaraki Anzeigen & Produktintegration → Einrichtung. Legen Sie Händlerbezeichnung und tatsächlichen Standort anhand der dokumentierten Orts-IDs an. Wählen Sie einen Brutto-EUR-Verkaufskanal und eine konfigurierte Anzeigensprache. Speichern Sie einen Basic-Feed. Wählen Sie eine dynamische Produktgruppe oder geben Sie einzelne Produkte im Bazaraki-Bereich des Produktdetails ausdrücklich frei. Ohne Produktgruppe wird niemals stillschweigend das gesamte Sortiment ausgewählt. Es gibt keine künstliche Produktanzahlgrenze.
+
+Die öffentliche Aktivierung bleibt derzeit technisch gesperrt. Es gibt keinen erfundenen API-Schlüssel oder vorgetäuschten Verbindungstest. Nach Umsetzung des bestätigten Transportvertrags müssen Händler-/Importfreigabe, Verfügungsberechtigung und Bildprüfung vor Aktivierung bestätigt werden. Hinterlegen Sie eine Feed-URL nur im abgestimmten Bazaraki-Importverfahren.
+
+## Kategorien und Pflichtattribute
+
+Ordnen Sie eine Shopware-Kategorie eindeutig einem überprüften Bazaraki-Profil zu. Vorhanden sind Profile für Laptops, Sofas, Waschmaschinen, Kühl-/Gefriergeräte, Werkzeuge, Fahrräder, Herrenschuhe und Fernseher. Ein lokales Profil belegt noch keinen offiziell akzeptierten Import. Pflichtattribute sind mit * gekennzeichnet. Zustände werden nicht geraten; Fahrräder benötigen zusätzlich den Fahrradtyp, Schuhe die Größe.
+
+Die Oberfläche konfiguriert feste offizielle Werte. Über die geschützte Administration-API sind außerdem explizite Custom-Field- und Eigenschaftszuordnungen mit Wertetabelle möglich. Hersteller, Modell, Farbe oder Zustand werden nicht erfunden. Mehrdeutige Mappings und fremde Attributwerte verhindern die Exportbereitschaft. Taxonomieänderungen müssen versioniert geprüft werden; ein automatisches Sammeln von Kategorien ist nicht aktiviert.
+
+## Produkte, Varianten und Gebrauchtwaren
+
+Wählen Sie im Produktdetail einen Feed, Freigabe/Ausschluss, lokalen Verkauft-Status, Kategorie und Pflichtwerte. Gebrauchtwaren benötigen den tatsächlichen Zustand und passende Originalbilder. Für eine Variantenfamilie ist eine ausdrücklich ausgewählte repräsentative Variante vorgesehen. Eltern-Platzhalter und automatisch vervielfachte Größen-/Farbvarianten sind keine separaten Anzeigen. Es gibt keine automatische Neuveröffentlichung zur Verlängerung oder Platzierungsverbesserung.
+
+Tatsächlicher Bestand, Mindestabnahme und Sicherheitsbestand bestimmen die physische Verfügbarkeit. Inaktive, verkaufte und nicht ausreichend verfügbare Produkte sind lokal ungültig. Ein physischer Artikel darf nicht durch verschiedene Feeds oder Standorte dupliziert werden. Prüfen Sie verkaufte Artikel zusätzlich direkt bei Bazaraki: Eine lokale Kennzeichnung bestätigt keine dortige Deaktivierung.
+
+## Vorschau, Datenqualität und Feed-Sicherheit
+
+Die Produktübersicht lädt Seiten mit Suche. Prüfen Sie Titel, Beschreibung, Preis, Kategorieattribute, lokalen Status und Fehlerhinweise. Alle notwendigen Sicherheits-/Compliance-Prüfungen sind kostenlos. HTML-Beschreibungen werden als Klartext aufbereitet. Links, Kontaktdaten, dokumentierte Titel-Stoppwörter und „Bazaraki“ in Beschreibungen werden zurückgewiesen. Irreführende Bilder und Kontaktdaten im Bild sind unzulässig; Eigentum und Bildinhalt müssen Menschen prüfen.
+
+Die lokale Validierung zeigt ausgewählte, gültige und fehlerhafte Produkte. Ein lokal gültiger Datensatz bestätigt weder Veröffentlichung noch Moderation oder Zahlung. CSV-Diagnoseberichte sind kostenlos; Formelinjektionen werden abgefangen. Feed-Schlüssel werden nicht exportiert.
+
+Generierung und Ablage verwenden Batches, XML-Streaming, Sperre und atomaren Austausch. Leere, fehlerhafte, doppelte oder ungewöhnlich stark verkleinerte Ergebnisse ersetzen keinen gültigen Feed. Fehlerhafte Produkte führen zum Anhalten statt zum ungeprüften Entfernen vorhandener Anzeigen. Die produktive Transportsemantik ist noch nicht bestätigt.
+
+## Feed-URL und Automatisierung
+
+Die Schlüsselrotation benötigt ein eigenes Recht. Die URL ist vertraulich und wird einmal angezeigt; der alte Schlüssel wird sofort ungültig. Verwahren Sie die URL sicher und unterdrücken Sie deren Aufzeichnung in Proxy-, Webserver- und APM-Protokollen. Produktion erfordert HTTPS. Ein Abruf liest nur die vorhandene Datei und erzeugt weder den Feed neu noch externe Anfragen. Bei Deaktivierung wird kein erfolgreicher leerer Feed geliefert.
+
+Die lokale stündliche Aufgabe stellt Aufträge für aktivierte Feeds in die Shopware-Queue. Richten Sie Shopwares Worker und Scheduler ein. Sperren und aktuelle IAP-Prüfungen gelten auch bei der Ausführung. Ein erfolgreicher lokaler Lauf belegt keinen Bazaraki-Abruf.
+
+## Tarife und Optimierung
+
+Basic bleibt dauerhaft kostenlos und enthält alle Voraussetzungen für gültige Feeds. Professional ist für Textvorlagen, exakte Preisregeln und Bildderivate vorgesehen; Advanced zusätzlich für mehrere lokale Konten/Filialen und Händlerszenarien zu Kosten, jeweils vorbehaltlich Bazaraki-Erlaubnis. Angebote sind noch nicht registriert oder kaufbar. Tatsächliche Preise, Steuern und Bedingungen erscheinen ausschließlich im offiziellen Shopware-Kaufdialog.
+
+Vorlagen nutzen vorhandene Variablen und führen keinen Code aus. Preisregeln unterstützen feste/prozentuale Änderungen, Kosten/Mindestmarge, Rundung und Grenzen; Shoppreise bleiben unberührt. Bildoptimierung erstellt Kopien aus öffentlichen Shopware-Medien und verändert keine Originale, entfernt keine Wasserzeichen und erzeugt keine Produktabbildungen. Private Medien oder beliebige Download-URLs werden nicht verarbeitet.
+
+Kostenanalysen sind ausdrücklich Händlereingaben. Anzeigenaufrufe, Nachrichten, Anfragen, Gebühren und Promotions werden nicht automatisch von Bazaraki abgerufen. Anfrageverwaltung ist ohne offizielle Schnittstelle nicht verfügbar und darf nicht gekauft werden.
+
+## Upgrade, Downgrade, Fehler und Deinstallation
+
+Verwenden Sie Shopwares Lizenzaktualisierung und Kontoverwaltung. Offizielle Wildcard-Tests stehen noch aus. Bei Entitlement-Verlust stoppt die betroffene Automatisierung, Konfiguration bleibt erhalten. Ein davon abhängiger Feed wird auf dem letzten gültigen Stand gehalten und aktualisiert dann auch seine Bestände nicht weiter. Prüfen Sie vorhandene Anzeigen bei Bazaraki. Unbetroffene Basic-Feeds sind nach Transportfreigabe unabhängig von Premium.
+
+Korrigieren Sie gemeldete Kategorie-, Zustands-, Orts-, Text-, Preis- oder Bildfehler und prüfen Sie erneut. Bei überschrittener Entfernungsgrenze vergleichen Sie Sortiment und letzten Stand, bevor Sie Grenzen ändern. Ersetzen Sie eine ausgefallene Datenquelle niemals durch einen leeren Feed. Offene externe Voraussetzungen stehen im Releasebericht.
+
+Es gibt kein Herstellertracking, keinen Kunden-/Bestellimport und keine Nachrichtensynchronisation. Lokale Berichte werden 30 Tage aufbewahrt. Deaktivierung und Deinstallation stoppen Jobs und Feed-Abruf, bestätigen aber keine Entfernung bereits veröffentlichter Anzeigen. Bei Datenbeibehaltung bleiben Einstellungen erhalten; vollständige Deinstallation entfernt nur Plugin-Tabellen und private Feed-Dateien. Optimierte Medienkopien verbleiben in der Händler-Medienverwaltung.
+
+Support: https://stefanpilz.ltd/kontakt. Teilen Sie Versionen und anonymisierte Fehlercodes, keine Passwörter, Feed-URLs, privaten Kontaktdaten oder signierten Lizenzdaten.
+
+
+Verkaufte, explizit ausgeschlossene und nicht verfügbare Produkte werden lokal als Ausschluss geführt; fehlerhafte verfügbare Produkte halten einen Neubau an. Jede mögliche Bestandsverkleinerung bleibt zusätzlich durch die Entfernungsgrenze geschützt. Ein vollständig leeres Sortiment ersetzt niemals den letzten gültigen Feed. Deshalb muss insbesondere beim letzten verkauften Artikel die Entfernung beim Betreiber manuell geklärt werden. Diese lokalen Zustände bestätigen keine Fernlöschung.

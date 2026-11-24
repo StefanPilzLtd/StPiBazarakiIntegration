@@ -1,0 +1,122 @@
+{% block stpi_bazaraki_page %}
+<sw-page class="stpi-bazaraki">
+    <template #smart-bar-header><h2>{{ t('title') }}</h2></template>
+    <template #smart-bar-actions><mt-button :disabled="busy" @click="load">{{ t('refresh') }}</mt-button></template>
+    <template #content>
+        <sw-card-view>
+            <mt-banner variant="warning">{{ t('contractNotice') }}</mt-banner>
+            <sw-tabs :default-item="tab" @new-item-active="tab = $event">
+                <sw-tabs-item v-for="item in ['overview','setup','mappings','listings','tools','plans','help']" :key="item" :name="item" :active="tab === item" @click="tab = item">{{ t(item) }}</sw-tabs-item>
+            </sw-tabs>
+            <mt-card v-if="tab === 'overview'" :title="t('overview')" :is-loading="busy">
+                <p>{{ t('localOnly') }}</p>
+                <div class="stpi-bazaraki__stats"><div><strong>{{ state.feeds.length }}</strong><span>{{ t('feeds') }}</span></div><div><strong>{{ Object.keys(taxonomy.categories).length }}</strong><span>{{ t('reviewedCategories') }}</span></div><div><strong>—</strong><span>{{ t('remoteStatus') }}</span></div></div>
+                <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
+                <div class="stpi-bazaraki__actions">
+                    <mt-button v-if="acl.can('stpi_bazaraki.generate')" :disabled="busy || !feedId" @click="validate">{{ t('validate') }}</mt-button>
+                    <mt-button v-if="acl.can('stpi_bazaraki.generate')" :disabled="busy || !state.contractComplete || !feedId" @click="generate">{{ t('generate') }}</mt-button>
+                    <mt-button v-if="acl.can('stpi_bazaraki.configure')" :disabled="!feedId" @click="editFeed(feedId)">{{ t('edit') }}</mt-button>
+                </div>
+                <div v-if="report" class="stpi-bazaraki__report"><p>{{ t('valid') }}: {{ report.valid }} · {{ t('invalid') }}: {{ report.invalid }}</p><ul><li v-for="(count,code) in report.errors" :key="code">{{ code }}: {{ count }}</li></ul></div>
+                <mt-banner variant="info">{{ t('noPublishProof') }}</mt-banner>
+            </mt-card>
+            <template v-if="tab === 'setup' && acl.can('stpi_bazaraki.configure')">
+                <mt-card :title="t('onboarding')"><ol><li>{{ t('stepAccount') }}</li><li>{{ t('stepMap') }}</li><li>{{ t('stepValidate') }}</li><li>{{ t('stepTest') }}</li></ol></mt-card>
+                <mt-card :title="t('accounts')">
+                    <mt-text-field v-model="account.name" :label="t('name')" />
+                    <mt-button :disabled="busy || !account.name || !acl.can('stpi_bazaraki.accounts')" @click="save('account',account)">{{ t('save') }}</mt-button>
+                    <ul><li v-for="row in accounts" :key="row.id">{{ row.name }}</li></ul>
+                </mt-card>
+                <mt-card :title="t('locations')">
+                    <mt-select v-model="location.accountId" :label="t('account')" :options="accountOptions" />
+                    <mt-text-field v-model="location.name" :label="t('name')" />
+                    <mt-select v-model="location.district" :label="t('district')" :options="districtOptions" />
+                    <mt-button :disabled="busy || !location.district || !location.accountId || !acl.can('stpi_bazaraki.locations')" @click="save('location',location)">{{ t('save') }}</mt-button>
+                    <ul><li v-for="row in locations" :key="row.id">{{ row.name }} — {{ taxonomy.districts[row.district] }}</li></ul>
+                </mt-card>
+                <mt-card :title="t('feed')">
+                    <mt-text-field v-model="feed.name" :label="t('name')" />
+                    <mt-select v-model="feed.accountId" :label="t('account')" :options="accountOptions" />
+                    <sw-entity-single-select v-model:value="feed.salesChannelId" entity="sales_channel" :label="t('salesChannel')" />
+                    <sw-entity-single-select v-model:value="feed.languageId" entity="language" :label="t('language')" />
+                    <sw-entity-single-select v-model:value="feed.productStreamId" entity="product_stream" :label="t('productStream')" show-clearable-button />
+                    <mt-select v-model="feed.settings.locationId" :label="t('location')" :options="locationOptions" />
+                    <mt-number-field v-model="feed.settings.stockBuffer" :label="t('stockBuffer')" :min="0" :max="100000" />
+                    <mt-number-field v-model="feed.settings.removalLimitPercent" :label="t('removalLimit')" :min="0" :max="50" />
+                    <template v-if="acl.can('stpi_bazaraki.templates')">
+                        <mt-text-field v-model="feed.settings.titleTemplate" :label="t('titleTemplateLabel')" :disabled="!plans?.features?.['listing-optimizer']" />
+                        <mt-textarea v-model="feed.settings.descriptionTemplate" :label="t('descriptionTemplateLabel')" :disabled="!plans?.features?.['listing-optimizer']" />
+                    </template>
+                    <template v-if="acl.can('stpi_bazaraki.prices')">
+                        <mt-switch :model-value="!!feed.settings.priceRule" :label="t('usePriceRule')" :disabled="!plans?.features?.['advanced-pricing']" @update:model-value="togglePricing" />
+                        <template v-if="feed.settings.priceRule">
+                            <mt-text-field v-model="feed.settings.priceRule.percent" :label="t('percent')" :disabled="!plans?.features?.['advanced-pricing']" />
+                            <mt-text-field v-model="feed.settings.priceRule.fixed" :label="t('fixed')" :disabled="!plans?.features?.['advanced-pricing']" />
+                            <mt-number-field v-model="feed.settings.priceRule.stepCents" :label="t('roundingCents')" :min="1" :max="10000" :disabled="!plans?.features?.['advanced-pricing']" />
+                        </template>
+                    </template>
+                    <p>{{ t('selectionNotice') }}</p>
+                    <mt-button :disabled="busy || !feed.salesChannelId || !feed.languageId || !feed.accountId || !acl.can('stpi_bazaraki.feeds')" @click="save('feed',feed)">{{ t('save') }}</mt-button>
+                    <div class="stpi-bazaraki__actions"><mt-button v-if="acl.can('stpi_bazaraki.secrets')" :disabled="busy || !feedId" @click="token">{{ t('rotateToken') }}</mt-button></div>
+                    <mt-banner v-if="feedUrl" variant="warning">{{ t('tokenNotice') }}<code class="stpi-bazaraki__url">{{ feedUrl }}</code></mt-banner>
+                </mt-card>
+            </template>
+            <mt-card v-if="tab === 'mappings' && acl.can('stpi_bazaraki.configure')" :title="t('mappings')">
+                <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
+                <sw-entity-single-select v-model:value="mapping.shopwareCategoryId" entity="category" :label="t('shopwareCategory')" />
+                <mt-select v-model="mapping.bazarakiCategory" :label="t('bazarakiCategory')" :options="categoryOptions" @update:model-value="changeCategory" />
+                <p>{{ t('attributeNotice') }}</p>
+                <div v-for="field in mappingAttributes" :key="field.key">
+                    <mt-select v-if="field.values" :model-value="mapping.attributes[field.key]?.value" :label="`${field.label}${field.required ? ' *' : ''}`" :options="attributeOptions(field)" @update:model-value="setAttribute(field.key,$event)" />
+                    <mt-text-field v-else :model-value="mapping.attributes[field.key]?.value" :label="`${field.label}${field.required ? ' *' : ''}`" @update:model-value="setAttribute(field.key,$event)" />
+                </div>
+                <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId || !mapping.shopwareCategoryId || !mapping.bazarakiCategory || !acl.can('stpi_bazaraki.mapping')" @click="save('mapping',mapping)">{{ t('save') }}</mt-button><mt-button @click="newMapping">{{ t('new') }}</mt-button></div>
+                <ul><li v-for="row in mappings.filter(x => x.feedId === feedId)" :key="row.id"><mt-button variant="secondary" @click="editMapping(row)">{{ taxonomy.categories[row.bazarakiCategory]?.label }} · {{ row.shopwareCategoryId }}</mt-button></li></ul>
+            </mt-card>
+            <mt-card v-if="tab === 'listings'" :title="t('listings')">
+                <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
+                <mt-text-field v-model="search" :label="t('search')" @keyup.enter="page = 1; loadProducts()" />
+                <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId" @click="page = 1; loadProducts()">{{ t('loadProducts') }}</mt-button><mt-button v-if="acl.can('stpi_bazaraki.export')" :disabled="busy || !feedId" @click="exportReport">{{ t('export') }}</mt-button></div>
+                <sw-data-grid v-if="products.length" :data-source="products" :columns="productColumns" :show-selection="false" :show-actions="true" :is-loading="busy" @row-click="inspect">
+                    <template #actions="{ item }"><sw-context-menu-item @click="inspect(item)">{{ t('preview') }}</sw-context-menu-item></template>
+                </sw-data-grid>
+                <p v-else>{{ t('noProducts') }}</p>
+                <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || page <= 1" @click="page--; loadProducts()">{{ t('previous') }}</mt-button><span>{{ page }} · {{ total }}</span><mt-button :disabled="busy || page * 25 >= total" @click="page++; loadProducts()">{{ t('next') }}</mt-button></div>
+            </mt-card>
+            <template v-if="tab === 'tools'">
+                <mt-card :title="t('prices')"><p>{{ t('premiumNotice') }}</p><mt-text-field v-model="priceBase" :label="t('basePrice')" /><mt-text-field v-model="pricePercent" :label="t('percent')" /><mt-text-field v-model="priceFixed" :label="t('fixed')" /><mt-button :disabled="busy || !acl.can('stpi_bazaraki.prices')" @click="pricePreview">{{ t('preview') }}</mt-button><p>{{ priceResult }}</p></mt-card>
+                <mt-card :title="t('templates')"><mt-text-field v-model="titleTemplate" :label="t('template')" /><mt-text-field v-model="templateName" :label="t('productName')" /><mt-button :disabled="busy || !acl.can('stpi_bazaraki.templates')" @click="templatePreview">{{ t('preview') }}</mt-button><p>{{ templateResult }}</p></mt-card>
+                <mt-card v-if="acl.can('stpi_bazaraki.media')" :title="t('image-optimization')">
+                    <p>{{ t('mediaNotice') }}</p><sw-entity-single-select v-model:value="mediaId" entity="media" :label="t('sourceMedia')" />
+                    <mt-button :disabled="busy || !mediaId || !plans?.features?.['image-optimization']" @click="optimizeMedia">{{ t('optimizeImage') }}</mt-button>
+                    <p v-if="mediaResult">{{ t('createdMedia') }}: {{ mediaResult.mediaId }}</p>
+                </mt-card>
+                <mt-card v-if="acl.can('stpi_bazaraki.analytics')" :title="t('analytics')">
+                    <p>{{ t('costNotice') }}</p>
+                    <mt-text-field v-for="key in ['gross','taxRate','cost','listingFee','promotionFee']" :key="key" v-model="costScenario[key]" :label="t(key)" />
+                    <mt-button :disabled="busy || !plans?.features?.analytics" @click="calculateCosts">{{ t('calculateCosts') }}</mt-button>
+                    <pre v-if="costResult">{{ costResult }}</pre>
+                </mt-card>
+            </template>
+            <mt-card v-if="tab === 'plans'" :title="t('plans')">
+                <p>{{ t('iapNotice') }}</p><p>{{ t('currentPlan') }}: {{ plans?.tier || 'basic' }}</p>
+                <table class="stpi-bazaraki__table"><thead><tr><th>{{ t('feature') }}</th><th>{{ t('status') }}</th></tr></thead><tbody><tr v-for="(active,key) in plans?.features" :key="key"><td>{{ t(key) }}</td><td>{{ active ? t('active') : t('locked') }}</td></tr></tbody></table>
+                <p>{{ t('downgradeNotice') }}</p>
+                <div class="stpi-bazaraki__actions"><mt-button v-for="plan in planOptions" :key="plan" :disabled="!acl.can('stpi_bazaraki.purchase') || !plans?.checkoutCatalogRegistered || activePlan(plan)" @click="purchase(plan)">{{ t(plan) }}</mt-button><mt-button :disabled="busy || !acl.can('stpi_bazaraki.purchase')" @click="refreshLicense">{{ t('refreshLicense') }}</mt-button></div>
+            </mt-card>
+            <mt-card v-if="tab === 'help'" :title="t('help')"><p>{{ t('helpText') }}</p><ul><li><a href="https://pro.bazaraki.com/" target="_blank" rel="noopener noreferrer">Bazaraki Pro</a></li><li><a href="https://www.bazaraki.com/business-xml-guide/" target="_blank" rel="noopener noreferrer">{{ t('xmlGuide') }}</a></li><li><a href="https://www.bazaraki.com/about/rules/" target="_blank" rel="noopener noreferrer">{{ t('listingRules') }}</a></li><li><a href="https://stefanpilz.ltd/kontakt" target="_blank" rel="noopener noreferrer">Stefan Pilz Ltd</a></li></ul></mt-card>
+        </sw-card-view>
+        <sw-modal v-if="preview" :title="t('preview')" variant="large" @modal-close="preview = null">
+            <h3>{{ preview.title }}</h3><p class="stpi-bazaraki__description">{{ preview.description }}</p><p>{{ preview.price }} {{ preview.currency }}</p>
+            <p>{{ t('localState') }}: {{ preview.localState }} · {{ t('remoteStatus') }}: {{ t('unknown') }}</p>
+            <ul><li v-for="code in preview.errors" :key="code">{{ code }}</li></ul>
+            <template v-if="acl.can('stpi_bazaraki.listings')">
+                <mt-switch v-model="listing.settings.enabled" :label="t('include')" /><mt-switch v-model="listing.settings.representative" :label="t('representative')" /><mt-switch v-model="listing.settings.sold" :label="t('sold')" />
+                <mt-select v-model="listing.settings.category" :label="t('bazarakiCategory')" :options="categoryOptions" />
+                <mt-select v-for="field in listingAttributes" :key="field.key" v-model="listing.settings.attributes[field.key]" :label="`${field.label}${field.required ? ' *' : ''}`" :options="attributeOptions(field)" />
+                <mt-button :disabled="busy" @click="save('override',listing)">{{ t('save') }}</mt-button>
+            </template>
+        </sw-modal>
+    </template>
+</sw-page>
+{% endblock %}

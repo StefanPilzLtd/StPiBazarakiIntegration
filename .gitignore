@@ -1,0 +1,13 @@
+/vendor/
+/node_modules/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/artifacts/
+/dev/.env
+/dev/shop/
+/var/
+*.log
+/dev/tools/vendor/
+/dev/tools/.php-cs-fixer.cache
+/test-results/
+/playwright-report/

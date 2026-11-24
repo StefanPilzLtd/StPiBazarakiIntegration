@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<container xmlns="http://symfony.com/schema/dic/services" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd"><services><service id="StPiBazarakiIntegration\Core\Content\AccountDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_account"/></service>
+<service id="StPiBazarakiIntegration\Core\Content\LocationDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_location"/></service>
+<service id="StPiBazarakiIntegration\Core\Content\FeedDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_feed"/></service>
+<service id="StPiBazarakiIntegration\Core\Content\MappingDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_mapping"/></service>
+<service id="StPiBazarakiIntegration\Core\Content\ListingOverrideDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_listing_override"/></service>
+<service id="StPiBazarakiIntegration\Core\Content\BuildDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_build"/></service>
+<service id="StPiBazarakiIntegration\Configuration\ConfigurationService" autowire="true"><argument type="collection"><argument key="account" type="service" id="stpi_bz_account.repository"/><argument key="location" type="service" id="stpi_bz_location.repository"/><argument key="feed" type="service" id="stpi_bz_feed.repository"/><argument key="mapping" type="service" id="stpi_bz_mapping.repository"/><argument key="override" type="service" id="stpi_bz_listing_override.repository"/><argument key="build" type="service" id="stpi_bz_build.repository"/></argument></service>
+<service id="StPiBazarakiIntegration\Taxonomy\Taxonomy"><factory class="StPiBazarakiIntegration\Taxonomy\Taxonomy" method="bundled"/></service>
+<service id="StPiBazarakiIntegration\Entitlements\ShopwareInAppPurchaseAdapter" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Entitlements\PurchaseProvider" alias="StPiBazarakiIntegration\Entitlements\ShopwareInAppPurchaseAdapter"/>
+<service id="StPiBazarakiIntegration\Entitlements\FeatureDependencyResolver" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Entitlements\EntitlementService" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Entitlements\FeatureAccessGuard" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Entitlements\SubscriptionStatusService" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Pricing\PriceStrategy" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Optimization\TextTemplate" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Media\ImageOptimizer" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Availability\AvailabilityPolicy" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Listings\ListingValidator" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Security\FeedToken" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Security\ExceptionSubscriber" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Feed\RemovalGuard" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Feed\StreamingXmlWriter" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Feed\FeedBuilder" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Feed\GenerateFeedHandler" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Feed\FeedCommand" autowire="true" autoconfigure="true"></service>
+<service id="StPiBazarakiIntegration\Feed\AtomicFeedStore" autowire="true" autoconfigure="true"><argument>%kernel.project_dir%/files/stpi-bazaraki</argument></service>
+<service id="StPiBazarakiIntegration\Catalog\ProductCatalog" autowire="true" autoconfigure="true"><argument type="service" id="sales_channel.product.repository"/><argument type="service" id="Shopware\Core\System\SalesChannel\Context\SalesChannelContextFactory"/><argument type="service" id="Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder"/></service>
+<service id="StPiBazarakiIntegration\Feed\GenerateFeedsTask" autowire="true" autoconfigure="true"><tag name="shopware.scheduled.task"/></service>
+<service id="StPiBazarakiIntegration\Feed\GenerateFeedsTaskHandler" autowire="true" autoconfigure="true"><argument type="service" id="scheduled_task.repository"/><argument type="service" id="logger"/></service>
+<service id="StPiBazarakiIntegration\Administration\AdminController" autowire="true" autoconfigure="true" public="true"><tag name="controller.service_arguments"/><call method="setContainer"><argument type="service" id="service_container"/></call></service>
+<service id="StPiBazarakiIntegration\Feed\FeedController" autowire="true" autoconfigure="true" public="true"><tag name="controller.service_arguments"/><call method="setContainer"><argument type="service" id="service_container"/></call></service>
+<service id="StPiBazarakiIntegration\Media\MediaOptimizationService" autowire="true"><argument type="service" id="media.repository"/><argument type="service" id="shopware.filesystem.public"/></service>
+<service id="StPiBazarakiIntegration\Analytics\ProfitabilityCalculator" autowire="true"/>
+<service id="StPiBazarakiIntegration\Administration\MediaController" autowire="true" autoconfigure="true" public="true"><tag name="controller.service_arguments"/><call method="setContainer"><argument type="service" id="service_container"/></call></service>
+</services></container>

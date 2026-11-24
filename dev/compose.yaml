@@ -1,0 +1,53 @@
+name: stpi-bazaraki-dev
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${BAZARAKI_DB_PASSWORD:?Run scripts/setup.sh first}
+      MARIADB_DATABASE: bazaraki
+    volumes: ["database:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  app: &app
+    image: ghcr.io/shopware/docker-dev:php8.4-node24-caddy
+    working_dir: /var/www/html
+    entrypoint: ["/usr/local/bin/php"]
+    command: ["-S", "0.0.0.0:8000", "-t", "public"]
+    init: true
+    environment: {PHP_CLI_SERVER_WORKERS: 4}
+    volumes:
+      - ./shop:/var/www/html
+      - ..:/var/www/html/custom/plugins/StPiBazarakiIntegration
+    ports: ["127.0.0.1:${BAZARAKI_HTTP_PORT:-8178}:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+  worker:
+    <<: *app
+    profiles: ["workers"]
+    ports: []
+    command: ["bin/console", "messenger:consume", "async", "low_priority", "--time-limit=3600", "--memory-limit=256M"]
+  scheduler:
+    <<: *app
+    profiles: ["workers"]
+    ports: []
+    command: ["bin/console", "scheduled-task:run", "--time-limit=3600"]
+  browser:
+    image: mcr.microsoft.com/playwright:v1.63.0-noble
+    profiles: ["browser"]
+    working_dir: /plugin
+    init: true
+    ipc: host
+    entrypoint: ["xvfb-run", "-a", "node"]
+    command: ["tests/e2e/run.cjs"]
+    environment:
+      BAZARAKI_BASE_URL: http://app:8000
+      BAZARAKI_FIXTURE_DIR: /fixtures
+    volumes:
+      - ..:/plugin
+      - ./shop/var:/fixtures:ro
+    depends_on: [app]
+volumes:
+  database:

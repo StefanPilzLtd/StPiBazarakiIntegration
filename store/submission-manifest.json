@@ -1,0 +1,24 @@
+{
+  "extension": "StPiBazarakiIntegration",
+  "targetVersion": "1.0.0",
+  "visibility": "unpublished-draft-only",
+  "accountDraftCreated": false,
+  "productionApproved": false,
+  "basePrice": "free",
+  "locales": ["de-DE", "en-GB", "el-GR"],
+  "metadata": "store/{locale}/metadata.json",
+  "description": "store/{locale}/listing.md",
+  "iapCopy": "store/{locale}/in-app-purchases.md",
+  "merchantGuide": "docs/merchant/{locale}/guide.md",
+  "icon": "store/assets/plugin-icon.png",
+  "conceptGraphics": "store/assets/feature-overview-{locale}.svg",
+  "screenshots": "store/assets/screenshots/ (only actual captured interface, when available)",
+  "openAccountChecks": [
+    "Manufacturer agreement and any required Technology Partner terms",
+    "Exact category from current account catalogue",
+    "Field lengths, graphic sizes and Greek language availability",
+    "Final licence and support terms",
+    "Official wildcard and operator import evidence",
+    "Release gates and actual compatibility matrix"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "https://www.bazaraki.com/business-xml-guide/": {
+    "status": 200,
+    "sha256": "8c05074ffa60e55d7dd9f101a54319eba24114a820719c823f3ad839f0fabdd2"
+  },
+  "https://pro.bazaraki.com/": {
+    "status": 200,
+    "sha256": "121d23e39f5f2e158864eea700f4e597c69bed7b35318eecea8723d456feebb2"
+  },
+  "https://www.bazaraki.com/about/rules/": {
+    "status": 200,
+    "sha256": "31a64e8c238687406f6752133183fa5572b29b10daba816060ce5d9632a413be"
+  },
+  "https://developer.shopware.com/docs/guides/plugins/plugins/in-app-purchases.html": {
+    "status": 200,
+    "sha256": "0dce1a84aeacffd4b131011d7271ef09f08588c158d41727e8edc417c2436451"
+  },
+  "https://developer.shopware.com/docs/concepts/framework/in-app-purchases.html": {
+    "status": 200,
+    "sha256": "9fbd505d826f5a454a0741ea93073d7bc9fbf26f53fa9d7e0375912154c22919"
+  },
+  "https://developer.shopware.com/docs/guides/development/testing/store/quality-guidelines.html": {
+    "status": 200,
+    "sha256": "1027a44976762c9ea0e7387e997f384aff2d3c412971f0054391444bb6f625b0"
+  },
+  "https://api.github.com/repos/shopware/shopware/releases/latest": {
+    "status": 200,
+    "sha256": "4b1ae6df3a6cbddcb445f38874b8f3f5f3527ad3bcec2968a3b03910bb5b2128"
+  },
+  "https://www.php.net/releases/index.php?json&version=8.4": {
+    "status": 200,
+    "sha256": "5846eb87ffc0ebe09e1da5a8858a494f4664b97bd9f83b6caace1a6470fdcce4"
+  },
+  "https://symfony.com/releases/7.4.json": {
+    "status": 200,
+    "sha256": "0c927ca56d7d4c5c4e7d6b1e3104aa59f3e02fc10e296ef4448aa2e09db104a1"
+  }
+}

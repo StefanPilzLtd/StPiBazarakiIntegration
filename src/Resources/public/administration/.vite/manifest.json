@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/st-pi-bazaraki-integration-nFRE3eJY.js",
+    "name": "st-pi-bazaraki-integration",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/st-pi-bazaraki-integration-CjhkrXsp.css"
+    ]
+  }
+}

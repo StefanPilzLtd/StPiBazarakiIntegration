@@ -1,0 +1,42 @@
+COMPOSE = docker compose --env-file dev/.env -f dev/compose.yaml
+APP = $(COMPOSE) exec -T app
+PLUGIN = custom/plugins/StPiBazarakiIntegration
+TOOLS = $(PLUGIN)/dev/tools/vendor/bin
+.PHONY: setup start stop workers install build lint test test-unit test-integration test-e2e test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
+setup:
+	sh scripts/setup.sh
+start:
+	$(COMPOSE) up -d app
+stop:
+	$(COMPOSE) --profile workers --profile browser stop
+workers:
+	$(COMPOSE) --profile workers up -d worker scheduler
+install:
+	$(APP) /usr/local/bin/php bin/console plugin:refresh
+	$(APP) /usr/local/bin/php bin/console plugin:install --activate StPiBazarakiIntegration
+build:
+	$(APP) /usr/local/bin/shopware-cli extension build $(PLUGIN)
+	$(APP) /usr/local/bin/php bin/console assets:install
+lint:
+	$(APP) /usr/local/bin/php $(TOOLS)/php-cs-fixer fix --config=$(PLUGIN)/.php-cs-fixer.dist.php --allow-risky=yes --dry-run --diff
+	$(APP) /usr/local/bin/php $(TOOLS)/phpstan analyse -c $(PLUGIN)/phpstan.neon --memory-limit=512M
+	$(APP) /usr/local/bin/npm --prefix $(PLUGIN) run lint
+	python3 scripts/check-snippets.py
+test: test-unit test-integration test-e2e
+test-unit:
+	$(APP) /usr/local/bin/php $(TOOLS)/phpunit -c $(PLUGIN)/phpunit.xml
+test-integration:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php -d variables_order=EGPCS $(PLUGIN)/tests/Integration/smoke.php
+test-e2e:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
+	$(COMPOSE) --profile browser run --rm browser
+test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap: test-unit
+
+test-live:
+	python3 scripts/live-prerequisites.py
+validate:
+	$(APP) /usr/local/bin/composer validate --no-check-publish $(PLUGIN)/composer.json
+	$(APP) /usr/local/bin/shopware-cli extension validate $(PLUGIN) --store-compliance
+screenshots: test-e2e
+package:
+	python3 scripts/package.py

@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/stpibazarakiintegration/administration/",
+  "entryPoints": {
+    "st-pi-bazaraki-integration": {
+      "css": [
+        "/bundles/stpibazarakiintegration/administration/assets/st-pi-bazaraki-integration-CjhkrXsp.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/stpibazarakiintegration/administration/assets/st-pi-bazaraki-integration-nFRE3eJY.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

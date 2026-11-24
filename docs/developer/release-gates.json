@@ -1,0 +1,23 @@
+{
+  "extension": "StPiBazarakiIntegration",
+  "targetVersion": "1.0.0",
+  "productionApproved": false,
+  "publicReleaseAuthorized": false,
+  "gates": {
+    "completeOfficialXmlContract": false,
+    "taxonomyRightsConfirmed": false,
+    "merchantXmlPermission": false,
+    "officialImportUpdateRemovalTest": false,
+    "manufacturerIapCatalogRegistered": false,
+    "officialWildcardTests": false,
+    "completeLocalIntegrationMatrix": false,
+    "completeBrowserAndLocaleMatrix": false,
+    "businessCoverageAtLeast90": false,
+    "fullStorefrontRegression": false,
+    "freshFinalArchiveLifecycle": false,
+    "privateRemoteRepository": false,
+    "remoteCiPassed": false,
+    "storeAccountDraftVerified": false,
+    "manufacturerLicenseAndPricingApproved": false
+  }
+}
