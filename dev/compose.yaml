@@ -19,6 +19,11 @@ services:
     command: ["-S", "0.0.0.0:8000", "-t", "public"]
     init: true
     environment:
+      APP_ENV: prod
+      APP_DEBUG: 0
+      DATABASE_URL: mysql://root:${BAZARAKI_DB_PASSWORD:?Run scripts/setup.sh first}@db:3306/bazaraki
+      MAILER_DSN: null://null
+      MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=false
       PHP_CLI_SERVER_WORKERS: 4
       COMPOSER_HOME: /tmp/bazaraki-composer
       NPM_CONFIG_CACHE: /tmp/bazaraki-npm
@@ -49,6 +54,7 @@ services:
     environment:
       BAZARAKI_BASE_URL: http://app:8000
       BAZARAKI_FIXTURE_DIR: /fixtures
+      BAZARAKI_TEST_INSTALLATION: "${BAZARAKI_TEST_INSTALLATION:-0}"
     volumes:
       - ..:/plugin
       - ./shop/var:/fixtures:ro

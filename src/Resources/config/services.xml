@@ -6,6 +6,7 @@
 <service id="StPiBazarakiIntegration\Core\Content\ListingOverrideDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_listing_override"/></service>
 <service id="StPiBazarakiIntegration\Core\Content\BuildDefinition"><tag name="shopware.entity.definition" entity="stpi_bz_build"/></service>
 <service id="StPiBazarakiIntegration\Configuration\ConfigurationService" autowire="true"><argument type="collection"><argument key="account" type="service" id="stpi_bz_account.repository"/><argument key="location" type="service" id="stpi_bz_location.repository"/><argument key="feed" type="service" id="stpi_bz_feed.repository"/><argument key="mapping" type="service" id="stpi_bz_mapping.repository"/><argument key="override" type="service" id="stpi_bz_listing_override.repository"/><argument key="build" type="service" id="stpi_bz_build.repository"/></argument></service>
+<service id="StPiBazarakiIntegration\Configuration\ListingSelectionService" autowire="true"><argument key="$products" type="service" id="product.repository"/></service>
 <service id="StPiBazarakiIntegration\Taxonomy\Taxonomy"><factory class="StPiBazarakiIntegration\Taxonomy\Taxonomy" method="bundled"/></service>
 <service id="StPiBazarakiIntegration\Entitlements\ShopwareInAppPurchaseAdapter" autowire="true" autoconfigure="true"></service>
 <service id="StPiBazarakiIntegration\Entitlements\PurchaseProvider" alias="StPiBazarakiIntegration\Entitlements\ShopwareInAppPurchaseAdapter"/>

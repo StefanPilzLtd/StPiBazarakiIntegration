@@ -45,7 +45,7 @@
     "tokenNotice": "Diese URL ist vertraulich und wird nur einmal angezeigt. Der bisherige Schlüssel ist ab sofort ungültig. Feed-Abruf bleibt bis zur Freigabe gesperrt.",
     "shopwareCategory": "Shopware-Kategorie",
     "bazarakiCategory": "Bazaraki-Kategorie",
-    "attributeNotice": "Pflichtfelder sind mit * gekennzeichnet. Werte stammen aus dem dokumentierten Kategorieprofil. Dynamische Eigenschafts- und Custom-Field-Zuordnungen sind über die Administration-API möglich.",
+    "attributeNotice": "Pflichtfelder sind mit * markiert. Wählen Sie je Attribut einen festen Wert, ein Produkt-Zusatzfeld oder eine Eigenschaftsgruppe.",
     "search": "Produktname suchen",
     "loadProducts": "Produkte laden",
     "export": "Lokalen Bericht exportieren",
@@ -101,7 +101,8 @@
       "unsupported_category": "Diese Kategorie ist noch nicht implementiert.",
       "invalid_configuration": "Die Konfiguration enthält ungültige oder fehlende Werte.",
       "missing_template_variable": "Eine Vorlagenvariable fehlt in den Produktdaten.",
-      "invalid_price": "Der Preis muss eine positive Dezimalzahl sein."
+      "invalid_price": "Der Preis muss eine positive Dezimalzahl sein.",
+      "invalid_value_mapping": "Jede Wertzuordnung benötigt einen eindeutigen Quellwert und einen zulässigen Zielwert."
     },
     "titleTemplateLabel": "Titelvorlage für diesen Feed",
     "descriptionTemplateLabel": "Beschreibungsvorlage für diesen Feed",
@@ -155,6 +156,27 @@
         "1": "Gebraucht",
         "2": "Neu"
       }
-    }
+    },
+    "mappingSource": "Wertquelle",
+    "mappingSources": {
+      "static": "Fester Wert",
+      "customField": "Produkt-Zusatzfeld",
+      "property": "Eigenschaft / Variantenoption"
+    },
+    "mappingCustomField": "Produkt-Zusatzfeld",
+    "mappingPropertyGroup": "Eigenschaftsgruppe",
+    "mappingSavedField": "Gespeicherter technischer Feldname",
+    "mappingSourceValue": "Quellwert",
+    "mappingTargetValue": "Bazaraki-Wert",
+    "mappingAddValue": "Wertzuordnung hinzufügen",
+    "mappingRemoveValue": "Wertzuordnung entfernen",
+    "mappingValuesNotice": "Optionale Wertzuordnungen übersetzen Quellwerte in zulässige Bazaraki-Werte. Ohne Zuordnungen wird der Quellwert direkt verwendet. Sobald Zuordnungen bestehen, werden nicht zugeordnete Quellwerte ausgelassen. Eigenschaften verwenden die ID der gewählten Option; mehrere Produktoptionen derselben Gruppe sind mehrdeutig.",
+    "bulkProducts": "Produkte für diesen Feed auswählen",
+    "bulkNotice": "Ändern Sie die lokale Auswahl für bis zu 100 gewählte Produkte, auch außerhalb des aktuellen Feeds. Prüfen Sie anschließend die Validierung. Diese Aktionen veröffentlichen oder entfernen keine Anzeigen bei Bazaraki.",
+    "bulkLimit": "Wählen Sie höchstens 100 Produkte pro Vorgang.",
+    "bulkInclude": "Gewählte Produkte aufnehmen",
+    "bulkExclude": "Gewählte Produkte lokal ausschließen",
+    "bulkSold": "Gewählte Produkte lokal als verkauft markieren",
+    "bulkUpdated": "lokale Produkteinstellungen aktualisiert."
   }
 }

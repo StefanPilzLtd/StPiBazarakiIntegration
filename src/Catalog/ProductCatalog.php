@@ -61,7 +61,7 @@ final readonly class ProductCatalog
                 $requestedIds = $ids;
                 $criteria->setOffset(0);
             }
-            $criteria->addFilter(new EqualsAnyFilter('id', $ids));
+            $criteria->setIds($ids);
         }
         if ($search !== '') {
             $criteria->addFilter(new ContainsFilter('name', mb_substr($search, 0, 100)));

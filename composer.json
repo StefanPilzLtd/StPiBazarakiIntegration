@@ -17,9 +17,9 @@
         "ext-mbstring": "*",
         "ext-xmlwriter": "*",
         "ext-gd": "*",
-        "shopware/core": "6.7.16.1",
-        "shopware/administration": "6.7.16.1",
-        "shopware/storefront": "6.7.16.1"
+        "shopware/core": "6.7.16.2",
+        "shopware/administration": "6.7.16.2",
+        "shopware/storefront": "6.7.16.2"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5",

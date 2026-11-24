@@ -20,7 +20,7 @@ final readonly class GenerateFeedHandler
             return;
         }
         try {
-            $this->builder->build($message->feedId, Context::createDefaultContext(), false);
+            $this->builder->build($message->feedId, Context::createCLIContext(), false);
         } catch (\StPiBazarakiIntegration\Core\IntegrationException $exception) {
             if ($exception->errorCode === 'feed_build_running') {
                 throw $exception;

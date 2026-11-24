@@ -45,7 +45,7 @@
     "tokenNotice": "This URL is confidential and shown only once. The previous key is immediately invalid. Feed retrieval stays disabled until approval.",
     "shopwareCategory": "Shopware category",
     "bazarakiCategory": "Bazaraki category",
-    "attributeNotice": "Required fields are marked *. Values come from the documented category profile. Dynamic property and custom-field mappings are available through the Administration API.",
+    "attributeNotice": "Required fields are marked *. Choose a fixed value, a product custom field or a property group for each attribute.",
     "search": "Search product name",
     "loadProducts": "Load products",
     "export": "Export local report",
@@ -101,7 +101,8 @@
       "unsupported_category": "This category is not implemented yet.",
       "invalid_configuration": "Configuration contains invalid or missing values.",
       "missing_template_variable": "A template variable is missing from the product data.",
-      "invalid_price": "The price must be a positive decimal value."
+      "invalid_price": "The price must be a positive decimal value.",
+      "invalid_value_mapping": "Each value translation needs a unique source and a permitted target value."
     },
     "titleTemplateLabel": "Title template for this feed",
     "descriptionTemplateLabel": "Description template for this feed",
@@ -155,6 +156,27 @@
         "1": "Used",
         "2": "New"
       }
-    }
+    },
+    "mappingSource": "Value source",
+    "mappingSources": {
+      "static": "Fixed value",
+      "customField": "Product custom field",
+      "property": "Property / variant option"
+    },
+    "mappingCustomField": "Product custom field",
+    "mappingPropertyGroup": "Property group",
+    "mappingSavedField": "Saved technical field name",
+    "mappingSourceValue": "Source value",
+    "mappingTargetValue": "Bazaraki value",
+    "mappingAddValue": "Add value translation",
+    "mappingRemoveValue": "Remove value translation",
+    "mappingValuesNotice": "Optional value translations: map each source value to a permitted Bazaraki value. Without translations the source value is used directly. Once translations exist, unmapped source values are omitted. Properties use the selected option ID; multiple product options from one group are ambiguous.",
+    "bulkProducts": "Select products for this feed",
+    "bulkNotice": "Change the local selection for up to 100 selected products, including products outside the current feed. Review validation afterwards. These actions do not publish or remove advertisements on Bazaraki.",
+    "bulkLimit": "Select no more than 100 products per batch.",
+    "bulkInclude": "Opt in selected products",
+    "bulkExclude": "Exclude selected products locally",
+    "bulkSold": "Mark selected products sold locally",
+    "bulkUpdated": "local product settings updated."
   }
 }

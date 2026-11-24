@@ -45,7 +45,8 @@ final readonly class ConfigurationService
             $criteria->addFilter(new EqualsFilter('feedId', self::id($feedId)));
         }
         $rows = [];
-        foreach ($this->repository($resource)->search($criteria, $context)->getEntities() as $entity) {
+        $result = $this->repository($resource)->search($criteria, $context);
+        foreach ($result->getEntities() as $entity) {
             $row = $entity->jsonSerialize();
             unset($row['tokenHash'],$row['extensions'],$row['_uniqueIdentifier'],$row['translated']);
             $rows[] = $row;
@@ -61,7 +62,7 @@ final readonly class ConfigurationService
 
     public function feed(string $id, Context $context): FeedEntity
     {
-        $entity = $this->repository('feed')->search(new Criteria([self::id($id)]), $context)->first();
+        $entity = $this->repository('feed')->search(new Criteria([self::id($id)]), $context)->getEntities()->first();
         if (!$entity instanceof FeedEntity) {
             throw new IntegrationException('feed_not_found', 404);
         }
@@ -69,7 +70,7 @@ final readonly class ConfigurationService
     }
     public function location(string $id, string $accountId, Context $context): LocationEntity
     {
-        $entity = $this->repository('location')->search(new Criteria([self::id($id)]), $context)->first();
+        $entity = $this->repository('location')->search(new Criteria([self::id($id)]), $context)->getEntities()->first();
         if (!$entity instanceof LocationEntity || $entity->getAccountId() !== $accountId) {
             throw new IntegrationException('invalid_location');
         }
@@ -77,11 +78,11 @@ final readonly class ConfigurationService
     }
     public function assertFeedEntitlements(FeedEntity $feed, Context $context): void
     {
-        $first = $this->repository('feed')->search((new Criteria())->setLimit(1)->addSorting(new FieldSorting('createdAt'), new FieldSorting('id')), $context)->first();
+        $first = $this->repository('feed')->search((new Criteria())->setLimit(1)->addSorting(new FieldSorting('createdAt'), new FieldSorting('id')), $context)->getEntities()->first();
         if ($first instanceof FeedEntity && $first->getId() !== $feed->getId()) {
             $this->guard->require(Feature::MultiAccount);
         }
-        $firstAccount = $this->repository('account')->search((new Criteria())->setLimit(1)->addSorting(new FieldSorting('createdAt'), new FieldSorting('id')), $context)->first();
+        $firstAccount = $this->repository('account')->search((new Criteria())->setLimit(1)->addSorting(new FieldSorting('createdAt'), new FieldSorting('id')), $context)->getEntities()->first();
         if ($firstAccount === null || $firstAccount->getUniqueIdentifier() !== $feed->getAccountId()) {
             $this->guard->require(Feature::MultiAccount);
         }
@@ -99,7 +100,7 @@ final readonly class ConfigurationService
         if ($locationIds === []) {
             return;
         }
-        $first = $this->repository('location')->search((new Criteria())->setLimit(1)->addFilter(new EqualsFilter('accountId', $accountId))->addSorting(new FieldSorting('createdAt'), new FieldSorting('id')), $context)->first();
+        $first = $this->repository('location')->search((new Criteria())->setLimit(1)->addFilter(new EqualsFilter('accountId', $accountId))->addSorting(new FieldSorting('createdAt'), new FieldSorting('id')), $context)->getEntities()->first();
         if (!$first instanceof LocationEntity || array_diff($locationIds, [$first->getId()]) !== []) {
             $this->guard->require(Feature::MultiAccount);
         }
@@ -124,7 +125,7 @@ final readonly class ConfigurationService
         }
         $isNew = !isset($data['id']);
         $data['id'] = self::id((string)($data['id'] ?? Uuid::randomHex()));
-        $existing = $isNew ? null : $this->repository($resource)->search(new Criteria([$data['id']]), $context)->first();
+        $existing = $isNew ? null : $this->repository($resource)->search(new Criteria([$data['id']]), $context)->getEntities()->first();
         if (!$isNew && $existing === null) {
             throw new IntegrationException('configuration_not_found', 404);
         }
@@ -296,7 +297,11 @@ final readonly class ConfigurationService
     {
         // Reports contain error codes and counts only; never tokens, product descriptions or credentials.
         $context->scope(Context::SYSTEM_SCOPE, fn (Context $system) => $this->repository('build')->create([['id' => Uuid::randomHex(),'feedId' => $id,'state' => $state,'report' => $report]], $system));
-        $this->connection->executeStatement('DELETE FROM stpi_bz_build WHERE feed_id = :feed AND created_at < :cutoff', ['feed' => Uuid::fromHexToBytes($id),'cutoff' => (new \DateTimeImmutable('-30 days'))->format('Y-m-d H:i:s')]);
+        $this->purgeExpiredBuilds($id);
+    }
+    public function purgeExpiredBuilds(string $feedId): int
+    {
+        return (int) $this->connection->executeStatement('DELETE FROM stpi_bz_build WHERE feed_id = :feed AND created_at < :cutoff', ['feed' => Uuid::fromHexToBytes(self::id($feedId)), 'cutoff' => (new \DateTimeImmutable('-30 days'))->format('Y-m-d H:i:s')]);
     }
     /**
      * @param array<string,mixed> $data

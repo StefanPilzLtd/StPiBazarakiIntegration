@@ -25,10 +25,12 @@ final class GenerateFeedsTaskHandler extends ScheduledTaskHandler
         if (!(bool)$this->connection->fetchOne("SELECT active FROM plugin WHERE name = 'StPiBazarakiIntegration'")) {
             return;
         }
-        $context = Context::createDefaultContext();
+        $context = Context::createCLIContext();
         for ($page = 1;;++$page) {
             $feeds = $this->config->list('feed', $context, null, 100, $page);
             foreach ($feeds as $feed) {
+                // Retention also applies when a configured feed is disabled and produces no new reports.
+                $this->config->purgeExpiredBuilds($feed['id']);
                 if ($feed['enabled']) {
                     $this->bus->dispatch(new GenerateFeedMessage($feed['id']));
                 }

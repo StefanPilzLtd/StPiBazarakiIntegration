@@ -26,7 +26,7 @@ final readonly class MediaOptimizationService
     {
         $this->guard->require(Feature::Media);
         ConfigurationService::id($mediaId);
-        $media = $this->media->search(new Criteria([$mediaId]), $context)->first();
+        $media = $this->media->search(new Criteria([$mediaId]), $context)->getEntities()->first();
         if (!$media instanceof MediaEntity || $media->isPrivate() || !$media->hasFile()) {
             throw new IntegrationException('invalid_image');
         }

@@ -6,7 +6,7 @@
 
 Bazaraki Pro advertises business XML importing. Confirm your own account's eligibility, supported goods/categories, XML activation, costs, refresh schedule and removal behavior with Bazaraki. Do not create a developer test account as a fictitious retailer. Identity, SMS, terms, payment and contract steps belong to the authorized account holder. Official sources: https://pro.bazaraki.com/, https://www.bazaraki.com/help/, https://www.bazaraki.com/about/rules/.
 
-The current local test target is self-hosted Shopware 6.7.16.1 and PHP 8.4. Required extensions include BCMath, DOM, mbstring, XMLWriter and GD. No wider version range is claimed. Native Shopware IAP was introduced in 6.6.9.0; this does not establish plugin compatibility with 6.6. No additional storefront scripts, checkout changes or payment integration are installed.
+The current local test target is self-hosted Shopware 6.7.16.2 and PHP 8.4. Required extensions include BCMath, DOM, mbstring, XMLWriter and GD. No wider version range is claimed. Native Shopware IAP was introduced in 6.6.9.0; this does not establish plugin compatibility with 6.6. No additional storefront scripts, checkout changes or payment integration are installed.
 
 ## Installation and permissions
 
@@ -22,13 +22,15 @@ Public activation is currently blocked. There is no fake connection test or API-
 
 Map a Shopware category to one reviewed Bazaraki profile. The current profiles cover laptops, sofas, washing machines, refrigerators/freezers, tools, bicycles, men's shoes and televisions. A local profile is not an officially accepted category integration. Required fields are marked with an asterisk. Values must belong to the selected category: condition is not guessed; bicycles also need bike type and shoes need size. Unknown or ambiguous mappings are invalid.
 
-The UI configures static official values. The dedicated Administration API also supports explicit custom-field and property-group mappings with a value conversion table. It never evaluates expressions or automatically invents a manufacturer, model, colour, size or state. Review mappings when the dated taxonomy snapshot changes. Automatic taxonomy downloads are not enabled without operator permission.
+For each attribute, the mapping screen lets you choose a static official value, a product custom field or a property group. For custom fields and properties, add value-table rows that connect a source value or property option to the appropriate official target value. Existing mappings can be loaded and edited. The dedicated Administration API supports the same explicit sources. It never evaluates expressions or automatically invents a manufacturer, model, colour, size or state. Review mappings when the dated taxonomy snapshot changes. Automatic taxonomy downloads are not enabled without operator permission.
 
 ## Product selection, used goods and variants
 
 In a product's Bazaraki tab choose the feed, opt in/out, mark sold locally, choose the category and supply mandatory values. Used goods need accurate condition data and original images of their actual state. A product family may use one explicitly selected representative variant. Parent placeholders and automatically duplicated size/colour variants are not independent advertisements. No re-posting to reset expiry or improve visibility is performed.
 
 Stock, minimum purchase and a nonnegative safety buffer determine physical availability. Inactive, sold or insufficient-stock goods are locally invalid. Original Shopware stock and prices are never changed. One family/item must not be duplicated across feeds or locations. Review sold goods in Bazaraki separately; local sold status is not proof of remote deactivation.
+
+With listing-edit permission, Products & listings lets you select up to 100 products per operation and locally include, exclude or mark them sold. This is a per-operation limit, not a cap on the entire selected assortment. The action preserves other product settings and changes neither Shopware stock nor existing Bazaraki advertisements. When a dynamic product group is configured, its rules still determine candidates; individual actions are local overrides. Local exclusion remains available after a downgrade for the Basic feed the account is still entitled to use. Deleted products cannot be reactivated.
 
 ## Preview, validation and feed safety
 
@@ -60,7 +62,7 @@ For invalid data, correct the indicated category, condition, location, text, pri
 
 ## Privacy and uninstall
 
-No manufacturer tracking, buyer data, order import or messaging synchronization is included. Configuration and local code/count reports are stored in the merchant installation. When a new report is saved, reports older than 30 days for that feed are deleted; inactive feeds require the merchant’s retention process; only current/previous good feed artifacts are retained by normal cleanup. Keep-data uninstall preserves configuration, full uninstall removes only plugin tables and private feed artifacts. Optimized media copies remain merchant-managed Shopware media. Disabling/uninstalling removes feed availability and stops jobs; it does not prove remote withdrawal. Contact Bazaraki for already published advertisements.
+No manufacturer tracking, buyer data, order import or messaging synchronization is included. Configuration and local code/count reports are stored in the merchant installation. When a new report is saved, reports older than 30 days for that feed are deleted. The scheduled hourly task also clears expired reports for every configured feed, including disabled feeds. This requires an active plugin and successfully running Shopware scheduler and queue workers. During operational interruptions, while the plugin is disabled or after keep-data uninstall, the merchant must arrange retention and deletion. Normal feed-artifact cleanup retains only current/previous good versions. Keep-data uninstall preserves configuration, full uninstall removes only plugin tables and private feed artifacts. Optimized media copies remain merchant-managed Shopware media. Disabling/uninstalling removes feed availability and stops jobs; it does not prove remote withdrawal. Contact Bazaraki for already published advertisements.
 
 Support: https://stefanpilz.ltd/kontakt. Share versions and anonymized codes; never send passwords, signed claims, private phone data or complete feed URLs in public tickets.
 

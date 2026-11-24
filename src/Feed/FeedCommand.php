@@ -25,7 +25,7 @@ final class FeedCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         try {
-            $result = $this->builder->build((string)$input->getArgument('feed'), Context::createDefaultContext(), !$input->getOption('publish'));
+            $result = $this->builder->build((string)$input->getArgument('feed'), Context::createCLIContext(), !$input->getOption('publish'));
             $output->writeln(json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
             return self::SUCCESS;
         } catch (IntegrationException $e) {

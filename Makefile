@@ -33,6 +33,7 @@ test-e2e: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	$(COMPOSE) --profile browser run --rm browser
 	$(COMPOSE) --profile browser run --rm browser tests/e2e/extended.cjs
+	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/mapping-bulk.cjs
 test-storefront: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	@set -eu; \

@@ -7,6 +7,7 @@ namespace StPiBazarakiIntegration\Administration;
 use Shopware\Core\Framework\Context;
 use StPiBazarakiIntegration\Catalog\ProductCatalog;
 use StPiBazarakiIntegration\Configuration\ConfigurationService;
+use StPiBazarakiIntegration\Configuration\ListingSelectionService;
 use StPiBazarakiIntegration\Core\IntegrationException;
 use StPiBazarakiIntegration\Entitlements\SubscriptionStatusService;
 use StPiBazarakiIntegration\Feed\FeedBuilder;
@@ -21,7 +22,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route(defaults: ['_routeScope' => ['api']])]
 final class AdminController extends AbstractController
 {
-    public function __construct(private readonly ConfigurationService $config, private readonly ProductCatalog $products, private readonly FeedBuilder $builder, private readonly Taxonomy $taxonomy, private readonly SubscriptionStatusService $subscriptions, private readonly PriceStrategy $prices, private readonly TextTemplate $templates, private readonly \StPiBazarakiIntegration\Analytics\ProfitabilityCalculator $profitability)
+    public function __construct(private readonly ConfigurationService $config, private readonly ProductCatalog $products, private readonly FeedBuilder $builder, private readonly Taxonomy $taxonomy, private readonly SubscriptionStatusService $subscriptions, private readonly PriceStrategy $prices, private readonly TextTemplate $templates, private readonly \StPiBazarakiIntegration\Analytics\ProfitabilityCalculator $profitability, private readonly ListingSelectionService $selectionService)
     {
     }
     #[Route(path:'/api/_action/stpi-bazaraki/state', name:'api.action.stpi_bazaraki.state', methods:['GET'], defaults:['_acl' => ['stpi_bazaraki.viewer']])]
@@ -65,6 +66,11 @@ final class AdminController extends AbstractController
     {
         return new JsonResponse($this->config->save('override', $this->body($request), $context));
     }
+    #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/selection', name:'api.action.stpi_bazaraki.feed.selection', methods:['POST'], defaults:['_acl' => ['stpi_bazaraki.listings']], requirements:['id' => '[a-f0-9]{32}'])]
+    public function selection(string $id, Request $request, Context $context): JsonResponse
+    {
+        return new JsonResponse($this->selectionService->update($id, $this->body($request), $context));
+    }
     #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/token', name:'api.action.stpi_bazaraki.feed.token', methods:['POST'], defaults:['_acl' => ['stpi_bazaraki.secrets']], requirements:['id' => '[a-f0-9]{32}'])]
     public function token(string $id, Context $context): JsonResponse
     {
@@ -83,7 +89,7 @@ final class AdminController extends AbstractController
     {
         $this->config->feed($id, $context);
         $criteria = (new \Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria())->setLimit(1)->addFilter(new \Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter('feedId', $id), new \Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter('productId', $productId));
-        $row = $this->config->repository('override')->search($criteria, $context)->first();
+        $row = $this->config->repository('override')->search($criteria, $context)->getEntities()->first();
         return new JsonResponse($row instanceof \StPiBazarakiIntegration\Core\Content\ListingOverrideEntity ? ['id' => $row->getId(),'settings' => $row->getSettings()] : ['settings' => []]);
     }
     #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/validate', name:'api.action.stpi_bazaraki.feed.validate', methods:['POST'], defaults:['_acl' => ['stpi_bazaraki.generate']], requirements:['id' => '[a-f0-9]{32}'])]

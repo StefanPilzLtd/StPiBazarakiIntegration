@@ -20,13 +20,13 @@ final class FeedController extends AbstractController
     {
     }
     #[Route(path:'/stpi-bazaraki/feed/{id}/{token}.xml', name:'frontend.stpi_bazaraki.feed', methods:['GET','HEAD'], defaults:['_httpCache' => false,'_noStore' => true,'auth_required' => false], requirements:['id' => '[a-f0-9]{32}','token' => '[a-f0-9]{64}'])]
-    public function download(string $id, string $token, Request $request): Response
+    public function download(string $id, string $token, Request $request, Context $context): Response
     {
         if (!(bool)$this->connection->fetchOne("SELECT active FROM plugin WHERE name = 'StPiBazarakiIntegration'")) {
             return new Response('', 404);
         }
         try {
-            $feed = $this->config->feed($id, Context::createDefaultContext());
+            $feed = $this->config->feed($id, $context);
         } catch (IntegrationException) {
             return new Response('', 404);
         }

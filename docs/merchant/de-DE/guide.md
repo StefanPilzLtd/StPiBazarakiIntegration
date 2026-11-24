@@ -6,7 +6,7 @@
 
 Bazaraki Pro beschreibt den Business-XML-Import. Klären Sie für Ihr eigenes Händlerkonto Berechtigung, unterstützte Waren/Kategorien, XML-Freischaltung, Gebühren, Abrufintervall und Entfernen verkaufter Waren. Ein Entwickler darf keinen Einzelhändler mit erfundenem Bestand vortäuschen. Identitätsprüfung, SMS, Vertragsannahme und Zahlungen erledigt der berechtigte Kontoinhaber. Offizielle Informationen: https://pro.bazaraki.com/, https://www.bazaraki.com/help/, https://www.bazaraki.com/about/rules/.
 
-Lokales Testziel ist Shopware 6.7.16.1 Self-hosted mit PHP 8.4, BCMath, DOM, mbstring, XMLWriter und GD. Andere Versionen sind nicht als kompatibel freigegeben. Shopware-IAP existiert ab 6.6.9.0; daraus folgt keine getestete Plugin-Kompatibilität mit 6.6. Das Plugin ändert weder Checkout noch Shoppreise oder Lagerbestand und lädt keine Storefront-Ressourcen.
+Lokales Testziel ist Shopware 6.7.16.2 Self-hosted mit PHP 8.4, BCMath, DOM, mbstring, XMLWriter und GD. Andere Versionen sind nicht als kompatibel freigegeben. Shopware-IAP existiert ab 6.6.9.0; daraus folgt keine getestete Plugin-Kompatibilität mit 6.6. Das Plugin ändert weder Checkout noch Shoppreise oder Lagerbestand und lädt keine Storefront-Ressourcen.
 
 ## Installation, Rollen und Einrichtung
 
@@ -20,13 +20,15 @@ Die öffentliche Aktivierung bleibt derzeit technisch gesperrt. Es gibt keinen e
 
 Ordnen Sie eine Shopware-Kategorie eindeutig einem überprüften Bazaraki-Profil zu. Vorhanden sind Profile für Laptops, Sofas, Waschmaschinen, Kühl-/Gefriergeräte, Werkzeuge, Fahrräder, Herrenschuhe und Fernseher. Ein lokales Profil belegt noch keinen offiziell akzeptierten Import. Pflichtattribute sind mit * gekennzeichnet. Zustände werden nicht geraten; Fahrräder benötigen zusätzlich den Fahrradtyp, Schuhe die Größe.
 
-Die Oberfläche konfiguriert feste offizielle Werte. Über die geschützte Administration-API sind außerdem explizite Custom-Field- und Eigenschaftszuordnungen mit Wertetabelle möglich. Hersteller, Modell, Farbe oder Zustand werden nicht erfunden. Mehrdeutige Mappings und fremde Attributwerte verhindern die Exportbereitschaft. Taxonomieänderungen müssen versioniert geprüft werden; ein automatisches Sammeln von Kategorien ist nicht aktiviert.
+Wählen Sie in der Mapping-Oberfläche pro Attribut eine feste offizielle Angabe, ein Produkt-Custom-Field oder eine Eigenschaftsgruppe. Bei Custom-Fields und Eigenschaften lässt sich eine Wertetabelle anlegen: Ausgangswert bzw. Eigenschaftsoption auswählen und dem passenden offiziellen Zielwert zuordnen. Vorhandene Zuordnungen können geladen und bearbeitet werden. Die geschützte Administration-API unterstützt dieselben expliziten Quellen. Hersteller, Modell, Farbe oder Zustand werden nicht erfunden. Mehrdeutige Mappings und fremde Attributwerte verhindern die Exportbereitschaft. Taxonomieänderungen müssen versioniert geprüft werden; ein automatisches Sammeln von Kategorien ist nicht aktiviert.
 
 ## Produkte, Varianten und Gebrauchtwaren
 
 Wählen Sie im Produktdetail einen Feed, Freigabe/Ausschluss, lokalen Verkauft-Status, Kategorie und Pflichtwerte. Gebrauchtwaren benötigen den tatsächlichen Zustand und passende Originalbilder. Für eine Variantenfamilie ist eine ausdrücklich ausgewählte repräsentative Variante vorgesehen. Eltern-Platzhalter und automatisch vervielfachte Größen-/Farbvarianten sind keine separaten Anzeigen. Es gibt keine automatische Neuveröffentlichung zur Verlängerung oder Platzierungsverbesserung.
 
 Tatsächlicher Bestand, Mindestabnahme und Sicherheitsbestand bestimmen die physische Verfügbarkeit. Inaktive, verkaufte und nicht ausreichend verfügbare Produkte sind lokal ungültig. Ein physischer Artikel darf nicht durch verschiedene Feeds oder Standorte dupliziert werden. Prüfen Sie verkaufte Artikel zusätzlich direkt bei Bazaraki: Eine lokale Kennzeichnung bestätigt keine dortige Deaktivierung.
+
+In „Produkte & Anzeigen“ können Sie mit dem Recht zur Produktfreigabe bis zu 100 Produkte pro Vorgang auswählen und lokal freigeben, ausschließen oder als verkauft markieren. Die Grenze gilt nur für den Vorgang, nicht für die gesamte Produktauswahl. Die Aktion erhält andere Produkteinstellungen und ändert weder Shopware-Bestand noch vorhandene Bazaraki-Anzeigen. Bei einer dynamischen Produktgruppe bestimmen deren Regeln weiterhin die Kandidaten; Einzelaktionen sind lokale Übersteuerungen. Auch nach einem Downgrade bleibt der lokale Ausschluss im weiterhin berechtigten Basic-Feed möglich. Gelöschte Produkte dürfen nicht erneut freigegeben werden.
 
 ## Vorschau, Datenqualität und Feed-Sicherheit
 
@@ -56,7 +58,7 @@ Verwenden Sie Shopwares Lizenzaktualisierung und Kontoverwaltung. Offizielle Wil
 
 Korrigieren Sie gemeldete Kategorie-, Zustands-, Orts-, Text-, Preis- oder Bildfehler und prüfen Sie erneut. Bei überschrittener Entfernungsgrenze vergleichen Sie Sortiment und letzten Stand, bevor Sie Grenzen ändern. Ersetzen Sie eine ausgefallene Datenquelle niemals durch einen leeren Feed. Offene externe Voraussetzungen stehen im Releasebericht.
 
-Es gibt kein Herstellertracking, keinen Kunden-/Bestellimport und keine Nachrichtensynchronisation. Beim Speichern eines Berichts werden ältere Berichte desselben Feeds nach 30 Tagen gelöscht. Für inaktive Feeds ist eine eigene Aufbewahrungsroutine nötig; es gibt keinen unabhängigen periodischen Löschlauf. Deaktivierung und Deinstallation stoppen Jobs und Feed-Abruf, bestätigen aber keine Entfernung bereits veröffentlichter Anzeigen. Bei Datenbeibehaltung bleiben Einstellungen erhalten; vollständige Deinstallation entfernt nur Plugin-Tabellen und private Feed-Dateien. Optimierte Medienkopien verbleiben in der Händler-Medienverwaltung.
+Es gibt kein Herstellertracking, keinen Kunden-/Bestellimport und keine Nachrichtensynchronisation. Beim Speichern eines Berichts werden Berichte desselben Feeds gelöscht, die älter als 30 Tage sind. Die planmäßige stündliche Aufgabe bereinigt außerdem alle konfigurierten Feeds, auch deaktivierte. Dazu müssen das Plugin aktiv sein und Shopwares Scheduler sowie Queue-Worker erfolgreich laufen. Bei Betriebsunterbrechung, deaktiviertem Plugin oder Deinstallation mit Datenbeibehaltung muss der Händler die Aufbewahrung und Löschung selbst sicherstellen. Deaktivierung und Deinstallation stoppen Jobs und Feed-Abruf, bestätigen aber keine Entfernung bereits veröffentlichter Anzeigen. Bei Datenbeibehaltung bleiben Einstellungen erhalten; vollständige Deinstallation entfernt nur Plugin-Tabellen und private Feed-Dateien. Optimierte Medienkopien verbleiben in der Händler-Medienverwaltung.
 
 Support: https://stefanpilz.ltd/kontakt. Teilen Sie Versionen und anonymisierte Fehlercodes, keine Passwörter, Feed-URLs, privaten Kontaktdaten oder signierten Lizenzdaten.
 

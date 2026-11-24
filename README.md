@@ -4,7 +4,7 @@ Independent integration by Stefan Pilz Ltd, Cyprus. Technical plugin: `StPiBazar
 
 **Development build. Not approved for production or Store submission.** The public Bazaraki XML guide confirms category attributes and district IDs, but does not establish the entire transport envelope or import/deletion semantics. The plugin deliberately prevents public feed activation until that contract is confirmed and implemented. No guessed XML tags, unofficial API, scraping, customer-order import or paid advertising automation is included.
 
-Implemented: native Shopware administration and product-detail tab; explicit product selection and dynamic groups; eight reviewed category profiles; static/custom-field/property mappings; actual stock and gross EUR sales-channel prices; representative variants; policy validation; token rotation; protected DAL configuration; exact-decimal pricing; templates; local image derivatives; signed Shopware IAP entitlement checks; queued/scheduled feed infrastructure; atomic last-good storage and removal safeguards. Local CSV diagnostics are free. Remote ad status remains unknown.
+Implemented: native Shopware administration and product-detail tab; explicit product selection, local bulk inclusion/exclusion/sold flags and dynamic groups; eight reviewed category profiles; administration controls for static/custom-field/property mappings and value tables; actual stock and gross EUR sales-channel prices; representative variants; policy validation; token rotation; protected DAL configuration; exact-decimal pricing; templates; local image derivatives; signed Shopware IAP entitlement checks; queued/scheduled feed infrastructure; atomic last-good storage and removal safeguards. Local CSV diagnostics are free. Remote ad status remains unknown.
 
 Read [merchant documentation](docs/merchant/en-GB/guide.md), [architecture](docs/developer/architecture.md), [API findings](docs/api/capabilities.md), [release evidence](docs/release-report-1.0.0.md), and [work checklist](docs/project-checklist.md).
 
@@ -12,6 +12,8 @@ Read [merchant documentation](docs/merchant/en-GB/guide.md), [architecture](docs
 
 The reproducible environment is in `dev/`. Run `make setup`, `make start`, `make install`, `make build`, `make test-unit`, `make test-integration`, and `make test-e2e`. Use only its synthetic database. Actual deployment requires HTTPS. No developer licence adapter is distributed in the runtime plugin.
 
-Production compatibility is **not** claimed. The current local target is Shopware 6.7.16.1 / PHP 8.4; other versions require their own successful integration and archive tests. Core version constraints are intentionally exact.
+Production compatibility is **not** claimed. The current local target is Shopware 6.7.16.2 / PHP 8.4; other versions require their own successful integration and archive tests. Core version constraints are intentionally exact. This target is not a production release or a claim that all acceptance tests are complete.
+
+Local build reports older than 30 days are removed on report writes and by the hourly scheduled task, including for disabled feeds. The periodic cleanup requires an active plugin and working Shopware scheduler/queue workers. During interruptions or after keep-data uninstall, the merchant must provide an appropriate retention process; see [privacy and retention](docs/security/privacy.md).
 
 All Bazaraki names belong to their respective rights holders. This is not an official Bazaraki product. Manufacturer: https://stefanpilz.ltd.

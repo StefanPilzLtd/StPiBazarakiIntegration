@@ -66,15 +66,45 @@
                 <sw-entity-single-select v-model:value="mapping.shopwareCategoryId" entity="category" :label="t('shopwareCategory')" />
                 <mt-select v-model="mapping.bazarakiCategory" :label="t('bazarakiCategory')" :options="categoryOptions" @update:model-value="changeCategory" />
                 <p>{{ t('attributeNotice') }}</p>
-                <div v-for="field in mappingAttributes" :key="field.key">
-                    <mt-select v-if="field.values" :model-value="mapping.attributes[field.key]?.value" :label="`${field.label}${field.required ? ' *' : ''}`" :options="attributeOptions(field)" @update:model-value="setAttribute(field.key,$event)" />
-                    <mt-text-field v-else :model-value="mapping.attributes[field.key]?.value" :label="`${field.label}${field.required ? ' *' : ''}`" @update:model-value="setAttribute(field.key,$event)" />
-                </div>
+                <fieldset v-for="field in mappingAttributes" :key="field.key" :disabled="busy || !acl.can('stpi_bazaraki.mapping')">
+                    <legend>{{ field.label }}{{ field.required ? ' *' : '' }}</legend>
+                    <mt-select :model-value="mapping.attributes[field.key]?.source || 'static'" :label="`${t('mappingSource')}: ${field.label}`" :options="mappingSourceOptions" @update:model-value="setMappingSource(field.key,$event)" />
+                    <template v-if="!mapping.attributes[field.key] || mapping.attributes[field.key].source === 'static'">
+                        <mt-select v-if="field.values" :model-value="mapping.attributes[field.key]?.value" :label="`${t('mappingTargetValue')}: ${field.label}`" :options="attributeOptions(field)" @update:model-value="setAttribute(field.key,$event)" />
+                        <mt-text-field v-else :model-value="mapping.attributes[field.key]?.value" :label="`${t('mappingTargetValue')}: ${field.label}`" @update:model-value="setAttribute(field.key,$event)" />
+                    </template>
+                    <template v-else>
+                        <template v-if="mapping.attributes[field.key].source === 'customField'">
+                            <sw-entity-single-select :value="mappingCustomFieldIds[field.key]" entity="custom_field" label-property="name" :criteria="productCustomFieldCriteria" :label="`${t('mappingCustomField')}: ${field.label}`" @update:value="selectCustomField(field.key,$event)" />
+                            <p v-if="mapping.attributes[field.key].field">{{ t('mappingSavedField') }}: {{ mapping.attributes[field.key].field }}</p>
+                        </template>
+                        <sw-entity-single-select v-else :value="mapping.attributes[field.key].field || null" entity="property_group" :label="`${t('mappingPropertyGroup')}: ${field.label}`" @update:value="setMappingField(field.key,$event)" />
+                        <p>{{ t('mappingValuesNotice') }}</p>
+                        <div v-for="row in mappingValueRows[field.key] || []" :key="row.id">
+                            <sw-entity-single-select v-if="mapping.attributes[field.key].source === 'property'" v-model:value="row.source" entity="property_group_option" :criteria="propertyOptionCriteria(field.key)" :label="t('mappingSourceValue')" />
+                            <mt-text-field v-else v-model="row.source" :label="t('mappingSourceValue')" />
+                            <mt-select v-if="field.values" v-model="row.target" :label="t('mappingTargetValue')" :options="attributeOptions(field)" />
+                            <mt-text-field v-else v-model="row.target" :label="t('mappingTargetValue')" />
+                            <mt-button variant="secondary" @click="removeMappingValue(field.key,row.id)">{{ t('mappingRemoveValue') }}</mt-button>
+                        </div>
+                        <mt-button variant="secondary" :disabled="!mapping.attributes[field.key].field || (mappingValueRows[field.key]?.length || 0) >= 500" @click="addMappingValue(field.key)">{{ t('mappingAddValue') }}</mt-button>
+                    </template>
+                </fieldset>
                 <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId || !mapping.shopwareCategoryId || !mapping.bazarakiCategory || !acl.can('stpi_bazaraki.mapping')" @click="save('mapping',mapping)">{{ t('save') }}</mt-button><mt-button @click="newMapping">{{ t('new') }}</mt-button></div>
                 <ul><li v-for="row in mappings.filter(x => x.feedId === feedId)" :key="row.id"><mt-button variant="secondary" @click="editMapping(row)">{{ categoryLabel(row.bazarakiCategory) }} · {{ row.shopwareCategoryId }}</mt-button></li></ul>
             </mt-card>
             <mt-card v-if="tab === 'listings'" :title="t('listings')">
                 <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
+                <template v-if="acl.can('stpi_bazaraki.listings')">
+                    <p>{{ t('bulkNotice') }}</p>
+                    <sw-entity-multi-id-select v-model:value="bulkProductIds" :repository="productRepository" :disabled="busy || !feedId" :label="t('bulkProducts')" />
+                    <p v-if="bulkProductIds.length > 100">{{ t('bulkLimit') }}</p>
+                    <div class="stpi-bazaraki__actions">
+                        <mt-button :disabled="busy || !feedId || !bulkProductIds.length || bulkProductIds.length > 100" @click="updateProductSelection({ enabled: true, sold: false })">{{ t('bulkInclude') }}</mt-button>
+                        <mt-button variant="secondary" :disabled="busy || !feedId || !bulkProductIds.length || bulkProductIds.length > 100" @click="updateProductSelection({ enabled: false })">{{ t('bulkExclude') }}</mt-button>
+                        <mt-button variant="secondary" :disabled="busy || !feedId || !bulkProductIds.length || bulkProductIds.length > 100" @click="updateProductSelection({ sold: true })">{{ t('bulkSold') }}</mt-button>
+                    </div>
+                </template>
                 <mt-text-field v-model="search" :label="t('search')" @keyup.enter="page = 1; loadProducts()" />
                 <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId" @click="page = 1; loadProducts()">{{ t('loadProducts') }}</mt-button><mt-button v-if="acl.can('stpi_bazaraki.export')" :disabled="busy || !feedId" @click="exportReport">{{ t('export') }}</mt-button></div>
                 <sw-data-grid v-if="products.length" :data-source="products" :columns="productColumns" :show-selection="false" :show-actions="true" :is-loading="busy" @row-click="inspect">

@@ -2529,9 +2529,9 @@
     {
       "type": "framework",
       "name": "shopware/core",
-      "version": "6.7.16.1",
+      "version": "6.7.16.2",
       "scope": "required",
-      "purl": "pkg:composer/shopware/core@6.7.16.1",
+      "purl": "pkg:composer/shopware/core@6.7.16.2",
       "properties": [
         {
           "name": "stpi:delivery",
@@ -2542,9 +2542,9 @@
     {
       "type": "framework",
       "name": "shopware/administration",
-      "version": "6.7.16.1",
+      "version": "6.7.16.2",
       "scope": "required",
-      "purl": "pkg:composer/shopware/administration@6.7.16.1",
+      "purl": "pkg:composer/shopware/administration@6.7.16.2",
       "properties": [
         {
           "name": "stpi:delivery",
@@ -2555,9 +2555,9 @@
     {
       "type": "framework",
       "name": "shopware/storefront",
-      "version": "6.7.16.1",
+      "version": "6.7.16.2",
       "scope": "required",
-      "purl": "pkg:composer/shopware/storefront@6.7.16.1",
+      "purl": "pkg:composer/shopware/storefront@6.7.16.2",
       "properties": [
         {
           "name": "stpi:delivery",
