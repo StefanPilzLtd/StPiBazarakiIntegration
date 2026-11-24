@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Synthetic OAuth login",
+      "passed": true
+    },
+    {
+      "name": "Synthetic OAuth login",
+      "passed": true
+    },
+    {
+      "name": "Unauthenticated API denied",
+      "passed": true
+    },
+    {
+      "name": "Viewer can read dashboard",
+      "passed": true
+    },
+    {
+      "name": "Viewer denied configuration/feed",
+      "passed": true
+    },
+    {
+      "name": "Viewer denied feed/01a20e687dd177d78cb39252662eff79/token",
+      "passed": true
+    },
+    {
+      "name": "Viewer denied account",
+      "passed": true
+    },
+    {
+      "name": "Viewer denied plans",
+      "passed": true
+    },
+    {
+      "name": "Real Core Basic entitlement denies pricing",
+      "passed": true
+    },
+    {
+      "name": "Real Core Basic entitlement denies media optimization",
+      "passed": true
+    },
+    {
+      "name": "Disabled feed cannot generate",
+      "passed": true
+    },
+    {
+      "name": "Admin can rotate feed token",
+      "passed": true
+    },
+    {
+      "name": "Old feed token revoked over HTTP",
+      "passed": true
+    },
+    {
+      "name": "Disabled feed never returns empty successful XML",
+      "passed": true
+    },
+    {
+      "name": "Oversized request rejected",
+      "passed": true
+    },
+    {
+      "name": "Generic DAL HTTP bypass rejected",
+      "passed": true
+    },
+    {
+      "name": "Real local CSV diagnostics stream successfully",
+      "passed": true
+    },
+    {
+      "name": "CSV diagnostics contain no feed secrets",
+      "passed": true
+    },
+    {
+      "name": "Native administration reload completes after real UI login",
+      "passed": true
+    },
+    {
+      "name": "Unapproved XML status is visible",
+      "passed": true
+    },
+    {
+      "name": "Selected products render through real API",
+      "passed": true
+    },
+    {
+      "name": "Unregistered purchase is disabled",
+      "passed": true
+    },
+    {
+      "name": "No browser page errors: ",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false
+}

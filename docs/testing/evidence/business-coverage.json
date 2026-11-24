@@ -1,0 +1,216 @@
+{
+  "scope": "all business services/controllers/queues and plugin lifecycle; excludes DAL boilerplate and schema migration",
+  "covered": 588,
+  "statements": 888,
+  "percent": 66.22,
+  "evidence": "unit plus actual integration",
+  "fullRuntime": {
+    "covered": 650,
+    "statements": 1004,
+    "percent": 64.74
+  },
+  "minimum": 90,
+  "passed": false,
+  "files": [
+    {
+      "file": "src/Administration/AdminController.php",
+      "covered": 26,
+      "statements": 60
+    },
+    {
+      "file": "src/Administration/MediaController.php",
+      "covered": 0,
+      "statements": 2
+    },
+    {
+      "file": "src/Analytics/ProfitabilityCalculator.php",
+      "covered": 11,
+      "statements": 11
+    },
+    {
+      "file": "src/Availability/AvailabilityPolicy.php",
+      "covered": 1,
+      "statements": 1
+    },
+    {
+      "file": "src/Catalog/ProductCatalog.php",
+      "covered": 121,
+      "statements": 164
+    },
+    {
+      "file": "src/Configuration/ConfigurationService.php",
+      "covered": 121,
+      "statements": 174
+    },
+    {
+      "file": "src/Core/IntegrationException.php",
+      "covered": 1,
+      "statements": 1
+    },
+    {
+      "file": "src/Entitlements/EntitlementService.php",
+      "covered": 7,
+      "statements": 7
+    },
+    {
+      "file": "src/Entitlements/FeatureAccessGuard.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Entitlements/FeatureDependencyResolver.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Entitlements/ShopwareInAppPurchaseAdapter.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Entitlements/SubscriptionStatusService.php",
+      "covered": 5,
+      "statements": 5
+    },
+    {
+      "file": "src/Entitlements/Feature.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Entitlements/PurchaseProvider.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Entitlements/SubscriptionTier.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Feed/AtomicFeedStore.php",
+      "covered": 49,
+      "statements": 57
+    },
+    {
+      "file": "src/Feed/FeedBuilder.php",
+      "covered": 33,
+      "statements": 67
+    },
+    {
+      "file": "src/Feed/FeedCommand.php",
+      "covered": 0,
+      "statements": 8
+    },
+    {
+      "file": "src/Feed/FeedContract.php",
+      "covered": 8,
+      "statements": 10
+    },
+    {
+      "file": "src/Feed/FeedController.php",
+      "covered": 0,
+      "statements": 20
+    },
+    {
+      "file": "src/Feed/GenerateFeedHandler.php",
+      "covered": 0,
+      "statements": 8
+    },
+    {
+      "file": "src/Feed/GenerateFeedMessage.php",
+      "covered": 0,
+      "statements": 1
+    },
+    {
+      "file": "src/Feed/GenerateFeedsTask.php",
+      "covered": 0,
+      "statements": 2
+    },
+    {
+      "file": "src/Feed/GenerateFeedsTaskHandler.php",
+      "covered": 0,
+      "statements": 11
+    },
+    {
+      "file": "src/Feed/RemovalGuard.php",
+      "covered": 8,
+      "statements": 8
+    },
+    {
+      "file": "src/Feed/StreamingXmlWriter.php",
+      "covered": 31,
+      "statements": 32
+    },
+    {
+      "file": "src/Listings/ListingIdentity.php",
+      "covered": 14,
+      "statements": 15
+    },
+    {
+      "file": "src/Listings/ListingValidator.php",
+      "covered": 37,
+      "statements": 39
+    },
+    {
+      "file": "src/Listings/ListingState.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Media/ImageOptimizer.php",
+      "covered": 18,
+      "statements": 23
+    },
+    {
+      "file": "src/Media/MediaOptimizationService.php",
+      "covered": 0,
+      "statements": 40
+    },
+    {
+      "file": "src/Optimization/TextTemplate.php",
+      "covered": 11,
+      "statements": 12
+    },
+    {
+      "file": "src/Pricing/DecimalPrice.php",
+      "covered": 12,
+      "statements": 13
+    },
+    {
+      "file": "src/Pricing/PriceStrategy.php",
+      "covered": 32,
+      "statements": 35
+    },
+    {
+      "file": "src/Security/ExceptionSubscriber.php",
+      "covered": 0,
+      "statements": 4
+    },
+    {
+      "file": "src/Security/FeedToken.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Security/PublicUrl.php",
+      "covered": 9,
+      "statements": 9
+    },
+    {
+      "file": "src/Security/SafeCsv.php",
+      "covered": 1,
+      "statements": 1
+    },
+    {
+      "file": "src/StPiBazarakiIntegration.php",
+      "covered": 0,
+      "statements": 15
+    },
+    {
+      "file": "src/Taxonomy/Taxonomy.php",
+      "covered": 20,
+      "statements": 21
+    }
+  ]
+}

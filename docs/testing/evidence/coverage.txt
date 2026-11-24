@@ -1,0 +1,50 @@
+
+
+Code Coverage Report:
+  2026-11-24 17:29:30
+
+ Summary:
+  Classes: 20.41% (10/49)
+  Methods: 19.32% (34/176)
+  Lines:   27.69% (278/1004)
+
+StPiBazarakiIntegration\Analytics\ProfitabilityCalculator
+  Methods: 100.00% ( 2/ 2)   Lines: 100.00% ( 11/ 11)
+StPiBazarakiIntegration\Availability\AvailabilityPolicy
+  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  1/  1)
+StPiBazarakiIntegration\Core\IntegrationException
+  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  1/  1)
+StPiBazarakiIntegration\Entitlements\EntitlementService
+  Methods: 100.00% ( 3/ 3)   Lines: 100.00% (  7/  7)
+StPiBazarakiIntegration\Entitlements\FeatureAccessGuard
+  Methods: 100.00% ( 2/ 2)   Lines: 100.00% (  3/  3)
+StPiBazarakiIntegration\Entitlements\FeatureDependencyResolver
+  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  3/  3)
+StPiBazarakiIntegration\Feed\AtomicFeedStore
+  Methods:  60.00% ( 3/ 5)   Lines:  85.96% ( 49/ 57)
+StPiBazarakiIntegration\Feed\FeedContract
+  Methods:  66.67% ( 2/ 3)   Lines:  80.00% (  8/ 10)
+StPiBazarakiIntegration\Feed\RemovalGuard
+  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  8/  8)
+StPiBazarakiIntegration\Feed\StreamingXmlWriter
+  Methods:   0.00% ( 0/ 1)   Lines:  96.88% ( 31/ 32)
+StPiBazarakiIntegration\Listings\ListingIdentity
+  Methods:  75.00% ( 3/ 4)   Lines:  93.33% ( 14/ 15)
+StPiBazarakiIntegration\Listings\ListingValidator
+  Methods:  50.00% ( 1/ 2)   Lines:  92.31% ( 36/ 39)
+StPiBazarakiIntegration\Media\ImageOptimizer
+  Methods:  50.00% ( 1/ 2)   Lines:  78.26% ( 18/ 23)
+StPiBazarakiIntegration\Optimization\TextTemplate
+  Methods:  50.00% ( 1/ 2)   Lines:  91.67% ( 11/ 12)
+StPiBazarakiIntegration\Pricing\DecimalPrice
+  Methods:  66.67% ( 2/ 3)   Lines:  92.31% ( 12/ 13)
+StPiBazarakiIntegration\Pricing\PriceStrategy
+  Methods:  50.00% ( 1/ 2)   Lines:  91.43% ( 32/ 35)
+StPiBazarakiIntegration\Security\FeedToken
+  Methods: 100.00% ( 2/ 2)   Lines: 100.00% (  3/  3)
+StPiBazarakiIntegration\Security\PublicUrl
+  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  9/  9)
+StPiBazarakiIntegration\Security\SafeCsv
+  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  1/  1)
+StPiBazarakiIntegration\Taxonomy\Taxonomy
+  Methods:  83.33% ( 5/ 6)   Lines:  95.24% ( 20/ 21)

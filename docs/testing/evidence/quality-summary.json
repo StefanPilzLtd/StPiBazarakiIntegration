@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "46bd6350d1d133c099c464d1488826d4e2394856",
+  "phpstanLevel": 8,
+  "phpstanErrors": 0,
+  "phpstanSourceScope": "all src, no baseline or service exclusions",
+  "psr12DryRun": "passed; 66 files",
+  "eslintAdministration": "passed",
+  "snippetKeysPerLocale": 144,
+  "snippetLocales": [
+    "de-DE",
+    "en-GB",
+    "el-GR"
+  ],
+  "runtimeAndArchivePatternCheck": "passed; limited check, not penetration test",
+  "remoteCiRun": false,
+  "productionApproved": false
+}

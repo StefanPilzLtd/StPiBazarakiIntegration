@@ -1,0 +1,50 @@
+{
+    "php": "8.4.19",
+    "results": [
+        {
+            "products": 100,
+            "seconds": 0.005909011,
+            "bytes": 42845,
+            "peakBytes": 14680064,
+            "scope": "local_policy_validation_and_streaming_synthetic_transport",
+            "databaseQueries": null,
+            "officialImport": false
+        },
+        {
+            "products": 1000,
+            "seconds": 0.024554693,
+            "bytes": 429845,
+            "peakBytes": 14680064,
+            "scope": "local_policy_validation_and_streaming_synthetic_transport",
+            "databaseQueries": null,
+            "officialImport": false
+        },
+        {
+            "products": 10000,
+            "seconds": 0.24583837,
+            "bytes": 4317845,
+            "peakBytes": 14680064,
+            "scope": "local_policy_validation_and_streaming_synthetic_transport",
+            "databaseQueries": null,
+            "officialImport": false
+        },
+        {
+            "products": 50000,
+            "seconds": 1.525350789,
+            "bytes": 21677845,
+            "peakBytes": 14680064,
+            "scope": "local_policy_validation_and_streaming_synthetic_transport",
+            "databaseQueries": null,
+            "officialImport": false
+        },
+        {
+            "products": 100000,
+            "seconds": 2.578799132,
+            "bytes": 43377845,
+            "peakBytes": 14680064,
+            "scope": "local_policy_validation_and_streaming_synthetic_transport",
+            "databaseQueries": null,
+            "officialImport": false
+        }
+    ]
+}

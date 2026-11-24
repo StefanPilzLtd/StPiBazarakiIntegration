@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Extended native OAuth login",
+      "passed": true
+    },
+    {
+      "name": "Native locale lookup en-GB",
+      "passed": true
+    },
+    {
+      "name": "Native locale lookup de-DE",
+      "passed": true
+    },
+    {
+      "name": "Own synthetic locale saved through native profile API",
+      "passed": true
+    },
+    {
+      "name": "de-DE real translated development notice",
+      "passed": true
+    },
+    {
+      "name": "de-DE category-specific required attribute translated",
+      "passed": true
+    },
+    {
+      "name": "de-DE local listing state translated",
+      "passed": true
+    },
+    {
+      "name": "de-DE unregistered purchase remains disabled",
+      "passed": true
+    },
+    {
+      "name": "Native locale lookup el-GR",
+      "passed": true
+    },
+    {
+      "name": "Own synthetic locale saved through native profile API",
+      "passed": true
+    },
+    {
+      "name": "el-GR real translated development notice",
+      "passed": true
+    },
+    {
+      "name": "el-GR category-specific required attribute translated",
+      "passed": true
+    },
+    {
+      "name": "el-GR local listing state translated",
+      "passed": true
+    },
+    {
+      "name": "el-GR unregistered purchase remains disabled",
+      "passed": true
+    },
+    {
+      "name": "Own synthetic locale saved through native profile API",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot see configuration tab",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot see account/purchase tab",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot see generation action",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot export local report",
+      "passed": true
+    },
+    {
+      "name": "Product-detail configuration round trip through native UI and actual DAL",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false,
+  "officialIapTests": false
+}

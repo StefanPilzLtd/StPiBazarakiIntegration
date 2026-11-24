@@ -1,0 +1,20 @@
+{
+  "productionApproved": false,
+  "openGates": [
+    "completeOfficialXmlContract",
+    "taxonomyRightsConfirmed",
+    "merchantXmlPermission",
+    "officialImportUpdateRemovalTest",
+    "manufacturerIapCatalogRegistered",
+    "officialWildcardTests",
+    "completeLocalIntegrationMatrix",
+    "completeBrowserAndLocaleMatrix",
+    "businessCoverageAtLeast90",
+    "fullStorefrontRegression",
+    "privateRemoteRepository",
+    "remoteCiPassed",
+    "storeAccountDraftVerified",
+    "manufacturerLicenseAndPricingApproved"
+  ],
+  "ready": false
+}
