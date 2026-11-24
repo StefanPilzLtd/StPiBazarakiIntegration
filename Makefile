@@ -15,7 +15,7 @@ install:
 	$(APP) /usr/local/bin/php bin/console plugin:refresh
 	$(APP) /usr/local/bin/php bin/console plugin:install --activate StPiBazarakiIntegration
 build:
-	$(APP) /usr/local/bin/shopware-cli extension build $(PLUGIN)
+	$(APP) /bin/sh $(PLUGIN)/scripts/build-admin.sh
 	$(APP) /usr/local/bin/php bin/console assets:install
 lint:
 	$(APP) /usr/local/bin/php $(TOOLS)/php-cs-fixer fix --config=$(PLUGIN)/.php-cs-fixer.dist.php --allow-risky=yes --dry-run --diff

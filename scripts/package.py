@@ -3,6 +3,7 @@ import hashlib,json,zipfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 meta=json.loads((root/'composer.json').read_text())
+if any(p.is_file() for p in (root/'src/Storefront').rglob('*')):raise SystemExit('Unexpected Core Storefront build metadata: use scripts/build-admin.sh')
 required=['composer.json','src/StPiBazarakiIntegration.php','src/Resources/config/plugin.png']
 for file in required:
  if not (root/file).is_file():raise SystemExit('Missing package input: '+file)
