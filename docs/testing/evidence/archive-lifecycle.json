@@ -9,7 +9,7 @@
         "Exact archive installs and activates six DAL tables",
         "Services execute extracted ZIP source, not development checkout"
       ],
-      "shopware": "v6.7.16.1",
+      "shopware": "v6.7.16.2",
       "php": "8.4.19"
     },
     {
@@ -18,7 +18,7 @@
       "checks": [
         "Deactivation preserves schema and data"
       ],
-      "shopware": "v6.7.16.1",
+      "shopware": "v6.7.16.2",
       "php": "8.4.19"
     },
     {
@@ -28,7 +28,7 @@
         "Keep-user-data uninstall preserves all own tables",
         "Keep-user-data preserves configuration and private files"
       ],
-      "shopware": "v6.7.16.1",
+      "shopware": "v6.7.16.2",
       "php": "8.4.19"
     },
     {
@@ -38,7 +38,7 @@
         "Reinstallation and activation succeeds with retained schema",
         "Retained merchant configuration survives reinstall"
       ],
-      "shopware": "v6.7.16.1",
+      "shopware": "v6.7.16.2",
       "php": "8.4.19"
     },
     {
@@ -48,7 +48,7 @@
         "Full uninstall removes all own tables",
         "Full uninstall removes only own private feed directory"
       ],
-      "shopware": "v6.7.16.1",
+      "shopware": "v6.7.16.2",
       "php": "8.4.19"
     },
     {
@@ -58,14 +58,15 @@
         "Fresh reinstall after full uninstall recreates schema",
         "Fresh reinstall contains no retained fixture"
       ],
-      "shopware": "v6.7.16.1",
+      "shopware": "v6.7.16.2",
       "php": "8.4.19"
     }
   ],
   "exactArchiveVerification": {
     "passed": true,
-    "verifiedFiles": 81,
+    "verifiedFiles": 82,
     "exactSourceFromFinalZip": true,
-    "sha256": "f2233d800aca15b1c9be6c8d9885b2cd118ea9ab3fb5d2e1e2e8e1ccf523af36"
-  }
+    "sha256": "9374a9e26c25d330459e5c4f84bdbad3c89fbfe37a21fcdce9908056a9434622"
+  },
+  "freshCore": "Shopware 6.7.16.2, installed into a separate runtime path and fresh bazaraki_archive database"
 }

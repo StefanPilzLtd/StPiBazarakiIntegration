@@ -1,17 +1,23 @@
 {
-  "sourceCommit": "46bd6350d1d133c099c464d1488826d4e2394856",
+  "sourceCommit": "db444e2da780778022814a0ecc1e994f30b5a5e0",
+  "shopware": "6.7.16.2",
   "phpstanLevel": 8,
   "phpstanErrors": 0,
   "phpstanSourceScope": "all src, no baseline or service exclusions",
-  "psr12DryRun": "passed; 66 files",
+  "psr12DryRun": "passed;68 files",
   "eslintAdministration": "passed",
-  "snippetKeysPerLocale": 144,
+  "snippetKeysPerLocale": 164,
   "snippetLocales": [
     "de-DE",
     "en-GB",
     "el-GR"
   ],
-  "runtimeAndArchivePatternCheck": "passed; limited check, not penetration test",
+  "fullStoreCli": {
+    "passed": false,
+    "errors": 14,
+    "warnings": 1,
+    "evidence": "shopware-cli-full.json"
+  },
   "remoteCiRun": false,
   "productionApproved": false
 }

@@ -26,7 +26,7 @@ Basic is intended to stay permanently free. Proposed premium tools include templ
 
 See the matching complete merchant guide at `docs/merchant/en-GB/guide.md` for prerequisites, installation, role setup, account/XML activation, mappings, condition, variants, location, stock, preview, feed keys, tasks, tariffs, privacy, troubleshooting, cancellation and uninstall. These instructions distinguish Shopware actions and required Bazaraki account actions. They form the technical installation/support text for the later Store submission, subject to account field-length validation.
 
-System target: Self-hosted Shopware 6.7.16.1 / PHP 8.4; formal compatibility only after complete archive tests. Eight reviewed category profiles; no production import acceptance yet. No external Bazaraki status, lead or promotion API is claimed.
+System target: Self-hosted Shopware 6.7.16.2 / PHP 8.4; formal compatibility only after complete archive tests. Eight reviewed category profiles; no production import acceptance yet. No external Bazaraki status, lead or promotion API is claimed.
 
 External services: Bazaraki Business XML only after approval; native Shopware Account IAP. No manufacturer telemetry. Bazaraki terms, merchant eligibility and possible account/listing costs remain separate. Support: https://stefanpilz.ltd/kontakt. Privacy: `docs/security/privacy.md`. Changelog: `CHANGELOG.md`. Licence: proprietary draft awaiting manufacturer approval.
 

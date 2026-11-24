@@ -2,7 +2,7 @@
 
 Checked 2026-11-24: https://developer.shopware.com/docs/guides/plugins/plugins/in-app-purchases.html; https://developer.shopware.com/docs/concepts/framework/in-app-purchases.html; https://docs.shopware.com/en/account-en/extension-partner/in-app-purchases.
 
-IAP starts with Shopware 6.6.9.0. This is a feature minimum, not a tested plugin compatibility promise. The plugin currently targets only the exact local 6.7.16.1/PHP 8.4 combination pending all release tests.
+IAP starts with Shopware 6.6.9.0. This is a feature minimum, not a tested plugin compatibility promise. The plugin currently targets only the exact local 6.7.16.2/PHP 8.4 combination pending all release tests.
 
 Proposed launch: one required subscription group `bazaraki-plans`, alternative identifiers `professional` and `advanced`. One active tier per group; production upgrade immediately, downgrade next billing cycle. Annual terms are available for free extensions. Official wildcard downgrades differ and can apply immediately, so ordinary local mocks are not equivalent.
 

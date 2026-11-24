@@ -1,7 +1,8 @@
 {
-    "status": "passed",
-    "assertions": 34,
-    "shopware": "v6.7.16.1",
-    "php": "8.4.19",
-    "remoteTests": false
+  "status": "passed",
+  "assertions": 70,
+  "shopware": "v6.7.16.2",
+  "php": "8.4.19",
+  "remoteTests": false,
+  "scope": "Native DAL/controller, custom-field/property mapping, bulk flags and scheduled report retention; isolated Compose database bazaraki"
 }

@@ -18,6 +18,7 @@
     "privateRemoteRepository": false,
     "remoteCiPassed": false,
     "storeAccountDraftVerified": false,
-    "manufacturerLicenseAndPricingApproved": false
+    "manufacturerLicenseAndPricingApproved": false,
+    "fullStoreCliValidation": false
   }
 }

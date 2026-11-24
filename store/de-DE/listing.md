@@ -26,7 +26,7 @@ Bazaraki ist eine Anzeigenplattform. Geschäftskonto, XML-Zulassung, Anzeigengeb
 
 ## Installation und Voraussetzungen
 
-Technischer Zielstand: selbst betriebene Shopware-Installation 6.7.16.1 mit PHP 8.4. Andere Versionen werden nicht als kompatibel ausgewiesen. Das Evaluierungspaket zuerst ausschließlich in einer isolierten Testinstallation mit synthetischen Daten installieren. Verkaufskanal, Sprache und Standort auswählen, Produkte auswählen oder eine dynamische Produktgruppe zuordnen, Kategorien und Attribute prüfen und die lokale Validierung ausführen. Für später freigegebene Feed-Abrufe sind HTTPS, korrekte Storefront-Domain und ein vertraulicher Schlüssel erforderlich.
+Technischer Zielstand: selbst betriebene Shopware-Installation 6.7.16.2 mit PHP 8.4. Andere Versionen werden nicht als kompatibel ausgewiesen. Das Evaluierungspaket zuerst ausschließlich in einer isolierten Testinstallation mit synthetischen Daten installieren. Verkaufskanal, Sprache und Standort auswählen, Produkte auswählen oder eine dynamische Produktgruppe zuordnen, Kategorien und Attribute prüfen und die lokale Validierung ausführen. Für später freigegebene Feed-Abrufe sind HTTPS, korrekte Storefront-Domain und ein vertraulicher Schlüssel erforderlich.
 
 ## Datenschutz und Deinstallation
 

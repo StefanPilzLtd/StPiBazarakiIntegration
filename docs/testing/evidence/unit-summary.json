@@ -1,13 +1,10 @@
 {
-  "status": "passed",
-  "tests": 126,
-  "assertions": 154,
-  "failures": 0,
-  "errors": 0,
-  "skipped": 0,
+  "passed": true,
+  "tests": 148,
+  "assertions": 214,
   "php": "8.4.19",
   "phpunit": "11.5.58",
-  "coverageDriver": "Xdebug 3.5.0",
-  "officialIapTests": false,
-  "officialBazarakiTests": false
+  "xdebug": "3.5.0",
+  "seconds": 2.04,
+  "officialIapTests": false
 }

@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Native administration OAuth setup succeeds",
+      "passed": true
+    },
+    {
+      "name": "Fixture starts with static new-condition mapping",
+      "passed": true
+    },
+    {
+      "name": "Synthetic custom field and product data created through real native API",
+      "passed": true
+    },
+    {
+      "name": "Native mapping UI persists custom-field source and allowed value translation",
+      "passed": true
+    },
+    {
+      "name": "Actual ProductCatalog resolves UI custom-field mapping to taxonomy condition 2",
+      "passed": true
+    },
+    {
+      "name": "Native product batch exclusion: actual batch endpoint updates selected product",
+      "passed": true
+    },
+    {
+      "name": "Native product batch exclusion: actual saved local flags match",
+      "passed": true
+    },
+    {
+      "name": "Native product batch opt-in: actual batch endpoint updates selected product",
+      "passed": true
+    },
+    {
+      "name": "Native product batch opt-in: actual saved local flags match",
+      "passed": true
+    },
+    {
+      "name": "Native product batch sold action: actual batch endpoint updates selected product",
+      "passed": true
+    },
+    {
+      "name": "Native product batch sold action: actual saved local flags match",
+      "passed": true
+    },
+    {
+      "name": "Native product batch restore: actual batch endpoint updates selected product",
+      "passed": true
+    },
+    {
+      "name": "Native product batch restore: actual saved local flags match",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot see product batch selection",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot see batch action: Opt in selected products",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot see batch action: Exclude selected products locally",
+      "passed": true
+    },
+    {
+      "name": "Viewer cannot see batch action: Mark selected products sold locally",
+      "passed": true
+    },
+    {
+      "name": "Original mapping/custom fields restored, synthetic field set removed, local selection restored",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false,
+  "officialIapTests": false
+}

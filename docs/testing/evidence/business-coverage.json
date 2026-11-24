@@ -1,21 +1,21 @@
 {
   "scope": "all business services/controllers/queues and plugin lifecycle; excludes DAL boilerplate and schema migration",
-  "covered": 588,
-  "statements": 888,
-  "percent": 66.22,
+  "covered": 725,
+  "statements": 932,
+  "percent": 77.79,
   "evidence": "unit plus actual integration",
   "fullRuntime": {
-    "covered": 650,
-    "statements": 1004,
-    "percent": 64.74
+    "covered": 794,
+    "statements": 1048,
+    "percent": 75.76
   },
   "minimum": 90,
   "passed": false,
   "files": [
     {
       "file": "src/Administration/AdminController.php",
-      "covered": 26,
-      "statements": 60
+      "covered": 41,
+      "statements": 61
     },
     {
       "file": "src/Administration/MediaController.php",
@@ -34,13 +34,18 @@
     },
     {
       "file": "src/Catalog/ProductCatalog.php",
-      "covered": 121,
+      "covered": 137,
       "statements": 164
     },
     {
       "file": "src/Configuration/ConfigurationService.php",
-      "covered": 121,
-      "statements": 174
+      "covered": 132,
+      "statements": 176
+    },
+    {
+      "file": "src/Configuration/ListingSelectionService.php",
+      "covered": 39,
+      "statements": 40
     },
     {
       "file": "src/Core/IntegrationException.php",
@@ -94,12 +99,12 @@
     },
     {
       "file": "src/Feed/FeedBuilder.php",
-      "covered": 33,
+      "covered": 39,
       "statements": 67
     },
     {
       "file": "src/Feed/FeedCommand.php",
-      "covered": 0,
+      "covered": 8,
       "statements": 8
     },
     {
@@ -109,17 +114,17 @@
     },
     {
       "file": "src/Feed/FeedController.php",
-      "covered": 0,
+      "covered": 20,
       "statements": 20
     },
     {
       "file": "src/Feed/GenerateFeedHandler.php",
-      "covered": 0,
+      "covered": 7,
       "statements": 8
     },
     {
       "file": "src/Feed/GenerateFeedMessage.php",
-      "covered": 0,
+      "covered": 1,
       "statements": 1
     },
     {
@@ -129,8 +134,8 @@
     },
     {
       "file": "src/Feed/GenerateFeedsTaskHandler.php",
-      "covered": 0,
-      "statements": 11
+      "covered": 10,
+      "statements": 12
     },
     {
       "file": "src/Feed/RemovalGuard.php",
@@ -184,7 +189,7 @@
     },
     {
       "file": "src/Security/ExceptionSubscriber.php",
-      "covered": 0,
+      "covered": 4,
       "statements": 4
     },
     {

@@ -14,7 +14,8 @@
     "privateRemoteRepository",
     "remoteCiPassed",
     "storeAccountDraftVerified",
-    "manufacturerLicenseAndPricingApproved"
+    "manufacturerLicenseAndPricingApproved",
+    "fullStoreCliValidation"
   ],
   "ready": false
 }

@@ -62,7 +62,7 @@
         "lokal getestet"
       ],
       "evidence": "tests/Integration/smoke.php",
-      "scope": "34 Assertions im realen Core; vollständige Varianten-/Vererbungsmatrix offen."
+      "scope": "70 native DAL-Assertions im realen Shopware 6.7.16.2; decken mehrere Funktionen ab. Vollständige Varianten-/Vererbungsmatrix offen."
     },
     {
       "feature": "Bestand / verkauft / deaktiviert / fehlend",
@@ -138,7 +138,7 @@
         "lokal getestet"
       ],
       "evidence": "docs/testing/evidence/browser-extended.json",
-      "scope": "23 Hauptchecks und 20 zusätzliche native Locale-/Viewer-/Produktdetail-Checks bestanden. Umfassende Bulk-/Fehler-/Premium-Matrix bleibt offen."
+      "scope": "23 Hauptchecks und 20 zusätzliche native Locale-/Viewer-/Produktdetail-Checks auf 6.7.16.2 bestanden. 18 zusätzliche Mapping-/Mehrfachauswahl-Browserchecks bestanden. Umfassende Fehler-/Premium-Matrix offen."
     },
     {
       "feature": "Signierte Core-IAP-Prüfung",
@@ -176,7 +176,7 @@
         "aufgrund fehlender Berechtigungen blockiert"
       ],
       "evidence": ".github/workflows/quality.yml",
-      "scope": "Lokales Git und Workflows vorhanden; kein erstelltes Remote, kein CI-Lauf."
+      "scope": "Lokales Git und Workflows vorhanden; erneuter App-Zugriff auf das vorgesehene private Repository liefert 404. Kein erreichbares Remote und kein Remote-CI-Lauf."
     },
     {
       "feature": "Store-/Marketing-/IAP-Texte",
@@ -203,7 +203,43 @@
         "lokal getestet"
       ],
       "evidence": "docs/testing/evidence/storefront-active.json",
-      "scope": "27 inaktive + 29 aktive Checks bestanden: gleicher Preis, Canonical, Warenkorb und Checkout-Einstieg. Keine Bestellung/Kontoanlage/E-Mail. Vollständige Zahlungs-/Proxy-Cache-Matrix offen."
+      "scope": "Aktueller Nachweis auf6.7.16.2:27 inaktive +29 aktive Checks für Preis, Canonical, Warenkorb und Checkout-Einstieg bestanden. Keine Bestellung/Kontoanlage/E-Mail; vollständige Zahlungs-/Proxy-Cache-Matrix offen."
+    },
+    {
+      "feature": "Mapping-Oberfläche und lokale Mehrfachauswahl",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "tests/Integration/smoke.php",
+      "scope": "Native Backend-Prüfungen für Quellen, Wertetabellen, boolesche Mehrfachaktionen, Erhalt bestehender Einstellungen, Basic-/Downgrade-Grenzen. Neue UI bestand 18 zusätzliche native Browserchecks für Persistenz, Wertübersetzung, Aktionen und Viewer-Rechte."
+    },
+    {
+      "feature": "Periodische Berichtslöschung",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "src/Feed/GenerateFeedsTaskHandler.php",
+      "scope": "Berichte älter als 30 Tage werden beim Schreiben und im stündlichen Task für alle konfigurierten Feeds gelöscht, auch deaktivierte. Aktives Plugin und funktionierender Scheduler/Worker erforderlich; nativer Löschtest bestanden. Händlerprozess bei Betriebsunterbrechung nötig."
+    },
+    {
+      "feature": "Frische Compose-Einrichtung",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "dev/compose.yaml",
+      "scope": "Frische Einrichtung auf Shopware 6.7.16.2 / PHP 8.4.19 nach Fehlerkorrekturen erfolgreich; Plugin nativ installiert und aktiviert, Administration mit nativer CLI gebaut."
+    },
+    {
+      "feature": "Abdeckung und vollständige Store-CLI-Prüfung",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "docs/release-report-1.0.0.md",
+      "scope": "148 Unit-Tests/214 Assertions; kombinierte Geschäftslogik-Abdeckung 725/932 = 77,79 % unter 90 %. Full Runtime 794/1048 = 75,76 %. CLI --full --store-compliance ausgeführt: 14 Dateisystemfehler und eine Core/PHP-Warnung bleiben offen; keine Baseline oder Ausschlüsse."
     },
     {
       "feature": "Produktiver Gesamtbetrieb",
@@ -213,5 +249,50 @@
       "evidence": "docs/developer/release-gates.json",
       "scope": "Kein Eintrag ist produktiv freigegeben. Definition of Done nicht erfüllt."
     }
-  ]
+  ],
+  "localTestTarget": {
+    "shopware": "6.7.16.2",
+    "php": "8.4.19",
+    "scope": "Frische Compose-Einrichtung, native Installation/Aktivierung und die ausdrücklich genannten lokalen Prüfungen; keine Produktionsfreigabe."
+  },
+  "localVerification": {
+    "unitTests": 148,
+    "unitAssertions": 214,
+    "nativeDalAssertions": 70,
+    "mainE2eChecks": 23,
+    "extendedE2eChecks": 20,
+    "mappingBulkE2e": {
+      "passed": true,
+      "checks": 18,
+      "evidence": "docs/testing/evidence/browser-mapping-bulk.json"
+    },
+    "coverage": {
+      "business": {
+        "covered": 725,
+        "executable": 932,
+        "percent": 77.79
+      },
+      "fullRuntime": {
+        "covered": 794,
+        "executable": 1048,
+        "percent": 75.76
+      },
+      "businessTargetPercent": 90,
+      "gatePassed": false
+    },
+    "shopwareCliFullStoreCompliance": {
+      "executed": true,
+      "errors": 14,
+      "warnings": 1,
+      "passed": false,
+      "scope": "14 forbidLocalDiskWrite-Befunde, darunter php://output/temporäre Schreibzugriffe; eine Warnung zur unbekannten minimalen PHP-Version des neuen Core. Keine Ausblendungen oder Baseline."
+    },
+    "storefront": {
+      "passed": true,
+      "inactiveChecks": 27,
+      "activeChecks": 29,
+      "shopware": "6.7.16.2",
+      "fullMatrixPassed": false
+    }
+  }
 }
