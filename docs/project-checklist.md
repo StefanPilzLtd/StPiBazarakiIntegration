@@ -56,7 +56,7 @@ Stand: 24.11.2026. Der Auftrag ist **nicht vollständig abgeschlossen** und die 
 | 50 | Performance und Skalierbarkeit | Teilweise gemessen | 100 bis 100.000 synthetische Datensätze durch Policy/Streaming; keine DAL-Großlast-, Queue- oder echte Importmessung. |
 | 51 | Plugin-Lifecycle | Lokal teilweise getestet | Elf Prüfungen in sechs nativen Phasen des endgültigen ZIPs bestanden, alle 81 installierten Dateien verglichen. Künftiges Versions-Upgrade und vollständige Regression noch offen. |
 | 52 | Code Quality und GitHub Actions | Teilweise bestanden | PHPStan Level 8, PHP-Lint, PSR-12, ESLint und Snippet-Prüfung lokal; Workflows vorbereitet, Remote-CI nicht gelaufen. |
-| 53 | Storefront-Regressionsprüfung | Offen | Kein Storefront-JS/CSS hinzugefügt. Vollständiger Checkout-/Konto-/SEO-/Cache-Regressionsvergleich noch offen. |
+| 53 | Storefront-Regressionsprüfung | Teilweise bestanden | 27 inaktive + 29 aktive Checks: gleiche Start-/Produktansicht, Preis, SEO-Canonical, Warenkorb und Checkout-Einstieg; Login-/Recovery-Formulare ohne Versand. Vollständige Zahlungs-/Konto-/Proxy-Cache-Matrix offen. |
 | 54 | Branding und Store-Grafiken | Teilweise | Eigenes Icon und dreisprachige Konzeptgrafiken; 14 tatsächliche Screenshots aus erfolgreichen Browserläufen. Finale Store-Maße aus Account offen. |
 | 55 | Shopware-Store-Texte | Entwürfe | Unveröffentlichte Store-Texte und Metadaten DE/EN/EL; Account-Feldprüfung und Sprachreview offen. |
 | 56 | IAP-Produkttexte | Entwürfe | Dreisprachige Tariftexte mit Scope-, Kosten- und Sperrhinweisen; keine kaufbaren Angebote. |

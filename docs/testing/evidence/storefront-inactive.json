@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "mode": "inactive",
+  "results": [
+    {
+      "name": "Home: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Home: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Product: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Product: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Product: native selected product renders",
+      "passed": true
+    },
+    {
+      "name": "Product: canonical SEO URL present",
+      "passed": true
+    },
+    {
+      "name": "Product: native gross price is unchanged",
+      "passed": true
+    },
+    {
+      "name": "Cart: native add-to-cart POST succeeds",
+      "passed": true
+    },
+    {
+      "name": "Cart: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Cart: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Cart: exactly one synthetic product is rendered",
+      "passed": true
+    },
+    {
+      "name": "Cart: native product price remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "Checkout entry: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Checkout entry: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Checkout entry: native registration form available",
+      "passed": true
+    },
+    {
+      "name": "Checkout entry: no order was placed",
+      "passed": true
+    },
+    {
+      "name": "Account login: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Account login: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Account login: native email field available",
+      "passed": true
+    },
+    {
+      "name": "Account login: native password field available",
+      "passed": true
+    },
+    {
+      "name": "Password recovery: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Password recovery: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Password recovery: native form available without sending mail",
+      "passed": true
+    },
+    {
+      "name": "Anonymous repeated home request: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Anonymous repeated home request: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Repeated home: heading stable",
+      "passed": true
+    },
+    {
+      "name": "No browser page errors (0)",
+      "passed": true
+    }
+  ],
+  "snapshots": {
+    "homeHeading": "Home",
+    "productHeading": "Synthetic laptop",
+    "canonicalPath": "/Synthetic-laptop/BZ-TEST-23fe09182994",
+    "productPrice": "€110.00",
+    "cartProductCount": 1,
+    "checkoutPath": "/checkout/register"
+  },
+  "orderSubmitted": false,
+  "accountCreated": false,
+  "mailSent": false,
+  "scope": "isolated native storefront smoke comparison; not complete checkout/payment/cache-proxy regression"
+}

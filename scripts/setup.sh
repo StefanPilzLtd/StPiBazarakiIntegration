@@ -4,11 +4,12 @@ plugin_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$plugin_dir"
 python3 - <<'PYS'
 from pathlib import Path
-import secrets
+import secrets,os
 root=Path('dev');root.mkdir(exist_ok=True)
+Path('artifacts').mkdir(exist_ok=True)
 if not (root/'.env').exists():
  password=secrets.token_hex(24)
- (root/'.env').write_text('BAZARAKI_DB_PASSWORD='+password+'\nBAZARAKI_HTTP_PORT=8178\n')
+ (root/'.env').write_text('BAZARAKI_DB_PASSWORD='+password+'\nBAZARAKI_HTTP_PORT=8178\nBAZARAKI_UID='+str(os.getuid())+'\nBAZARAKI_GID='+str(os.getgid())+'\n')
  (root/'.env').chmod(0o600)
  (root/'shop').mkdir(exist_ok=True)
 PYS

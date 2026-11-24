@@ -14,10 +14,14 @@ services:
   app: &app
     image: ghcr.io/shopware/docker-dev:php8.4-node24-caddy
     working_dir: /var/www/html
+    user: "${BAZARAKI_UID:-1000}:${BAZARAKI_GID:-1000}"
     entrypoint: ["/usr/local/bin/php"]
     command: ["-S", "0.0.0.0:8000", "-t", "public"]
     init: true
-    environment: {PHP_CLI_SERVER_WORKERS: 4}
+    environment:
+      PHP_CLI_SERVER_WORKERS: 4
+      COMPOSER_HOME: /tmp/bazaraki-composer
+      NPM_CONFIG_CACHE: /tmp/bazaraki-npm
     volumes:
       - ./shop:/var/www/html
       - ..:/var/www/html/custom/plugins/StPiBazarakiIntegration

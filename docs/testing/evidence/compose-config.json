@@ -1,0 +1,10 @@
+{
+  "composeConfiguration": "passed",
+  "composeVersion": "v5.8.0",
+  "officialAsset": "https://github.com/docker/compose/releases/download/v5.8.0/docker-compose-linux-x86_64",
+  "assetSha256": "b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6",
+  "officialAssetDigestVerified": true,
+  "hostUid1001ComposerAndNodeProbe": "passed",
+  "freshCompleteComposePipeline": "not executed",
+  "remoteCi": "not executed"
+}

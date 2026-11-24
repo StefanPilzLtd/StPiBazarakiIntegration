@@ -197,6 +197,15 @@
       "scope": "Neun offizielle Quellen mit erfolgreichem Abruf/Hash. Geplanter Workflow ohne Remote nicht aktiv."
     },
     {
+      "feature": "Storefront-Vergleich",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "docs/testing/evidence/storefront-active.json",
+      "scope": "27 inaktive + 29 aktive Checks bestanden: gleicher Preis, Canonical, Warenkorb und Checkout-Einstieg. Keine Bestellung/Kontoanlage/E-Mail. Vollständige Zahlungs-/Proxy-Cache-Matrix offen."
+    },
+    {
       "feature": "Produktiver Gesamtbetrieb",
       "statuses": [
         "nicht verfügbar"

@@ -25,4 +25,5 @@ Vollständiges Statusvokabular: `nicht verfügbar`, `recherchiert`, `implementie
 | Privates GitHub / Remote-CI | implementiert, aufgrund fehlender Berechtigungen blockiert | [.github/workflows/quality.yml](../.github/workflows/quality.yml) | Lokales Git und Workflows vorhanden; kein erstelltes Remote, kein CI-Lauf. |
 | Store-/Marketing-/IAP-Texte | implementiert | [store](../store) | Unveröffentlichte DE/EN/EL-Entwürfe; keine Account-Prüfung oder Veröffentlichung. |
 | Monitoring | recherchiert, implementiert, lokal getestet | [docs/api/monitor-baseline.json](../docs/api/monitor-baseline.json) | Neun offizielle Quellen mit erfolgreichem Abruf/Hash. Geplanter Workflow ohne Remote nicht aktiv. |
+| Storefront-Vergleich | implementiert, lokal getestet | [Aktiver Vergleich](testing/evidence/storefront-active.json) | 27 inaktive + 29 aktive Checks bestanden; keine Bestellung/Kontoanlage/E-Mail. Vollständige Zahlungs-/Proxy-Cache-Matrix offen. |
 | Produktiver Gesamtbetrieb | nicht verfügbar | [docs/developer/release-gates.json](../docs/developer/release-gates.json) | Kein Eintrag ist produktiv freigegeben. Definition of Done nicht erfüllt. |
