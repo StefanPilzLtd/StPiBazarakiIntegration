@@ -1,0 +1,169 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Native synthetic administrator OAuth succeeds",
+      "passed": true
+    },
+    {
+      "name": "Only the exact disabled synthetic feed is used",
+      "passed": true
+    },
+    {
+      "name": "Guided setup exposes all eighteen independent steps",
+      "passed": true
+    },
+    {
+      "name": "First step prevents navigating before the beginning",
+      "passed": true
+    },
+    {
+      "name": "Next moves to XML approval without saving or marking completion",
+      "passed": true
+    },
+    {
+      "name": "Previous returns to the account step",
+      "passed": true
+    },
+    {
+      "name": "xml remains awaiting external confirmation",
+      "passed": true
+    },
+    {
+      "name": "xml explains its actual external prerequisite",
+      "passed": true
+    },
+    {
+      "name": "company remains awaiting external confirmation",
+      "passed": true
+    },
+    {
+      "name": "company explains its actual external prerequisite",
+      "passed": true
+    },
+    {
+      "name": "handoff remains awaiting external confirmation",
+      "passed": true
+    },
+    {
+      "name": "handoff explains its actual external prerequisite",
+      "passed": true
+    },
+    {
+      "name": "test remains awaiting external confirmation",
+      "passed": true
+    },
+    {
+      "name": "test explains its actual external prerequisite",
+      "passed": true
+    },
+    {
+      "name": "result remains awaiting external confirmation",
+      "passed": true
+    },
+    {
+      "name": "result explains its actual external prerequisite",
+      "passed": true
+    },
+    {
+      "name": "Saved channel is labelled local configuration rather than platform approval",
+      "passed": true
+    },
+    {
+      "name": "generate remains blocked by official prerequisites",
+      "passed": true
+    },
+    {
+      "name": "automation remains blocked by official prerequisites",
+      "passed": true
+    },
+    {
+      "name": "Attribute task opens the native category and attribute form",
+      "passed": true
+    },
+    {
+      "name": "Step selection survives navigation to its form",
+      "passed": true
+    },
+    {
+      "name": "Preview task opens actual product listings without loading or editing automatically",
+      "passed": true
+    },
+    {
+      "name": "Validation is accepted as a background job without a completed result",
+      "passed": true
+    },
+    {
+      "name": "Validation milestone follows the real native response and is explicitly local",
+      "passed": true
+    },
+    {
+      "name": "Local validation does not complete the controlled Bazaraki import",
+      "passed": true
+    },
+    {
+      "name": "Opening a feed step loads the selected saved feed for editing",
+      "passed": true
+    },
+    {
+      "name": "Saving the existing feed keeps its persisted identity",
+      "passed": true
+    },
+    {
+      "name": "New feed clears old identity and visibly switches to create mode",
+      "passed": true
+    },
+    {
+      "name": "New feed restores Basic stock buffer and removal defaults",
+      "passed": true
+    },
+    {
+      "name": "Blank new feed cannot accidentally save over the previous feed",
+      "passed": true
+    },
+    {
+      "name": "New feed also clears the selected persisted feed context",
+      "passed": true
+    },
+    {
+      "name": "New feed cannot rotate the previous feed key",
+      "passed": true
+    },
+    {
+      "name": "New feed wizard no longer presents previous saved channel as configured",
+      "passed": true
+    },
+    {
+      "name": "Existing actual feed data stays unchanged and no extra feed is created",
+      "passed": true
+    },
+    {
+      "name": "Guided setup produces no browser runtime errors",
+      "passed": true
+    },
+    {
+      "name": "Viewer role cannot access setup or guided configuration",
+      "passed": true
+    },
+    {
+      "name": "Native viewer OAuth succeeds",
+      "passed": true
+    },
+    {
+      "name": "Server denies configuration independently of hidden setup UI",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false,
+  "officialIapTests": false,
+  "assertions": 38,
+  "executionEnvironment": {
+    "playwright": "1.58.0",
+    "chromium": "145.0.7632.6",
+    "headless": true,
+    "location": "local host outside Docker VM",
+    "nativeShopwareHttp": true,
+    "routeMocks": false
+  },
+  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739"
+}

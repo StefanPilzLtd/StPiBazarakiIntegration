@@ -9,13 +9,11 @@
     "officialWildcardTests",
     "completeLocalIntegrationMatrix",
     "completeBrowserAndLocaleMatrix",
-    "businessCoverageAtLeast90",
     "fullStorefrontRegression",
     "privateRemoteRepository",
     "remoteCiPassed",
     "storeAccountDraftVerified",
-    "manufacturerLicenseAndPricingApproved",
-    "fullStoreCliValidation"
+    "manufacturerLicenseAndPricingApproved"
   ],
   "ready": false
 }

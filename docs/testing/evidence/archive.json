@@ -1,9 +1,15 @@
 {
   "filename": "StPiBazarakiIntegration-1.0.0.zip",
-  "sha256": "9374a9e26c25d330459e5c4f84bdbad3c89fbfe37a21fcdce9908056a9434622",
+  "sha256": "ca258392d184a88202ccdbab1eb84113af9914b038dc5c58c9aff0fa53f0946c",
+  "sourceCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac",
+  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
   "crcVerified": true,
   "exactFreshPluginArchiveLifecycle": "passed",
-  "freshShopwareCore": "6.7.16.2 installed and configured; dedicated bazaraki_archive database",
+  "freshShopwareCore": "6.7.16.2; separate bazaraki_archive database",
   "productionApproved": false,
-  "verifiedInstalledFiles": 82
+  "verifiedInstalledFiles": 99,
+  "currentPackageInputsByteMatched": 99,
+  "upgradeChecks": 7,
+  "lifecycleChecks": 12,
+  "upgradeScope": "native update between two unpublished 1.0.0 candidates; no future public version upgrade guarantee"
 }

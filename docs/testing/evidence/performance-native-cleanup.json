@@ -1,0 +1,33 @@
+{
+    "status": "passed",
+    "database": "bazaraki_performance",
+    "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
+    "performanceReportSha256": "818e3dc62718280ac77c72557b9f331eceb90acd41b5c72b9d37ea093782db91",
+    "finalReportMatchesAtomicCheckpoint": true,
+    "remainingRows": {
+        "product": 0,
+        "product_translation": 0,
+        "product_media": 0,
+        "product_visibility": 0,
+        "product_category": 0,
+        "product_category_tree": 0,
+        "product_stream_mapping": 0,
+        "stpi_bz_account": 0,
+        "stpi_bz_feed": 0,
+        "stpi_bz_location": 0,
+        "stpi_bz_mapping": 0,
+        "stpi_bz_build": 0,
+        "stpi_bz_feed_artifact": 0,
+        "syntheticMedia": 0,
+        "syntheticStreams": 0,
+        "syntheticCategories": 0
+    },
+    "remainingPrivateArtifactFiles": 0,
+    "remainingSyntheticImageFiles": 0,
+    "additionalFileCleanup": "Native media deletion removed the database row but left one original PNG. Removed only the path matching media/.../bzperf-<12 hex>-synthetic-image.png after verifying that the performance database had no media row referencing it. No other media files were deleted.",
+    "orphanedSyntheticImageFilesRemoved": 1,
+    "mainDatabaseTouched": false,
+    "helperSourcesUnchangedDuringFinalRun": true,
+    "measurementScope": "Direct CLI FeedBuilder pipeline under the final async-capable runtime, with SQL clone fixtures and real native DAL reads/private storage. No queue or worker throughput measurement.",
+    "runtimeSourcesUnchangedDuringFinalRun": true
+}

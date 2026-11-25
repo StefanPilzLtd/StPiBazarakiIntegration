@@ -1,123 +1,42 @@
 {
-  "results": [
+  "results": [],
+  "tools": [
     {
-      "path": "composer.json",
-      "line": 0,
-      "message": "Could not find min php version for plugin: could not find php version for shopware version",
-      "severity": "warning",
-      "identifier": "php.linter"
+      "name": "builtin",
+      "status": "invoked",
+      "has_findings": false
     },
     {
-      "path": "src/Administration/AdminController.php",
-      "line": 139,
-      "message": "Usage of fopen with write mode is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
+      "name": "eslint",
+      "status": "invoked",
+      "has_findings": false
     },
     {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 20,
-      "message": "Usage of mkdir is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
+      "name": "php-cs-fixer",
+      "status": "invoked",
+      "has_findings": false
     },
     {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 33,
-      "message": "Usage of fopen with write mode is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
+      "name": "phpstan",
+      "status": "invoked",
+      "note": "Shopware 6.7.16.2 (highest)",
+      "has_findings": false
     },
     {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 41,
-      "message": "Usage of fopen with write mode is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
+      "name": "prettier",
+      "status": "invoked",
+      "has_findings": false
     },
     {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 62,
-      "message": "Usage of rename is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
+      "name": "storefront-twig",
+      "status": "skipped",
+      "reason": "no storefront Twig templates",
+      "has_findings": false
     },
     {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 67,
-      "message": "Usage of file_put_contents is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 71,
-      "message": "Usage of rename is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 72,
-      "message": "Usage of unlink is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/Feed/AtomicFeedStore.php",
-      "line": 78,
-      "message": "Usage of unlink is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/Media/MediaOptimizationService.php",
-      "line": 44,
-      "message": "Usage of unlink is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/Media/MediaOptimizationService.php",
-      "line": 49,
-      "message": "Usage of fopen with write mode is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/Media/MediaOptimizationService.php",
-      "line": 76,
-      "message": "Usage of unlink is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/Media/MediaOptimizationService.php",
-      "line": 77,
-      "message": "Usage of unlink is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
-    },
-    {
-      "path": "src/StPiBazarakiIntegration.php",
-      "line": 34,
-      "message": "Usage of Symfony Filesystem::remove is forbidden to local files. Use temporary directory with sys_get_temp_dir() if needed.",
-      "severity": "error",
-      "identifier": "phpstan/shopware.forbidLocalDiskWrite",
-      "tip": "Use flysystem instead https://developer.shopware.com/docs/guides/plugins/plugins/framework/filesystem/filesystem.html"
+      "name": "stylelint",
+      "status": "invoked",
+      "has_findings": false
     }
   ]
 }

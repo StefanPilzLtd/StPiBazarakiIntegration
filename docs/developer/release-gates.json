@@ -12,13 +12,13 @@
     "officialWildcardTests": false,
     "completeLocalIntegrationMatrix": false,
     "completeBrowserAndLocaleMatrix": false,
-    "businessCoverageAtLeast90": false,
+    "businessCoverageAtLeast90": true,
     "fullStorefrontRegression": false,
     "freshFinalArchiveLifecycle": true,
     "privateRemoteRepository": false,
     "remoteCiPassed": false,
     "storeAccountDraftVerified": false,
     "manufacturerLicenseAndPricingApproved": false,
-    "fullStoreCliValidation": false
+    "fullStoreCliValidation": true
   }
 }

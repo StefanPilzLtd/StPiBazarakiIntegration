@@ -1,5 +1,5 @@
 {
-  "reviewDate": "2026-11-24",
+  "reviewDate": "2026-11-25",
   "statusVocabulary": [
     "nicht verfügbar",
     "recherchiert",
@@ -42,8 +42,8 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "tests/e2e/run.cjs",
-      "scope": "Schlüsselwiderruf/disabled-503 über HTTP; kein offiziell valides Feed-Artefakt geliefert."
+      "evidence": "docs/testing/evidence/storage-integration.json",
+      "scope": "Native geschützte Route und Hash-verifizierter Snapshot implementiert; HTTP-Schlüsselwiderruf/disabled-503 geprüft. Kein offiziell gültiges Bazaraki-Artefakt ausgeliefert."
     },
     {
       "feature": "Kategorie-/Attributprüfung",
@@ -62,7 +62,7 @@
         "lokal getestet"
       ],
       "evidence": "tests/Integration/smoke.php",
-      "scope": "70 native DAL-Assertions im realen Shopware 6.7.16.2; decken mehrere Funktionen ab. Vollständige Varianten-/Vererbungsmatrix offen."
+      "scope": "79 native DAL-Assertions im realen Shopware 6.7.16.2; decken mehrere Funktionen ab. Vollständige Varianten-/Vererbungsmatrix offen."
     },
     {
       "feature": "Bestand / verkauft / deaktiviert / fehlend",
@@ -79,8 +79,8 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "tests/Unit/FeedTest.php",
-      "scope": "Letztes Artefakt, lokale und globale Sperre, Leerschutz; kein echter Bazaraki-Abruf."
+      "evidence": "docs/testing/evidence/storage-integration.json",
+      "scope": "Native private Flysystem-Objekte und transaktionaler DB-Zeiger; globale NOWAIT-Sperre mit zwei echten Verbindungen, Rollback, FK-Fehler, Snapshot und gleichgroße Manipulation in 30 Assertions geprüft. Keine Multi-Node-/Cloud-Adapter-Vollmatrix."
     },
     {
       "feature": "Standorte und Konten",
@@ -109,8 +109,8 @@
         "lokal getestet",
         "gegen Mock getestet"
       ],
-      "evidence": "tests/Unit/MediaTest.php",
-      "scope": "Original bleibt erhalten. Native Ablage/Medienauswahl und offizielle IAP noch umfassend zu testen."
+      "evidence": "tests/Unit/MediaOptimizationServiceTest.php",
+      "scope": "Begrenzte temporäre Streams, native Medienablage, Originalschutz und Fehlerbereinigung geprüft. Vollständige native Medien-/Bulk- und offizielle Premium-Matrix offen."
     },
     {
       "feature": "Lokale Kosten-/CSV-Berichte",
@@ -137,8 +137,8 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "docs/testing/evidence/browser-extended.json",
-      "scope": "23 Hauptchecks und 20 zusätzliche native Locale-/Viewer-/Produktdetail-Checks auf 6.7.16.2 bestanden. 18 zusätzliche Mapping-/Mehrfachauswahl-Browserchecks bestanden. Umfassende Fehler-/Premium-Matrix offen."
+      "evidence": "docs/testing/evidence/browser-editors-acl.json",
+      "scope": "180 Checks in sechs nativen Admin-Suiten: 23 Haupt-, 20 Locale/Produktdetail-, 18 Mapping/Bulk-, 51 Editoren/ACL- und 38 Onboarding- und 30 Hintergrundjob-Prüfungen. Tatsächliche HTTP-403, Lesefehler, Schreibfehler und Wiederherstellung geprüft. Docker- und Host-Browserumgebungen getrennt dokumentiert; vollständige Premium-/Sprachmatrix offen."
     },
     {
       "feature": "Signierte Core-IAP-Prüfung",
@@ -181,10 +181,11 @@
     {
       "feature": "Store-/Marketing-/IAP-Texte",
       "statuses": [
-        "implementiert"
+        "implementiert",
+        "lokal getestet"
       ],
-      "evidence": "store",
-      "scope": "Unveröffentlichte DE/EN/EL-Entwürfe; keine Account-Prüfung oder Veröffentlichung."
+      "evidence": "src/Resources/store",
+      "scope": "Unveröffentlichte DE/EN/EL-Entwürfe, generierte HTML-Händlerguides/Storetexte, eigenes 256px-Icon und sechs tatsächliche Mapping-/Listing-Screenshots im ZIP. CLI-Metadatenprüfung bestanden; Account-/Sprach-/Vertragsprüfung offen."
     },
     {
       "feature": "Monitoring",
@@ -203,7 +204,7 @@
         "lokal getestet"
       ],
       "evidence": "docs/testing/evidence/storefront-active.json",
-      "scope": "Aktueller Nachweis auf6.7.16.2:27 inaktive +29 aktive Checks für Preis, Canonical, Warenkorb und Checkout-Einstieg bestanden. Keine Bestellung/Kontoanlage/E-Mail; vollständige Zahlungs-/Proxy-Cache-Matrix offen."
+      "scope": "Finaler Stand auf 6.7.16.2: 33 inaktive +35 aktive Checks für Kategorie/Suche, Preis, Canonical, Warenkorb und Checkout-Einstieg bestanden. Keine Bestellung/Kontoanlage/E-Mail; vollständige Zahlungs-/Proxy-Cache-/Sprachmatrix offen."
     },
     {
       "feature": "Mapping-Oberfläche und lokale Mehrfachauswahl",
@@ -221,7 +222,7 @@
         "lokal getestet"
       ],
       "evidence": "src/Feed/GenerateFeedsTaskHandler.php",
-      "scope": "Berichte älter als 30 Tage werden beim Schreiben und im stündlichen Task für alle konfigurierten Feeds gelöscht, auch deaktivierte. Aktives Plugin und funktionierender Scheduler/Worker erforderlich; nativer Löschtest bestanden. Händlerprozess bei Betriebsunterbrechung nötig."
+      "scope": "Berichte älter als 30 Tage beim Schreiben und stündlich für alle konfigurierten Feeds, auch deaktivierte. Private verwaiste Artefakte nach 24h; aktuelles und vorheriges Artefakt bleiben erhalten, beschädigte Manifeste werden konservativ behandelt. Aktives Plugin und Scheduler/Worker erforderlich."
     },
     {
       "feature": "Frische Compose-Einrichtung",
@@ -238,8 +239,44 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "docs/release-report-1.0.0.md",
-      "scope": "148 Unit-Tests/214 Assertions; kombinierte Geschäftslogik-Abdeckung 725/932 = 77,79 % unter 90 %. Full Runtime 794/1048 = 75,76 %. CLI --full --store-compliance ausgeführt: 14 Dateisystemfehler und eine Core/PHP-Warnung bleiben offen; keine Baseline oder Ausschlüsse."
+      "evidence": "docs/testing/evidence/business-coverage.json",
+      "scope": "309 Unit-Tests/1142 Assertions; Geschäftslogik 1290/1367 = 94,37 %, Full Runtime 1371/1486 = 92,26 %. Unverändertes 90-%-Gate bestanden. Native CLI 0.21.0 mit vollständiger Standardprüfung und Store-Compliance: null Befunde, keine Baseline/Ausschlüsse."
+    },
+    {
+      "feature": "Geführtes Onboarding und Neuer-Feed-Reset",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "docs/testing/evidence/browser-onboarding.json",
+      "scope": "18 frei wählbare Schritte, Zurück/Weiter und kontextbezogene Formulare. Lokale Konfiguration und echte Validierung getrennt von ausstehender Betreiberfreigabe. 37 Checks inklusive Identitäts-/Status-/Schlüsselreset und Viewer-403."
+    },
+    {
+      "feature": "Native ZIP-Update- und Lifecycle-Abnahme",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "docs/testing/evidence/archive-lifecycle.json",
+      "scope": "7 Updatechecks zwischen zwei unveröffentlichten 1.0.0-Kandidaten und 12 Lifecyclechecks in sechs Phasen; 99 Dateien bytegenau. Separater frischer Core/DB; keine künftige öffentliche Versions-Upgradegarantie."
+    },
+    {
+      "feature": "Native Katalog- und Feed-Lastmessung",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "docs/testing/evidence/performance-native.json",
+      "scope": "100/1.000/10.000/50.000/100.000 Produkte durch echte native Sales-Channel-DAL, ProductCatalog, FeedBuilder und private Flysystem-Ablage; alle Stufen mit vollständigem XML-/Hash-/Zeigerrücklesen bestanden, eigene Fixtures bereinigt. SQL-geklonte einfache Testprodukte aus einem nativ indexierten Seed; kein DAL-Schreib-/Vollindexierungs-, Varianten-, Multi-Feed-, Worker- oder offizieller Importbenchmark."
+    },
+    {
+      "feature": "Asynchrone lokale Validierung und Generierung",
+      "statuses": [
+        "implementiert",
+        "lokal getestet"
+      ],
+      "evidence": "docs/testing/evidence/queue-reliability.json",
+      "scope": "Native Messenger-Jobs, echte Fortschrittszähler, Abbruch und Wiederaufnahme. 44 Queue-/Deadletter- und 29 native Drei-Verbindungs-Prüfungen; Commitbarriere, Dispatch-Recovery, Lease-Fencing und gemeinsamer Feed-/Job-Commit. 30 echte Browserprüfungen. Keine offizielle Importfreigabe oder vollständige Multi-Node-/Betriebsmatrix."
     },
     {
       "feature": "Produktiver Gesamtbetrieb",
@@ -247,7 +284,7 @@
         "nicht verfügbar"
       ],
       "evidence": "docs/developer/release-gates.json",
-      "scope": "Kein Eintrag ist produktiv freigegeben. Definition of Done nicht erfüllt."
+      "scope": "Produktionsfreigabe fehlt. Externe XML-/IAP-/Store-/GitHub-Voraussetzungen und vollständige interne Funktions-/Varianten-/Premium-/Regressionsmatrix sind ausdrücklich offen."
     }
   ],
   "localTestTarget": {
@@ -256,9 +293,9 @@
     "scope": "Frische Compose-Einrichtung, native Installation/Aktivierung und die ausdrücklich genannten lokalen Prüfungen; keine Produktionsfreigabe."
   },
   "localVerification": {
-    "unitTests": 148,
-    "unitAssertions": 214,
-    "nativeDalAssertions": 70,
+    "unitTests": 309,
+    "unitAssertions": 1142,
+    "nativeDalAssertions": 79,
     "mainE2eChecks": 23,
     "extendedE2eChecks": 20,
     "mappingBulkE2e": {
@@ -268,31 +305,66 @@
     },
     "coverage": {
       "business": {
-        "covered": 725,
-        "executable": 932,
-        "percent": 77.79
+        "covered": 1290,
+        "executable": 1367,
+        "percent": 94.37
       },
       "fullRuntime": {
-        "covered": 794,
-        "executable": 1048,
-        "percent": 75.76
+        "covered": 1371,
+        "executable": 1486,
+        "percent": 92.26
       },
       "businessTargetPercent": 90,
-      "gatePassed": false
+      "gatePassed": true
     },
     "shopwareCliFullStoreCompliance": {
       "executed": true,
-      "errors": 14,
-      "warnings": 1,
-      "passed": false,
-      "scope": "14 forbidLocalDiskWrite-Befunde, darunter php://output/temporäre Schreibzugriffe; eine Warnung zur unbekannten minimalen PHP-Version des neuen Core. Keine Ausblendungen oder Baseline."
+      "version": "0.21.0",
+      "errors": 0,
+      "warnings": 0,
+      "passed": true,
+      "scope": "Complete default validation with committed Store-compliance=true/PHP8.4 configuration. No ignored tools, service exclusions or baseline; storefront-twig skipped because no Storefront templates."
     },
     "storefront": {
       "passed": true,
-      "inactiveChecks": 27,
-      "activeChecks": 29,
+      "inactiveChecks": 33,
+      "activeChecks": 35,
       "shopware": "6.7.16.2",
       "fullMatrixPassed": false
+    },
+    "nativeStorageAssertions": 30,
+    "editorsAclE2eChecks": 51,
+    "onboardingE2eChecks": 38,
+    "totalAdminE2eChecks": 180,
+    "browserExecution": {
+      "allSixFinalSuites": "Host Playwright 1.58.0 / Chromium 145.0.7632.6 headless, native HTTP and Messenger worker, no route mocks",
+      "fullDockerMakePipelinePassed": false,
+      "earlierDockerResults": "Repeated extended Docker Page crashed preserved as diagnostic; cause not established. First async host run lacked native assets:install, verified 404, corrected before final complete rerun."
+    },
+    "archive": {
+      "upgradeChecks": 7,
+      "lifecycleChecks": 12,
+      "exactFiles": 99,
+      "sha256": "ca258392d184a88202ccdbab1eb84113af9914b038dc5c58c9aff0fa53f0946c"
+    },
+    "nativeQueueAssertions": 73,
+    "asyncJobsE2eChecks": 30,
+    "runtimeCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac",
+    "testHarnessCommit": "3a5626d2ae8662035205a2cc6335f39d7372cb73",
+    "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
+    "nativePerformance": {
+      "passed": true,
+      "products": [
+        100,
+        1000,
+        10000,
+        50000,
+        100000
+      ],
+      "fixtureMode": "clone",
+      "cleanup": true,
+      "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
+      "evidence": "docs/testing/evidence/performance-native.json"
     }
   }
 }

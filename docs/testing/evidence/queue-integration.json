@@ -1,0 +1,23 @@
+{
+    "status": "passed",
+    "assertions": 44,
+    "transport": "native Doctrine Messenger dedicated stpi_bazaraki_test queue",
+    "messagesConsumed": 3,
+    "realBuilds": 1,
+    "cancelledBuilds": 1,
+    "duplicateDeliverySkipped": true,
+    "independentDbalSessions": 2,
+    "leaseTakeoverAndStaleWriterFenced": true,
+    "progressVisibleAcrossSessions": true,
+    "runningCancellationAndConfigurationChangeChecked": true,
+    "shopware": "v6.7.16.2",
+    "php": "8.4.19",
+    "remoteTests": false,
+    "nativeDeadLetter": {
+        "status": "passed",
+        "queue": "dedicated stpi_bazaraki_test_failed",
+        "failedJobStatusPersisted": true,
+        "configurationChangedRejectedBeforeProductWork": true,
+        "ownMessageCleaned": true
+    }
+}

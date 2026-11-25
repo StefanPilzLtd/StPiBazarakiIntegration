@@ -107,6 +107,30 @@
       "passed": true
     },
     {
+      "name": "Category listing: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Category listing: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Category: native product card remains visible",
+      "passed": true
+    },
+    {
+      "name": "Product search: native page returns 200",
+      "passed": true
+    },
+    {
+      "name": "Product search: no plugin feed secret or authorization in HTML",
+      "passed": true
+    },
+    {
+      "name": "Search: native product card remains visible",
+      "passed": true
+    },
+    {
       "name": "No browser page errors (0)",
       "passed": true
     }
@@ -114,13 +138,24 @@
   "snapshots": {
     "homeHeading": "Home",
     "productHeading": "Synthetic laptop",
-    "canonicalPath": "/Synthetic-laptop/BZ-TEST-f0b5e95f3255",
+    "canonicalPath": "/Synthetic-laptop/BZ-TEST-522240f2fedd",
     "productPrice": "€110.00",
     "cartProductCount": 1,
-    "checkoutPath": "/checkout/register"
+    "checkoutPath": "/checkout/register",
+    "categoryProductPresent": true,
+    "searchProductPresent": true
   },
   "orderSubmitted": false,
   "accountCreated": false,
   "mailSent": false,
-  "scope": "isolated native storefront smoke comparison; not complete checkout/payment/cache-proxy regression"
+  "scope": "isolated native storefront smoke comparison; not complete checkout/payment/cache-proxy regression",
+  "executionEnvironment": {
+    "playwright": "1.58.0",
+    "chromium": "145.0.7632.6",
+    "headless": true,
+    "location": "local host outside Docker VM",
+    "nativeShopwareHttp": true,
+    "routeMocks": false
+  },
+  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739"
 }

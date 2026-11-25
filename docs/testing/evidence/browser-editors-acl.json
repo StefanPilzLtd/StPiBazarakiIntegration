@@ -1,0 +1,220 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Native admin password reverification succeeds for temporary test-role setup",
+      "passed": true
+    },
+    {
+      "name": "Earlier interrupted fixtures recovered using exact synthetic user and role names",
+      "passed": true
+    },
+    {
+      "name": "accounts expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "locations expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "feeds expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "mapping expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "listings expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "secrets expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "prices expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "templates expands required read-only configuration dependency",
+      "passed": true
+    },
+    {
+      "name": "purchase expands required read-only entitlement dependency",
+      "passed": true
+    },
+    {
+      "name": "prices expands required read-only entitlement dependency",
+      "passed": true
+    },
+    {
+      "name": "templates expands required read-only entitlement dependency",
+      "passed": true
+    },
+    {
+      "name": "media expands required read-only entitlement dependency",
+      "passed": true
+    },
+    {
+      "name": "analytics expands required read-only entitlement dependency",
+      "passed": true
+    },
+    {
+      "name": "Configuration dependency grants no merchant, purchase or secret write action",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled viewer permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled configure permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled accounts permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled locations permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled feeds permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled mapping permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled listings permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled generate permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled secrets permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled plans permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled purchase permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled prices permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled templates permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled media permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled analytics permission",
+      "passed": true
+    },
+    {
+      "name": "Native role form exposes individually labelled export permission",
+      "passed": true
+    },
+    {
+      "name": "Account Edit loads selected existing account",
+      "passed": true
+    },
+    {
+      "name": "Account Edit updates the same actual DAL record",
+      "passed": true
+    },
+    {
+      "name": "New account clears old identity and visibly enters create mode",
+      "passed": true
+    },
+    {
+      "name": "Location Edit loads selected existing location",
+      "passed": true
+    },
+    {
+      "name": "Location Edit updates the same actual DAL record",
+      "passed": true
+    },
+    {
+      "name": "New location clears old identity and visibly enters create mode",
+      "passed": true
+    },
+    {
+      "name": "Restricted listing editor can read required configuration",
+      "passed": true
+    },
+    {
+      "name": "Restricted listing editor gains no plan or purchase access",
+      "passed": true
+    },
+    {
+      "name": "Restricted editor cannot write account",
+      "passed": true
+    },
+    {
+      "name": "Restricted editor cannot write location",
+      "passed": true
+    },
+    {
+      "name": "Restricted editor cannot write feed",
+      "passed": true
+    },
+    {
+      "name": "Restricted editor cannot write feed/01a21040b8d7788b87e7375e5ed1ae6e/token",
+      "passed": true
+    },
+    {
+      "name": "Restricted editor loads actual override and can edit product",
+      "passed": true
+    },
+    {
+      "name": "Real read-permission revocation clears prior product settings and locks Save",
+      "passed": true
+    },
+    {
+      "name": "Product editor recovers only after successful current override reload",
+      "passed": true
+    },
+    {
+      "name": "Real write-permission revocation locks product editor until reload",
+      "passed": true
+    },
+    {
+      "name": "Listing modal clears old settings and locks Save after actual HTTP read failure",
+      "passed": true
+    },
+    {
+      "name": "Listing modal recovers after a successful current reload",
+      "passed": true
+    },
+    {
+      "name": "Native synthetic user/role removed and merchant/location names restored",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false,
+  "officialIapTests": false,
+  "executionEnvironment": {
+    "playwright": "1.58.0",
+    "chromium": "145.0.7632.6",
+    "headless": true,
+    "location": "local host outside Docker VM",
+    "nativeShopwareHttp": true,
+    "routeMocks": false
+  },
+  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739"
+}

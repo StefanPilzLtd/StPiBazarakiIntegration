@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Real native admin OAuth succeeds",
+      "passed": true
+    },
+    {
+      "name": "Only exact disabled synthetic local feed is used",
+      "passed": true
+    },
+    {
+      "name": "No other active synthetic job exists before deterministic queued tests",
+      "passed": true
+    },
+    {
+      "name": "Actual HTTP 202 accepts a queued validation without a result",
+      "passed": true
+    },
+    {
+      "name": "Waiting UI explains the missing or busy worker honestly",
+      "passed": true
+    },
+    {
+      "name": "Merchant processing display contains no raw job identifier",
+      "passed": true
+    },
+    {
+      "name": "Accepted queued job is not a completed local validation milestone",
+      "passed": true
+    },
+    {
+      "name": "Queued job keeps the configuration interface responsive",
+      "passed": true
+    },
+    {
+      "name": "Reload resumes the same persisted queued job while no worker is running",
+      "passed": true
+    },
+    {
+      "name": "New feed clears the old job display and invalidates polling context",
+      "passed": true
+    },
+    {
+      "name": "Leaving the feed does not silently cancel its backend job",
+      "passed": true
+    },
+    {
+      "name": "Returning to the selected persisted feed resumes its active native job",
+      "passed": true
+    },
+    {
+      "name": "Explicit cancel is acknowledged by the native backend",
+      "passed": true
+    },
+    {
+      "name": "Actual cancellation reaches persisted terminal state without a successful result",
+      "passed": true
+    },
+    {
+      "name": "Cancellation never marks local validation complete",
+      "passed": true
+    },
+    {
+      "name": "Actual restricted viewer OAuth succeeds",
+      "passed": true
+    },
+    {
+      "name": "Viewer is denied native GET job",
+      "passed": true
+    },
+    {
+      "name": "Viewer is denied native GET 01a2104a3a127e49854f980fc312a9cb",
+      "passed": true
+    },
+    {
+      "name": "Viewer is denied native POST cancel",
+      "passed": true
+    },
+    {
+      "name": "Viewer is denied native POST validate",
+      "passed": true
+    },
+    {
+      "name": "Viewer receives no job status or cancellation controls",
+      "passed": true
+    },
+    {
+      "name": "A new validation is independently queued after cancellation",
+      "passed": true
+    },
+    {
+      "name": "Second acceptance also leaves the milestone pending",
+      "passed": true
+    },
+    {
+      "name": "Real native Messenger worker persists the completed local validation result",
+      "passed": true
+    },
+    {
+      "name": "Actual progress count matches the number of validated products",
+      "passed": true
+    },
+    {
+      "name": "Only the matching completed worker result changes the local milestone",
+      "passed": true
+    },
+    {
+      "name": "Completed local background validation is no Bazaraki test import",
+      "passed": true
+    },
+    {
+      "name": "Completion remains explicitly local in the merchant interface",
+      "passed": true
+    },
+    {
+      "name": "Reload does not reuse an old completed job as a fresh validation",
+      "passed": true
+    },
+    {
+      "name": "Async job interface produces no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false,
+  "officialIapTests": false,
+  "assertions": 30,
+  "phase": "complete",
+  "executionEnvironment": {
+    "playwright": "1.58.0",
+    "chromium": "145.0.7632.6",
+    "headless": true,
+    "location": "local host outside Docker VM",
+    "nativeShopwareHttp": true,
+    "routeMocks": false
+  },
+  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739"
+}

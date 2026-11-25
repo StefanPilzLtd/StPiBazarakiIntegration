@@ -1,10 +1,14 @@
 {
   "fullValidationExecuted": true,
-  "command": "shopware-cli extension validate . --full --store-compliance --reporter json",
-  "tool": "Shopware CLI0.14.3",
-  "passed": false,
-  "errors": 14,
-  "warnings": 1,
+  "command": "shopware-cli extension validate . --format json",
+  "configuration": ".shopware-extension.yml: validation.store_compliance=true; php_version=8.4",
+  "tool": "Shopware CLI 0.21.0",
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
   "details": "shopware-cli-full.json",
-  "note": "No baseline or tool exclusion. Local checks are not Store approval."
+  "noBaselineOrCheckExclusions": true,
+  "sourceCommit": "3a5626d2ae8662035205a2cc6335f39d7372cb73",
+  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
+  "note": "Complete default validation; storefront-twig skipped because no Storefront templates. Local technical validation is not authenticated Store approval."
 }

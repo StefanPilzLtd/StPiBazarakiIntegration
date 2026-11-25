@@ -1,12 +1,54 @@
 {
   "passed": true,
-  "checks": 11,
+  "checks": 19,
+  "lifecycleChecks": 12,
+  "upgradeChecks": 7,
+  "recordedOn": "2026-11-25",
+  "sourceCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac",
+  "scope": "Native update between two unpublished 1.0.0 evaluation candidates, followed by lifecycle verification; no public upgrade guarantee or external Bazaraki approval",
+  "upgrade": {
+    "previousCandidateSha256": "9374a9e26c25d330459e5c4f84bdbad3c89fbfe37a21fcdce9908056a9434622",
+    "finalCandidateSha256": "ca258392d184a88202ccdbab1eb84113af9914b038dc5c58c9aff0fa53f0946c",
+    "nativeCommands": [
+      "plugin:zip-import",
+      "plugin:install --activate",
+      "plugin:zip-import",
+      "plugin:update"
+    ],
+    "phases": [
+      {
+        "phase": "previous",
+        "passed": true,
+        "scope": "Native update between two unpublished 1.0.0 evaluation candidates; no public upgrade guarantee",
+        "checks": [
+          "Previous unpublished 1.0.0 candidate installs its original six tables",
+          "Previous candidate contains the original XML container and routes"
+        ],
+        "shopware": "v6.7.16.2",
+        "php": "8.4.19"
+      },
+      {
+        "phase": "updated",
+        "passed": true,
+        "scope": "Native update between two unpublished 1.0.0 evaluation candidates; no public upgrade guarantee",
+        "checks": [
+          "Native plugin update applies the private artifact pointer migration",
+          "Merchant configuration survives the native update",
+          "Existing private files survive the native update",
+          "Native ZIP replacement removes obsolete XML configuration and loads the YAML candidate",
+          "Plugin remains active after update"
+        ],
+        "shopware": "v6.7.16.2",
+        "php": "8.4.19"
+      }
+    ]
+  },
   "phases": [
     {
       "phase": "installed",
       "passed": true,
       "checks": [
-        "Exact archive installs and activates six DAL tables",
+        "Exact archive installs and activates six DAL tables and private artifact pointer",
         "Services execute extracted ZIP source, not development checkout"
       ],
       "shopware": "v6.7.16.2",
@@ -46,7 +88,8 @@
       "passed": true,
       "checks": [
         "Full uninstall removes all own tables",
-        "Full uninstall removes only own private feed directory"
+        "Full uninstall removes only own private feed directory",
+        "Full uninstall preserves private files outside the plugin directory"
       ],
       "shopware": "v6.7.16.2",
       "php": "8.4.19"
@@ -64,9 +107,17 @@
   ],
   "exactArchiveVerification": {
     "passed": true,
-    "verifiedFiles": 82,
+    "verifiedFiles": 99,
     "exactSourceFromFinalZip": true,
-    "sha256": "9374a9e26c25d330459e5c4f84bdbad3c89fbfe37a21fcdce9908056a9434622"
+    "sha256": "ca258392d184a88202ccdbab1eb84113af9914b038dc5c58c9aff0fa53f0946c",
+    "sourceCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac"
   },
-  "freshCore": "Shopware 6.7.16.2, installed into a separate runtime path and fresh bazaraki_archive database"
+  "freshCore": "Shopware 6.7.16.2, freshly installed from the already resolved Core into a separate runtime path and fresh bazaraki_archive database",
+  "isolation": {
+    "database": "bazaraki_archive",
+    "runtime": "/tmp/bz-archive-6.7.16.2",
+    "disposableMarkerVerified": true,
+    "mainDatabaseUntouched": true,
+    "otherPrivateFilesPreserved": true
+  }
 }

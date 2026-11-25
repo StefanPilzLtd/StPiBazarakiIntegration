@@ -1,0 +1,22 @@
+{
+    "status": "interrupted",
+    "scope": "Native Shopware DAL, ProductCatalog, FeedBuilder and private Flysystem with a synthetic XML contract and one shared local synthetic PNG. No remote import, image reachability, IAP checkout or concurrent-worker benchmark.",
+    "environment": "Local Docker host shared with concurrent native browser and archive verification; shared CPU, memory and disk. Observed timings at the time of this run, not isolated hardware or an SLA.",
+    "shopware": "v6.7.16.2",
+    "php": "8.4.19",
+    "database": "bazaraki_performance",
+    "remoteTests": false,
+    "terminationReason": "Root requested termination after shared-host resource contention. The running helper version had no SIGTERM checkpoint handler; full in-memory measurements were not recovered.",
+    "evidence": "Three completion lines retained in /tmp/bz-performance-native.log. Each line was emitted only after successful native dry run, publication, pointer verification and complete streaming item/byte readback. Publication values are rounded to three decimal places.",
+    "stages": [
+        {"products": 100, "status": "observed_passed", "publicationSecondsRounded": 0.133, "sqlStatements": null, "peakMemoryBytes": null, "bytes": null, "sha256": null},
+        {"products": 1000, "status": "observed_passed", "publicationSecondsRounded": 0.635, "sqlStatements": null, "peakMemoryBytes": null, "bytes": null, "sha256": null},
+        {"products": 10000, "status": "observed_passed", "publicationSecondsRounded": 25.541, "sqlStatements": null, "peakMemoryBytes": null, "bytes": null, "sha256": null},
+        {"products": 50000, "status": "interrupted_during_fixture_creation", "publicationSecondsRounded": null, "sqlStatements": null, "peakMemoryBytes": null, "bytes": null, "sha256": null},
+        {"products": 100000, "status": "not_run", "publicationSecondsRounded": null, "sqlStatements": null, "peakMemoryBytes": null, "bytes": null, "sha256": null}
+    ],
+    "pause": {"startUtc": "2026-11-25T00:10:39Z", "endUtc": "2026-11-25T00:15:35Z", "seconds": 296, "phase": "50000-product fixture creation; no measured feed publication was paused"},
+    "cleanup": {"performanceProcessTerminated": true, "privateArtifactsRemoved": true, "syntheticMediaRemoved": 1, "disposableDatabaseDroppedAndRecreatedEmpty": true, "mainDatabaseTouched": false},
+    "sourceHashes": null,
+    "sourceHashLimitation": "The interrupted process did not capture source hashes. Future helper runs persist hashes and measurements atomically after every completed stage."
+}

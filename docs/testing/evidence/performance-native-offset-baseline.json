@@ -1,0 +1,197 @@
+{
+    "status": "interrupted",
+    "scope": "native Shopware DAL, ProductCatalog, FeedBuilder and private Flysystem; synthetic XML contract and local synthetic image; no remote import, image reachability, IAP checkout or concurrent-worker benchmark",
+    "environment": "local Docker host shared with concurrent native browser and archive verification; shared CPU, memory and disk; observed timings at the time of this run, not isolated hardware or an SLA",
+    "remoteTests": false,
+    "stages": [
+        {
+            "products": 100,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 0.873044721,
+                "sqlStatements": 157,
+                "memoryStartBytes": 71827456,
+                "memoryEndBytes": 73924608,
+                "peakMemoryBytes": 73924608,
+                "peakGrowthBytes": 2097152
+            },
+            "dryRun": {
+                "seconds": 0.181998446,
+                "sqlStatements": 26,
+                "memoryStartBytes": 78118912,
+                "memoryEndBytes": 80216064,
+                "peakMemoryBytes": 80216064,
+                "peakGrowthBytes": 2097152
+            },
+            "publication": {
+                "seconds": 0.192719466,
+                "sqlStatements": 31,
+                "memoryStartBytes": 80216064,
+                "memoryEndBytes": 80216064,
+                "peakMemoryBytes": 80216064,
+                "peakGrowthBytes": 0
+            },
+            "readback": {
+                "seconds": 0.013879087,
+                "sqlStatements": 0,
+                "memoryStartBytes": 80216064,
+                "memoryEndBytes": 80216064,
+                "peakMemoryBytes": 80216064,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 56075,
+            "sha256": "1304cf3f283d4d437aec753967904d769e3db1ee452f3f6aeb12f2da7b421634"
+        },
+        {
+            "products": 1000,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 1.882798597,
+                "sqlStatements": 32,
+                "memoryStartBytes": 80216064,
+                "memoryEndBytes": 80216064,
+                "peakMemoryBytes": 84410368,
+                "peakGrowthBytes": 4194304
+            },
+            "dryRun": {
+                "seconds": 0.747955483,
+                "sqlStatements": 170,
+                "memoryStartBytes": 80216064,
+                "memoryEndBytes": 82313216,
+                "peakMemoryBytes": 82313216,
+                "peakGrowthBytes": 2097152
+            },
+            "publication": {
+                "seconds": 1.158336588,
+                "sqlStatements": 175,
+                "memoryStartBytes": 82313216,
+                "memoryEndBytes": 82313216,
+                "peakMemoryBytes": 82313216,
+                "peakGrowthBytes": 0
+            },
+            "readback": {
+                "seconds": 0.009656555,
+                "sqlStatements": 0,
+                "memoryStartBytes": 82313216,
+                "memoryEndBytes": 82313216,
+                "peakMemoryBytes": 82313216,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 560075,
+            "sha256": "d01682540e67c57e5e5410d0afd106da52f2855fe329133ad74d193591771fa2"
+        },
+        {
+            "products": 10000,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 11.573701773,
+                "sqlStatements": 288,
+                "memoryStartBytes": 82313216,
+                "memoryEndBytes": 82313216,
+                "peakMemoryBytes": 86507520,
+                "peakGrowthBytes": 4194304
+            },
+            "dryRun": {
+                "seconds": 19.541939501,
+                "sqlStatements": 1610,
+                "memoryStartBytes": 82313216,
+                "memoryEndBytes": 86507520,
+                "peakMemoryBytes": 88604672,
+                "peakGrowthBytes": 6291456
+            },
+            "publication": {
+                "seconds": 15.435665454,
+                "sqlStatements": 1615,
+                "memoryStartBytes": 86507520,
+                "memoryEndBytes": 90701824,
+                "peakMemoryBytes": 90701824,
+                "peakGrowthBytes": 4194304
+            },
+            "readback": {
+                "seconds": 0.058835218,
+                "sqlStatements": 0,
+                "memoryStartBytes": 90701824,
+                "memoryEndBytes": 90701824,
+                "peakMemoryBytes": 90701824,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 5600075,
+            "sha256": "1425c973d8500cf3685cda907ac9c180cacab5409b9564e8d4c44cfe14ba9586"
+        },
+        {
+            "products": 50000,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 23.073655994,
+                "sqlStatements": 1280,
+                "memoryStartBytes": 86507520,
+                "memoryEndBytes": 86507520,
+                "peakMemoryBytes": 90701824,
+                "peakGrowthBytes": 4194304
+            },
+            "dryRun": {
+                "seconds": 202.033390877,
+                "sqlStatements": 8010,
+                "memoryStartBytes": 86507520,
+                "memoryEndBytes": 94896128,
+                "peakMemoryBytes": 102760448,
+                "peakGrowthBytes": 16252928
+            },
+            "publication": {
+                "seconds": 194.640038454,
+                "sqlStatements": 8015,
+                "memoryStartBytes": 94896128,
+                "memoryEndBytes": 105381888,
+                "peakMemoryBytes": 121638912,
+                "peakGrowthBytes": 26742784
+            },
+            "readback": {
+                "seconds": 0.264616919,
+                "sqlStatements": 0,
+                "memoryStartBytes": 109576192,
+                "memoryEndBytes": 109576192,
+                "peakMemoryBytes": 109576192,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 28000075,
+            "sha256": "87277877e5d35547e2aa5de98d5446373c185b479b9cdf7ef4adb96d2602a41c"
+        },
+        {
+            "products": 100000,
+            "status": "interrupted_during_dry_run",
+            "fixtureGrowth": null,
+            "dryRun": null,
+            "publication": null,
+            "readback": null,
+            "bytes": null,
+            "sha256": null
+        }
+    ],
+    "cleanup": true,
+    "shopware": "v6.7.16.2",
+    "php": "8.4.19",
+    "database": "bazaraki_performance",
+    "maxProducts": 100000,
+    "budgetSeconds": 3600,
+    "queryCounter": "native Shopware DBAL QueryCountMiddleware: executed statements on the actual kernel connection",
+    "fixtureBatchSize": 250,
+    "indexing": "one fully indexed native DAL seed; test-only SQL clones copy its indexed fields and native translations/category/tree/visibility/media/stream relations, with unique product, cover and visibility identities",
+    "cachePolicy": "single production kernel; caches retained between stages; an untimed first-page validation warms catalog lookups before each measured dry run and publication",
+    "productShape": "simple visible stock products; one category, one native product stream filter, one shared local synthetic PNG, unique title and product number, gross EUR base price; no variants or advanced prices",
+    "fixtureMode": "clone",
+    "fixtureLimitation": "SQL fixture growth is not a native DAL write benchmark; no search-keyword, SEO URL, variant, advanced-price or full catalog-indexing benchmark. Every measured product still passes the actual sales-channel repository, ProductCatalog, FeedBuilder and complete artifact readback.",
+    "source": {
+        "testHelperSha256": "69e6cbad34bdcd2cc86b103c62c874ef694054f1d0af93d9b9995b701ae22495",
+        "runtimePhpSourceSha256": "85a21b7feae2c8d330a136e6e2d499aa3d7423e7e283d9a0d80bcfb7d763e7cd",
+        "runtimePhpFiles": 56,
+        "algorithm": "SHA-256 of sorted relative PHP source path to file SHA-256 JSON map",
+        "cloneHelperSha256": "147ac97cfad7f79b0c9dbe3efad85d255adb8c91154251529ab63ead0db08ad2"
+    },
+    "signalHandling": true,
+    "checkpointAtUtc": "2026-11-25T00:42:40Z",
+    "interruptedSignal": 15,
+    "error": "RuntimeException: Native performance run interrupted by SIGTERM",
+    "nativeStatus": "failed",
+    "nativeExitStatus": 1,
+    "terminationReason": "Root instructed a controlled stop during the 100000-product dry run to fix the demonstrated export scaling issue; native SIGTERM handler completed cleanup."
+}

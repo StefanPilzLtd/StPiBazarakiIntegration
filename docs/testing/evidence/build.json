@@ -1,10 +1,14 @@
 {
   "status": "passed",
-  "tool": "Shopware CLI 0.14.3",
+  "sourceCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac",
+  "tool": "Shopware CLI 0.21.0",
   "target": "Shopware 6.7.16.2",
   "nativeAdministrationBuild": true,
   "buildOnlyExtensions": true,
-  "secondsReportedByCli": 11.674689913,
-  "sourceLogSha256": "22c0e4a5a5d49bec593b356c74c359e9e9f68dba45d64ef32e0a57be36b4a44e",
-  "note": "Final build uses native snippet discovery. Separate make build in fresh Compose also passed; generated Core Storefront metadata removed, no Core JS/CSS bundled."
+  "secondsReportedByCli": 9.319,
+  "sourceLogSha256": "1ef7fd89debb10af3f993b435bc30dff07b4c299daff9d60825daa7b0dcf36b0",
+  "javascript": "st-pi-bazaraki-integration-DVp8A9T9.js",
+  "stylesheet": "st-pi-bazaraki-integration-BN9d_tfP.css",
+  "nativeAssetsInstalledBeforeBrowser": true,
+  "note": "Native snippet discovery; only own Administration assets bundled. No Core/Storefront JS or CSS in ZIP."
 }

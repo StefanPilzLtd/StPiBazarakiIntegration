@@ -1,0 +1,221 @@
+{
+    "status": "passed",
+    "scope": "native Shopware DAL, ProductCatalog, FeedBuilder and private Flysystem; synthetic XML contract and local synthetic image; no remote import, image reachability, IAP checkout or concurrent-worker benchmark",
+    "environment": "local Docker host shared with concurrent native browser and archive verification; shared CPU, memory and disk; observed timings at the time of this run, not isolated hardware or an SLA",
+    "remoteTests": false,
+    "stages": [
+        {
+            "products": 100,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 0.522472871,
+                "sqlStatements": 158,
+                "memoryStartBytes": 71827456,
+                "memoryEndBytes": 73924608,
+                "peakMemoryBytes": 76021760,
+                "peakGrowthBytes": 4194304
+            },
+            "dryRun": {
+                "seconds": 0.088074866,
+                "sqlStatements": 34,
+                "memoryStartBytes": 78118912,
+                "memoryEndBytes": 80216064,
+                "peakMemoryBytes": 80216064,
+                "peakGrowthBytes": 2097152
+            },
+            "publication": {
+                "seconds": 0.120505403,
+                "sqlStatements": 39,
+                "memoryStartBytes": 80216064,
+                "memoryEndBytes": 80216064,
+                "peakMemoryBytes": 80216064,
+                "peakGrowthBytes": 0
+            },
+            "readback": {
+                "seconds": 0.00153349,
+                "sqlStatements": 0,
+                "memoryStartBytes": 80216064,
+                "memoryEndBytes": 80216064,
+                "peakMemoryBytes": 80216064,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 56075,
+            "sha256": "875b0501182793f11f5fb0734e610315a080c5deacf35e51b4c51dcd648e62b2"
+        },
+        {
+            "products": 1000,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 0.825723231,
+                "sqlStatements": 32,
+                "memoryStartBytes": 80216064,
+                "memoryEndBytes": 82313216,
+                "peakMemoryBytes": 84410368,
+                "peakGrowthBytes": 4194304
+            },
+            "dryRun": {
+                "seconds": 0.481280047,
+                "sqlStatements": 54,
+                "memoryStartBytes": 82313216,
+                "memoryEndBytes": 96993280,
+                "peakMemoryBytes": 99090432,
+                "peakGrowthBytes": 16777216
+            },
+            "publication": {
+                "seconds": 0.665461643,
+                "sqlStatements": 59,
+                "memoryStartBytes": 96993280,
+                "memoryEndBytes": 96993280,
+                "peakMemoryBytes": 99090432,
+                "peakGrowthBytes": 2097152
+            },
+            "readback": {
+                "seconds": 0.011931686,
+                "sqlStatements": 0,
+                "memoryStartBytes": 96993280,
+                "memoryEndBytes": 96993280,
+                "peakMemoryBytes": 96993280,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 560075,
+            "sha256": "c34855e429b9141d14fe2813850b3b173dcae9d27ae71b3b7952510f252146d1"
+        },
+        {
+            "products": 10000,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 23.212941202,
+                "sqlStatements": 288,
+                "memoryStartBytes": 96993280,
+                "memoryEndBytes": 96993280,
+                "peakMemoryBytes": 101187584,
+                "peakGrowthBytes": 4194304
+            },
+            "dryRun": {
+                "seconds": 8.659008118,
+                "sqlStatements": 324,
+                "memoryStartBytes": 96993280,
+                "memoryEndBytes": 103284736,
+                "peakMemoryBytes": 103284736,
+                "peakGrowthBytes": 6291456
+            },
+            "publication": {
+                "seconds": 9.549279037,
+                "sqlStatements": 329,
+                "memoryStartBytes": 103284736,
+                "memoryEndBytes": 103284736,
+                "peakMemoryBytes": 105381888,
+                "peakGrowthBytes": 2097152
+            },
+            "readback": {
+                "seconds": 0.065384991,
+                "sqlStatements": 0,
+                "memoryStartBytes": 103284736,
+                "memoryEndBytes": 103284736,
+                "peakMemoryBytes": 103284736,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 5600075,
+            "sha256": "c8621411620469e91fc4b751a8bb943189f06e71fd72295579bb8c3fde2420b7"
+        },
+        {
+            "products": 50000,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 21.642242054,
+                "sqlStatements": 1280,
+                "memoryStartBytes": 103284736,
+                "memoryEndBytes": 103284736,
+                "peakMemoryBytes": 103284736,
+                "peakGrowthBytes": 0
+            },
+            "dryRun": {
+                "seconds": 33.997345311,
+                "sqlStatements": 1524,
+                "memoryStartBytes": 103284736,
+                "memoryEndBytes": 111673344,
+                "peakMemoryBytes": 119537664,
+                "peakGrowthBytes": 16252928
+            },
+            "publication": {
+                "seconds": 35.886154625,
+                "sqlStatements": 1529,
+                "memoryStartBytes": 111673344,
+                "memoryEndBytes": 117964800,
+                "peakMemoryBytes": 134221824,
+                "peakGrowthBytes": 22548480
+            },
+            "readback": {
+                "seconds": 0.240421586,
+                "sqlStatements": 0,
+                "memoryStartBytes": 117964800,
+                "memoryEndBytes": 117964800,
+                "peakMemoryBytes": 117964800,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 28000075,
+            "sha256": "9ebbf15b1aa0e1de4612eb9f05afe7432131d3acbaf0e446660ef0fd61303234"
+        },
+        {
+            "products": 100000,
+            "status": "passed",
+            "fixtureGrowth": {
+                "seconds": 21.394485242,
+                "sqlStatements": 1600,
+                "memoryStartBytes": 113770496,
+                "memoryEndBytes": 113770496,
+                "peakMemoryBytes": 117964800,
+                "peakGrowthBytes": 4194304
+            },
+            "dryRun": {
+                "seconds": 197.999683712,
+                "sqlStatements": 3024,
+                "memoryStartBytes": 113770496,
+                "memoryEndBytes": 122159104,
+                "peakMemoryBytes": 137887744,
+                "peakGrowthBytes": 24117248
+            },
+            "publication": {
+                "seconds": 130.39079586,
+                "sqlStatements": 3029,
+                "memoryStartBytes": 122159104,
+                "memoryEndBytes": 143142912,
+                "peakMemoryBytes": 179847168,
+                "peakGrowthBytes": 57688064
+            },
+            "readback": {
+                "seconds": 0.53542016,
+                "sqlStatements": 0,
+                "memoryStartBytes": 143142912,
+                "memoryEndBytes": 143142912,
+                "peakMemoryBytes": 143142912,
+                "peakGrowthBytes": 0
+            },
+            "bytes": 56000075,
+            "sha256": "4d457a13a041fb0054e3fa54c30500418c220b4a34178e7c6f178752db66e6c1"
+        }
+    ],
+    "cleanup": true,
+    "shopware": "v6.7.16.2",
+    "php": "8.4.19",
+    "database": "bazaraki_performance",
+    "maxProducts": 100000,
+    "budgetSeconds": 3600,
+    "queryCounter": "native Shopware DBAL QueryCountMiddleware: executed statements on the actual kernel connection",
+    "fixtureBatchSize": 250,
+    "indexing": "one fully indexed native DAL seed; test-only SQL clones copy its indexed fields and native translations/category/tree/visibility/media/stream relations, with unique product, cover and visibility identities",
+    "cachePolicy": "single production kernel; caches retained between stages; an untimed first-page validation warms catalog lookups before each measured dry run and publication",
+    "productShape": "simple visible stock products; one category, one native product stream filter, one shared local synthetic PNG, unique title and product number, gross EUR base price; no variants or advanced prices",
+    "fixtureMode": "clone",
+    "fixtureLimitation": "SQL fixture growth is not a native DAL write benchmark; no search-keyword, SEO URL, variant, advanced-price or full catalog-indexing benchmark. Every measured product still passes the actual sales-channel repository, ProductCatalog, FeedBuilder and complete artifact readback.",
+    "source": {
+        "testHelperSha256": "69e6cbad34bdcd2cc86b103c62c874ef694054f1d0af93d9b9995b701ae22495",
+        "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
+        "runtimePhpFiles": 59,
+        "algorithm": "SHA-256 of sorted relative PHP source path to file SHA-256 JSON map",
+        "cloneHelperSha256": "147ac97cfad7f79b0c9dbe3efad85d255adb8c91154251529ab63ead0db08ad2"
+    },
+    "signalHandling": true,
+    "checkpointAtUtc": "2026-11-25T01:28:15Z",
+    "elapsedSeconds": 493.159750419
+}

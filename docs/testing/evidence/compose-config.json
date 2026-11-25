@@ -5,14 +5,14 @@
   "assetSha256": "b8840f5008c447f41fce0a57ae3adeab42c89b1eb6e6012524bcabbfb4ffbaf6",
   "officialAssetDigestVerified": true,
   "hostUid1001ComposerAndNodeProbe": "passed",
-  "freshCompleteComposePipeline": "not fully passed: full CLI validation fails and remaining matrices are open",
+  "freshCompleteComposePipeline": "not claimed: repeated Docker extended browser Page crashed; constituent suites passed using explicitly recorded host fallback; wider matrices remain open",
   "remoteCi": "not executed",
   "freshSetup": "passed; native Core 6.7.16.2 installation and plugin installation/activation",
   "makeBuild": "passed",
-  "nativeIntegrationCoverage": "passed, 70 assertions",
-  "unitCoverage": "passed, 148 tests / 214 assertions",
-  "mainBrowser": "passed, 23 checks",
-  "extendedBrowser": "passed, 20 checks",
+  "nativeIntegrationCoverage": "passed, 79 assertions",
+  "unitCoverage": "passed, 309 tests / 1142 assertions",
+  "mainBrowser": "passed, 23 checks, host headless",
+  "extendedBrowser": "passed, 20 checks, host Playwright 1.58.0 / Chromium 145 headless",
   "setupCorrections": [
     "Create shop/artifacts directories also with existing dev/.env",
     "Generate scoped nonempty .env.local for fresh development setup",
@@ -20,6 +20,15 @@
     "Use host UID/GID and temporary caches",
     "Shopware 6.7.16.2 resolves fresh Composer/Twig advisory conflict without bypassing audits"
   ],
-  "mappingBulkBrowser": "passed,18 checks",
-  "storefrontComparison": "passed:27 inactive +29 active checks on6.7.16.2; no order/account/mail"
+  "mappingBulkBrowser": "passed, 18 checks, host headless",
+  "storefrontComparison": "passed, 33 inactive +35 active checks under final async source; native category/search, price, canonical, cart and checkout entry; no order/account/mail",
+  "nativeStorage": "passed, 30 assertions / two actual database connections",
+  "fullStoreCli": "passed, CLI 0.21.0, zero findings, complete default Store-compliance validation",
+  "editorsAclBrowser": "passed, 51 checks, host headless",
+  "onboardingBrowser": "passed, 38 checks, host headless",
+  "persistentAppSecret": "setup preserves suitable existing secret or generates once in private ignored env",
+  "pinnedShopwareCli": "0.21.0; downloaded archive checksum verified on every setup",
+  "nativeQueue": "passed, 44 actual Messenger/deadletter +29 three-session recovery/commit checks",
+  "asyncJobsBrowser": "passed, 30 checks; initially stopped real worker, then native worker started",
+  "adminHarness": "all six suites passed in guarded Compose/host harness; owned temporary Admin-worker configuration removed and worker state restored"
 }

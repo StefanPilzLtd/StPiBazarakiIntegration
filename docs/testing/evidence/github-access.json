@@ -1,9 +1,10 @@
 {
   "repository": "StefanPilzLtd/StPiBazarakiIntegration",
-  "checkDate": "2026-11-24",
+  "checkDate": "2026-11-25",
   "appGetRepositoryHttpStatus": 404,
   "accessible": false,
-  "reason": "Repository absent or not shared with connected GitHub app; response cannot distinguish. No creation capability available.",
+  "reason": "Repository absent or not shared with connected GitHub App; response cannot distinguish. No creation capability exposed.",
+  "userSelectedPath": "Create privately and grant GitHub App access",
   "pushPerformed": false,
   "remoteCiRun": false
 }

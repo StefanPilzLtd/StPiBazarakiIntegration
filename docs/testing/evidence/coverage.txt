@@ -1,74 +1,262 @@
+Measured PHPUnit/Xdebug run, native Shopware 6.7.16.2/PHP 8.4.19
+Runtime SHA-256: 3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
 
+Runtime:       PHP 8.4.19 with Xdebug 3.5.0
+Configuration: /var/www/html/custom/plugins/StPiBazarakiIntegration/phpunit.xml
 
-Code Coverage Report:
-  2026-11-24 22:27:17
+...............................................................  63 / 309 ( 20%)
+............................................................... 126 / 309 ( 40%)
+............................................................... 189 / 309 ( 61%)
+............................................................... 252 / 309 ( 81%)
+.........................................................       309 / 309 (100%)
 
- Summary:
-  Classes: 28.00% (14/50)
-  Methods: 37.57% (68/181)
-  Lines:   39.89% (418/1048)
+Time: 00:05.829, Memory: 48.00 MB
 
-StPiBazarakiIntegration\Administration\AdminController
-  Methods:  14.29% ( 3/21)   Lines:  37.70% ( 23/ 61)
-StPiBazarakiIntegration\Analytics\ProfitabilityCalculator
-  Methods: 100.00% ( 2/ 2)   Lines: 100.00% ( 11/ 11)
-StPiBazarakiIntegration\Availability\AvailabilityPolicy
-  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  1/  1)
-StPiBazarakiIntegration\Catalog\ProductCatalog
-  Methods:  33.33% ( 1/ 3)   Lines:   7.93% ( 13/164)
-StPiBazarakiIntegration\Configuration\ConfigurationService
-  Methods:  40.00% ( 6/15)   Lines:  11.36% ( 20/176)
-StPiBazarakiIntegration\Configuration\ListingSelectionService
-  Methods:  33.33% ( 1/ 3)   Lines:   2.50% (  1/ 40)
-StPiBazarakiIntegration\Core\Content\FeedEntity
-  Methods:  75.00% (12/16)   Lines:  75.00% ( 12/ 16)
-StPiBazarakiIntegration\Core\IntegrationException
-  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  1/  1)
-StPiBazarakiIntegration\Entitlements\EntitlementService
-  Methods: 100.00% ( 3/ 3)   Lines: 100.00% (  7/  7)
-StPiBazarakiIntegration\Entitlements\FeatureAccessGuard
-  Methods: 100.00% ( 2/ 2)   Lines: 100.00% (  3/  3)
-StPiBazarakiIntegration\Entitlements\FeatureDependencyResolver
-  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  3/  3)
-StPiBazarakiIntegration\Entitlements\SubscriptionStatusService
-  Methods:  50.00% ( 1/ 2)   Lines:  20.00% (  1/  5)
-StPiBazarakiIntegration\Feed\AtomicFeedStore
-  Methods:  60.00% ( 3/ 5)   Lines:  85.96% ( 49/ 57)
-StPiBazarakiIntegration\Feed\FeedBuilder
-  Methods:  50.00% ( 1/ 2)   Lines:  44.78% ( 30/ 67)
-StPiBazarakiIntegration\Feed\FeedCommand
-  Methods: 100.00% ( 3/ 3)   Lines: 100.00% (  8/  8)
-StPiBazarakiIntegration\Feed\FeedContract
-  Methods:  66.67% ( 2/ 3)   Lines:  80.00% (  8/ 10)
-StPiBazarakiIntegration\Feed\FeedController
-  Methods: 100.00% ( 2/ 2)   Lines: 100.00% ( 20/ 20)
-StPiBazarakiIntegration\Feed\GenerateFeedHandler
-  Methods:  50.00% ( 1/ 2)   Lines:  87.50% (  7/  8)
-StPiBazarakiIntegration\Feed\GenerateFeedMessage
-  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  1/  1)
-StPiBazarakiIntegration\Feed\RemovalGuard
-  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  8/  8)
-StPiBazarakiIntegration\Feed\StreamingXmlWriter
-  Methods:   0.00% ( 0/ 1)   Lines:  96.88% ( 31/ 32)
-StPiBazarakiIntegration\Listings\ListingIdentity
-  Methods:  75.00% ( 3/ 4)   Lines:  93.33% ( 14/ 15)
-StPiBazarakiIntegration\Listings\ListingValidator
-  Methods:  50.00% ( 1/ 2)   Lines:  92.31% ( 36/ 39)
-StPiBazarakiIntegration\Media\ImageOptimizer
-  Methods:  50.00% ( 1/ 2)   Lines:  78.26% ( 18/ 23)
-StPiBazarakiIntegration\Optimization\TextTemplate
-  Methods:  50.00% ( 1/ 2)   Lines:  91.67% ( 11/ 12)
-StPiBazarakiIntegration\Pricing\DecimalPrice
-  Methods:  66.67% ( 2/ 3)   Lines:  92.31% ( 12/ 13)
-StPiBazarakiIntegration\Pricing\PriceStrategy
-  Methods:  50.00% ( 1/ 2)   Lines:  91.43% ( 32/ 35)
-StPiBazarakiIntegration\Security\ExceptionSubscriber
-  Methods: 100.00% ( 2/ 2)   Lines: 100.00% (  4/  4)
-StPiBazarakiIntegration\Security\FeedToken
-  Methods: 100.00% ( 2/ 2)   Lines: 100.00% (  3/  3)
-StPiBazarakiIntegration\Security\PublicUrl
-  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  9/  9)
-StPiBazarakiIntegration\Security\SafeCsv
-  Methods: 100.00% ( 1/ 1)   Lines: 100.00% (  1/  1)
-StPiBazarakiIntegration\Taxonomy\Taxonomy
-  Methods:  83.33% ( 5/ 6)   Lines:  95.24% ( 20/ 21)
+OK (309 tests, 1142 assertions)
+
+Generating code coverage report in Clover XML format ... done [00:00.088]
+
+Merged with three actual hash-checked native DAL/storage/queue-recovery collectors; no child-worker or browser coverage inferred.
+{
+  "scope": "all business services/controllers/queues and plugin lifecycle; excludes DAL boilerplate and schema migration",
+  "covered": 1290,
+  "statements": 1367,
+  "percent": 94.37,
+  "evidence": "unit plus actual integration",
+  "integrationArtifacts": 3,
+  "fullRuntime": {
+    "covered": 1371,
+    "statements": 1486,
+    "percent": 92.26
+  },
+  "minimum": 90,
+  "passed": true,
+  "files": [
+    {
+      "file": "src/Administration/AdminController.php",
+      "covered": 45,
+      "statements": 60
+    },
+    {
+      "file": "src/Administration/MediaController.php",
+      "covered": 0,
+      "statements": 2
+    },
+    {
+      "file": "src/Analytics/ProfitabilityCalculator.php",
+      "covered": 11,
+      "statements": 11
+    },
+    {
+      "file": "src/Availability/AvailabilityPolicy.php",
+      "covered": 1,
+      "statements": 1
+    },
+    {
+      "file": "src/Catalog/ProductCatalog.php",
+      "covered": 197,
+      "statements": 201
+    },
+    {
+      "file": "src/Configuration/ConfigurationService.php",
+      "covered": 176,
+      "statements": 180
+    },
+    {
+      "file": "src/Configuration/ListingSelectionService.php",
+      "covered": 40,
+      "statements": 41
+    },
+    {
+      "file": "src/Core/IntegrationException.php",
+      "covered": 1,
+      "statements": 1
+    },
+    {
+      "file": "src/Entitlements/EntitlementService.php",
+      "covered": 7,
+      "statements": 7
+    },
+    {
+      "file": "src/Entitlements/FeatureAccessGuard.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Entitlements/FeatureDependencyResolver.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Entitlements/ShopwareInAppPurchaseAdapter.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Entitlements/SubscriptionStatusService.php",
+      "covered": 5,
+      "statements": 5
+    },
+    {
+      "file": "src/Entitlements/Feature.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Entitlements/PurchaseProvider.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Entitlements/SubscriptionTier.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Feed/AtomicFeedStore.php",
+      "covered": 97,
+      "statements": 103
+    },
+    {
+      "file": "src/Feed/FeedArtifactGarbageCollector.php",
+      "covered": 46,
+      "statements": 48
+    },
+    {
+      "file": "src/Feed/FeedBuilder.php",
+      "covered": 82,
+      "statements": 83
+    },
+    {
+      "file": "src/Feed/FeedCommand.php",
+      "covered": 8,
+      "statements": 8
+    },
+    {
+      "file": "src/Feed/FeedContract.php",
+      "covered": 8,
+      "statements": 10
+    },
+    {
+      "file": "src/Feed/FeedController.php",
+      "covered": 31,
+      "statements": 31
+    },
+    {
+      "file": "src/Feed/FeedJobFailedSubscriber.php",
+      "covered": 5,
+      "statements": 5
+    },
+    {
+      "file": "src/Feed/FeedJobStore.php",
+      "covered": 152,
+      "statements": 161
+    },
+    {
+      "file": "src/Feed/FeedJobs.php",
+      "covered": 96,
+      "statements": 104
+    },
+    {
+      "file": "src/Feed/GenerateFeedHandler.php",
+      "covered": 2,
+      "statements": 2
+    },
+    {
+      "file": "src/Feed/GenerateFeedMessage.php",
+      "covered": 1,
+      "statements": 1
+    },
+    {
+      "file": "src/Feed/GenerateFeedsTask.php",
+      "covered": 0,
+      "statements": 2
+    },
+    {
+      "file": "src/Feed/GenerateFeedsTaskHandler.php",
+      "covered": 12,
+      "statements": 16
+    },
+    {
+      "file": "src/Feed/RemovalGuard.php",
+      "covered": 8,
+      "statements": 8
+    },
+    {
+      "file": "src/Feed/StreamingXmlWriter.php",
+      "covered": 31,
+      "statements": 32
+    },
+    {
+      "file": "src/Listings/ListingIdentity.php",
+      "covered": 14,
+      "statements": 15
+    },
+    {
+      "file": "src/Listings/ListingValidator.php",
+      "covered": 39,
+      "statements": 39
+    },
+    {
+      "file": "src/Listings/ListingState.php",
+      "covered": 0,
+      "statements": 0
+    },
+    {
+      "file": "src/Media/ImageOptimizer.php",
+      "covered": 19,
+      "statements": 23
+    },
+    {
+      "file": "src/Media/MediaOptimizationService.php",
+      "covered": 40,
+      "statements": 45
+    },
+    {
+      "file": "src/Optimization/TextTemplate.php",
+      "covered": 11,
+      "statements": 12
+    },
+    {
+      "file": "src/Pricing/DecimalPrice.php",
+      "covered": 12,
+      "statements": 13
+    },
+    {
+      "file": "src/Pricing/PriceStrategy.php",
+      "covered": 32,
+      "statements": 35
+    },
+    {
+      "file": "src/Security/ExceptionSubscriber.php",
+      "covered": 4,
+      "statements": 4
+    },
+    {
+      "file": "src/Security/FeedToken.php",
+      "covered": 3,
+      "statements": 3
+    },
+    {
+      "file": "src/Security/PublicUrl.php",
+      "covered": 9,
+      "statements": 9
+    },
+    {
+      "file": "src/Security/SafeCsv.php",
+      "covered": 2,
+      "statements": 2
+    },
+    {
+      "file": "src/StPiBazarakiIntegration.php",
+      "covered": 14,
+      "statements": 14
+    },
+    {
+      "file": "src/Taxonomy/Taxonomy.php",
+      "covered": 20,
+      "statements": 21
+    }
+  ]
+}

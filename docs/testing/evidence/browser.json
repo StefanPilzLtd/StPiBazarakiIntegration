@@ -22,7 +22,7 @@
       "passed": true
     },
     {
-      "name": "Viewer denied feed/01a20faba9d476568b0519ae38c290c2/token",
+      "name": "Viewer denied feed/01a21040b8d7788b87e7375e5ed1ae6e/token",
       "passed": true
     },
     {
@@ -94,5 +94,14 @@
       "passed": true
     }
   ],
-  "remoteImportTests": false
+  "remoteImportTests": false,
+  "executionEnvironment": {
+    "playwright": "1.58.0",
+    "chromium": "145.0.7632.6",
+    "headless": true,
+    "location": "local host outside Docker VM",
+    "nativeShopwareHttp": true,
+    "routeMocks": false
+  },
+  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739"
 }
