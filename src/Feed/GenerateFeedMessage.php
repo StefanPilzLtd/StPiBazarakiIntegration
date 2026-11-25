@@ -8,7 +8,7 @@ use Shopware\Core\Framework\MessageQueue\AsyncMessageInterface;
 
 final readonly class GenerateFeedMessage implements AsyncMessageInterface
 {
-    public function __construct(public string $feedId)
+    public function __construct(public string $jobId)
     {
     }
 }

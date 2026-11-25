@@ -22,10 +22,12 @@ final readonly class AtomicFeedStore
 
     /**
      * @param callable(string,?array<string,mixed>):array<string,mixed> $write
+     * @param null|callable():void $beforeCommit
+     * @param null|callable(array<string,mixed>,Connection):void $commitResult
      *
      * @return array<string,mixed>
      */
-    public function publish(string $id, callable $write): array
+    public function publish(string $id, callable $write, ?callable $beforeCommit = null, ?callable $commitResult = null): array
     {
         $prefix = $this->prefix($id);
         // Owning the transaction prevents a caller from publishing an uncommitted pointer.
@@ -33,7 +35,7 @@ final readonly class AtomicFeedStore
             throw new IntegrationException('feed_build_running', 409);
         }
         try {
-            return $this->connection->transactional(function () use ($id, $prefix, $write): array {
+            return $this->connection->transactional(function () use ($id, $prefix, $write, $beforeCommit, $commitResult): array {
                 // Shared with configuration writes, across all feeds and application nodes.
                 if ($this->connection->fetchOne("SELECT id FROM plugin WHERE name = 'StPiBazarakiIntegration' FOR UPDATE NOWAIT") === false) {
                     throw new IntegrationException('feed_storage_unavailable', 503);
@@ -66,7 +68,13 @@ final readonly class AtomicFeedStore
                     $this->verify($prefix.'/'.$file, $sha, $bytes);
                     $manifest = [...$manifest, 'file' => $file, 'sha256' => $sha, 'bytes' => $bytes, 'builtAt' => gmdate('c'), 'previousFile' => $previous['file'] ?? null];
                     $this->filesystem->write($prefix.'/'.$base.'.json', json_encode($manifest, JSON_THROW_ON_ERROR), ['visibility' => 'private']);
+                    if ($beforeCommit !== null) {
+                        $beforeCommit();
+                    }
                     $this->connection->executeStatement('INSERT INTO stpi_bz_feed_artifact (feed_id, manifest_path, updated_at) VALUES (:id, :path, UTC_TIMESTAMP(3)) ON DUPLICATE KEY UPDATE manifest_path = VALUES(manifest_path), updated_at = VALUES(updated_at)', ['id' => Uuid::fromHexToBytes($id), 'path' => $base.'.json']);
+                    if ($commitResult !== null) {
+                        $commitResult($manifest, $this->connection);
+                    }
                     $this->cleanup($id, $manifest);
                     return $manifest;
                 } finally {

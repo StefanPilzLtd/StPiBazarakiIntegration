@@ -102,7 +102,11 @@
             "invalid_configuration": "Die Konfiguration enthält ungültige oder fehlende Werte.",
             "missing_template_variable": "Eine Vorlagenvariable fehlt in den Produktdaten.",
             "invalid_price": "Der Preis muss eine positive Dezimalzahl sein.",
-            "invalid_value_mapping": "Jede Wertzuordnung benötigt einen eindeutigen Quellwert und einen zulässigen Zielwert."
+            "invalid_value_mapping": "Jede Wertzuordnung benötigt einen eindeutigen Quellwert und einen zulässigen Zielwert.",
+            "job_configuration_changed": "Die Konfiguration wurde während der Verarbeitung geändert. Validieren Sie die aktuelle Konfiguration erneut lokal.",
+            "job_cancelled": "Die Hintergrundverarbeitung wurde abgebrochen.",
+            "job_failed": "Die Hintergrundverarbeitung ist fehlgeschlagen. Prüfen Sie die Konfiguration und versuchen Sie es erneut.",
+            "job_commit_in_progress": "Der Abschluss läuft bereits; ein Abbruch ist nicht mehr möglich. Der Status wird weiter aktualisiert."
         },
         "titleTemplateLabel": "Titelvorlage für diesen Feed",
         "descriptionTemplateLabel": "Beschreibungsvorlage für diesen Feed",
@@ -282,6 +286,32 @@
                     "body": "Aktivieren Sie öffentlichen Abruf und geplanten Betrieb erst nach bestätigtem Schnittstellenvertrag, Händlerprüfung und kontrolliertem Test. Der Feedabruf bleibt hier deaktiviert. Prüfen Sie Workerbetrieb und Entfernungsgrenzen gesondert."
                 }
             }
+        },
+        "jobs": {
+            "title": "Hintergrundverarbeitung",
+            "kinds": {
+                "validate": "Lokale Validierung",
+                "generate": "XML-Generierung"
+            },
+            "status": {
+                "queued": "Wartet",
+                "running": "Wird verarbeitet",
+                "complete": "Lokal abgeschlossen",
+                "failed": "Mit Fehler gestoppt",
+                "cancelled": "Abgebrochen"
+            },
+            "queuedHelp": "Wartet auf die Hintergrundverarbeitung. Sie können weiterarbeiten. Bleibt dieser Status bestehen, lassen Sie den Hintergrundworker durch einen Shopadministrator prüfen.",
+            "runningHelp": "Produkte werden im Hintergrund geprüft. Die Zahlen zeigen tatsächlich geprüfte Produkte; eine Fertigstellungszeit wird nicht geschätzt.",
+            "cancelPending": "Abbruch angefordert. Die Verarbeitung stoppt am nächsten sicheren Prüfpunkt.",
+            "processed": "Geprüfte Produkte",
+            "excluded": "Ausgeschlossen",
+            "cancelledHelp": "Der Auftrag wurde abgebrochen. Damit ist keine aktuelle Validierung oder erfolgreiche Generierung bestätigt.",
+            "completeHelp": "Das lokale Ergebnis liegt vor. Es bestätigt weder einen Bazaraki-Import noch eine Veröffentlichung.",
+            "staleHelp": "Die Konfiguration wurde nach Auftragsbeginn geändert. Validieren Sie die aktuelle Konfiguration erneut lokal.",
+            "failedHelp": "Die Hintergrundverarbeitung konnte nicht abgeschlossen werden. Prüfen Sie die Konfiguration und versuchen Sie es erneut. Der letzte gültige Feed bleibt erhalten.",
+            "refreshFailed": "Der aktuelle Auftragsstatus konnte nicht abgerufen werden. Ein Erfolg wird nicht angenommen. Aktualisieren Sie den Status, um die Verfolgung fortzusetzen.",
+            "refresh": "Verarbeitungsstatus aktualisieren",
+            "cancel": "Verarbeitung abbrechen"
         }
     },
     "sw-privileges": {

@@ -8,6 +8,9 @@ Bazaraki Pro advertises business XML importing. Confirm your own account's eligi
 
 The current local test target is self-hosted Shopware 6.7.16.2 and PHP 8.4. Required extensions include BCMath, DOM, mbstring, XMLWriter and GD. No wider version range is claimed. Native Shopware IAP was introduced in 6.6.9.0; this does not establish plugin compatibility with 6.6. No additional storefront scripts, checkout changes or payment integration are installed.
 
+
+Local validation and later XML generation require Shopware's background processing to be configured and running reliably. Ask the shop administrator to check this. Without a working background worker, an accepted job remains Waiting; it is not a completed validation report. Scheduled updates later also require Shopware's scheduler.
+
 ## Installation and permissions
 
 Use a staging shop and the exact reviewed ZIP. Install/activate through Shopware's extension management, then grant the necessary Bazaraki privileges in native roles. Viewer, configuration, accounts, locations, feeds, mappings, listing edits, generation, token management, pricing, templates, media, analytics, exports and plans are distinct capabilities. Grant purchase access only to authorized staff. Choose individual capabilities in the Bazaraki additional-permissions group. Account and location editors load the selected record; choose New before creating another one. Editors clear old values on feed/product changes and lock saving after a failed load until a successful reload. System administrators retain normal Shopware permissions.
@@ -36,9 +39,21 @@ With listing-edit permission, Products & listings lets you select up to 100 prod
 
 Products & listings is paginated and searchable. Preview the actual selected product text, price, official attributes, local state and validation codes. Required checks are free. Description HTML is converted to plain text; links, contact details, prohibited title phrases and the Bazaraki name in descriptions are rejected. Do not put contact information or misleading promotional words in photos. Ownership and visual truth still require human review.
 
-Local validation reports selected, valid and invalid counts. A ready local record is not a published, moderated or paid Bazaraki advertisement. Export a local CSV diagnostic report if required; dangerous formula prefixes are escaped. Reports never contain feed tokens.
+A completed local validation report shows selected, valid and invalid counts. A ready local record is not a published, moderated or paid Bazaraki advertisement. Export a local CSV diagnostic report if required; dangerous formula prefixes are escaped. Reports never contain feed tokens.
 
 Generation uses streaming batches, a database lock and a transactional pointer to immutable objects in Shopware’s private filesystem. Normal downloads verify the entire file before serving a snapshot. Empty, failed, duplicate or unusually reduced output cannot replace the previous valid artifact. Invalid selected goods hold publication rather than silently changing existing ads. Known transport activation remains blocked; no production import or remote deletion behavior has yet been tested.
+
+## Background validation and generation
+
+Start local validation explicitly from Overview. The job is first accepted for background processing. **Accepted does not mean completed or successful.** You can open other screens and continue working. XML generation uses the same process once its official prerequisites are met. It remains blocked in this evaluation build.
+
+The Background processing card shows Waiting, Processing, Completed locally, Stopped with an error or Cancelled. During processing it displays actual checked, valid, invalid and excluded product counts once those counts are available. It does not invent a percentage or estimated completion time. A job that keeps waiting needs an administrator to check Shopware background processing; repeatedly clicking does not replace a running worker.
+
+Active job status is checked approximately every two seconds. Use Refresh processing status to check again, especially after a connection error. A failed status request is never treated as success. Reloading or returning to the feed resumes tracking of a job that is still active. An old completed job is not reused as a fresh validation after reloading. Changing the feed or leaving the page does not automatically cancel its background job.
+
+Cancel processing explicitly requests cancellation. A running job stops at the next safe checkpoint between product batches; Cancellation requested may remain visible until it stops. A new build cancelled or failed before completion does not replace the last valid feed. Changes to saved plugin configuration or product selection invalidate the corresponding old validation; start local validation again afterwards.
+
+Only a completed result from the current job for the selected feed can update the assistant's local validation step. Review its errors and make sure the product selection is not empty. A cancelled, failed or waiting job does not confirm valid current data. Even successful local completion does not confirm Bazaraki import, approval, publication or the absence of platform charges.
 
 ## Feed URL and automation
 
@@ -68,3 +83,5 @@ Support: https://stefanpilz.ltd/kontakt. Share versions and anonymized codes; ne
 
 
 Sold, explicitly excluded and unavailable products are tracked as local exclusions; invalid available products hold a rebuild. Any reduction is additionally protected by the removal threshold. A completely empty selection never replaces the last valid feed. In particular, removal of the final sold item must be resolved manually with the operator. These local states do not confirm remote deletion.
+
+Cancellation is available until final saving begins. Once completion has started, cancellation is rejected and status tracking continues until the result is available.

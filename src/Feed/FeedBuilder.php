@@ -15,14 +15,14 @@ final readonly class FeedBuilder
     {
     }
     /**
+     * @param null|callable(array{processed:int,valid:int,invalid:int,excluded:int}):void $checkpoint
+     * @param null|callable():void $beginCommit
+     * @param null|callable(array<string,mixed>,\Doctrine\DBAL\Connection):void $commitResult
+     *
      * @return array<string,mixed> */
-    public function build(string $id, Context $context, bool $dryRun = true): array
+    public function build(string $id, Context $context, bool $dryRun = true, ?callable $checkpoint = null, ?callable $beginCommit = null, ?callable $commitResult = null): array
     {
-        $feed = $this->config->feed($id, $context);
-
-        if (!$dryRun && !$feed->getEnabled()) {
-            throw new IntegrationException('feed_disabled', 409);
-        }
+        $feed = $this->preflight($id, $context, $dryRun);
         $ids = [];
         $physical = [];
         $fingerprints = [];
@@ -30,8 +30,17 @@ final readonly class FeedBuilder
         $count = 0;
         $invalid = 0;
         $excluded = 0;
-        $listings = function () use ($feed, $context, &$ids, &$physical, &$fingerprints, &$errors, &$count, &$invalid, &$excluded): \Generator {
+        $progress = static function () use ($checkpoint, &$count, &$ids, &$invalid, &$excluded): void {
+            if ($checkpoint !== null) {
+                $checkpoint(['processed' => $count, 'valid' => count($ids), 'invalid' => $invalid, 'excluded' => $excluded]);
+            }
+        };
+        $progress();
+        $listings = function () use ($feed, $context, $progress, &$ids, &$physical, &$fingerprints, &$errors, &$count, &$invalid, &$excluded): \Generator {
             foreach ($this->catalog->iterate($feed, $context) as $listing) {
+                if ($count > 0 && $count % 500 === 0) {
+                    $progress();
+                }
                 ++$count;
                 if (in_array($listing['localState'], ['excluded', 'sold', 'unavailable'], true)) {
                     ++$excluded;
@@ -56,7 +65,9 @@ final readonly class FeedBuilder
             $this->config->assertFeedEntitlements($feed, $context);
             if ($dryRun) {
                 foreach ($listings() as $_) {
-                }$report = ['selected' => $count,'valid' => count($ids),'invalid' => $invalid,'excluded' => $excluded,'errors' => $errors,'contractComplete' => false,'remoteState' => null];
+                }
+                $progress();
+                $report = ['selected' => $count,'valid' => count($ids),'invalid' => $invalid,'excluded' => $excluded,'errors' => $errors,'contractComplete' => false,'remoteState' => null];
                 $this->config->recordBuild($id, 'dry_run', $report, $context);
                 return $report;
             }
@@ -66,8 +77,9 @@ final readonly class FeedBuilder
             if (($s['businessApproved'] ?? false) !== true || ($s['imageReviewed'] ?? false) !== true || ($s['ownershipConfirmed'] ?? false) !== true) {
                 throw new IntegrationException('merchant_review_required', 409);
             }
-            $manifest = $this->store->publish($id, function (string $path, ?array $previous) use ($listings, $contract, &$ids, &$physical, &$fingerprints, &$count, &$invalid, &$errors, $s, $context, $id): array {
+            $manifest = $this->store->publish($id, function (string $path, ?array $previous) use ($listings, $contract, &$ids, &$physical, &$fingerprints, &$count, &$invalid, &$errors, $s, $context, $id, $progress): array {
                 $this->writer->write($path, $listings(), $contract);
+                $progress();
                 $this->removals->removed($previous['ids'] ?? [], array_keys($ids), (int)($s['removalLimitPercent'] ?? 10));
                 // Never silently drop invalid previously exported products, even below removal threshold.
                 if ($invalid > 0) {
@@ -87,7 +99,12 @@ final readonly class FeedBuilder
                     }
                 }
                 return ['ids' => array_keys($ids),'physicalItemIds' => array_keys($physical), 'fingerprints' => array_keys($fingerprints),'selected' => $count,'valid' => count($ids),'invalid' => $invalid,'errors' => $errors,'contract' => $contract->version];
-            });
+            }, function () use ($progress, $beginCommit): void {
+                $progress();
+                if ($beginCommit !== null) {
+                    $beginCommit();
+                }
+            }, $commitResult);
             $this->config->recordBuild($id, 'included', ['valid' => count($ids),'bytes' => $manifest['bytes'],'sha256' => $manifest['sha256'],'remoteState' => null], $context);
             return $manifest;
         } catch (IntegrationException $e) {
@@ -95,4 +112,22 @@ final readonly class FeedBuilder
             throw $e;
         }
     }
+    /** Cheap checks run before queue acceptance and again in the worker. */
+    public function preflight(string $id, Context $context, bool $dryRun = true): \StPiBazarakiIntegration\Core\Content\FeedEntity
+    {
+        $feed = $this->config->feed($id, $context);
+        if (!$dryRun && !$feed->getEnabled()) {
+            throw new IntegrationException('feed_disabled', 409);
+        }
+        $this->config->assertFeedEntitlements($feed, $context);
+        if (!$dryRun) {
+            $this->contract->requireComplete();
+            $settings = $feed->getSettings();
+            if (($settings['businessApproved'] ?? false) !== true || ($settings['imageReviewed'] ?? false) !== true || ($settings['ownershipConfirmed'] ?? false) !== true) {
+                throw new IntegrationException('merchant_review_required', 409);
+            }
+        }
+        return $feed;
+    }
+
 }

@@ -25,7 +25,7 @@ use StPiBazarakiIntegration\Configuration\ConfigurationService;
 use StPiBazarakiIntegration\Core\Content\{AccountEntity, FeedEntity, ListingOverrideEntity, LocationEntity, MappingEntity};
 use StPiBazarakiIntegration\Core\IntegrationException;
 use StPiBazarakiIntegration\Entitlements\{EntitlementService, FeatureAccessGuard, FeatureDependencyResolver};
-use StPiBazarakiIntegration\Feed\{FeedBuilder, FeedContract, GenerateFeedHandler, GenerateFeedMessage, RemovalGuard, StreamingXmlWriter};
+use StPiBazarakiIntegration\Feed\{FeedBuilder, FeedContract, RemovalGuard, StreamingXmlWriter};
 use StPiBazarakiIntegration\Listings\ListingValidator;
 use StPiBazarakiIntegration\Optimization\TextTemplate;
 use StPiBazarakiIntegration\Pricing\PriceStrategy;
@@ -73,7 +73,7 @@ final class FeedBuilderTest extends TestCase
         $f['feed']->setSettings(['locationId' => $f['location']->getId(), 'businessApproved' => true, 'ownershipConfirmed' => true]);
         $this->rejects('merchant_review_required', fn () => $f['builder']->build($f['feed']->getId(), Context::createDefaultContext(), false));
         self::assertNull($f['storage']->store->current($f['feed']->getId()));
-        self::assertSame('held', $f['reports']->rows[0]['state']);
+        self::assertSame([], $f['reports']->rows, 'Rejected preflight starts no job or build report.');
     }
 
     public function testInvalidPreviouslyExportedProductHoldsExactLastGoodManifest(): void
@@ -173,14 +173,87 @@ final class FeedBuilderTest extends TestCase
         self::assertNull($f['storage']->store->current($f['feed']->getId()));
     }
 
-    public function testWorkerPreservesRetryableBusyBuildInsteadOfDiscardingMessage(): void
+    public function testPublishingPreservesRetryableBusyBuildInsteadOfDiscardingIt(): void
     {
         $f = $this->fixture();
         $f['storage']->active = true;
         $f['db']->method('fetchOne')->willReturn(1);
         $this->expectException(IntegrationException::class);
         $this->expectExceptionMessage('feed_build_running');
-        (new GenerateFeedHandler($f['builder'], $f['db']))(new GenerateFeedMessage($f['feed']->getId()));
+        $f['builder']->build($f['feed']->getId(), Context::createCLIContext(), false);
+    }
+
+    public function testCancellationAfterPrivateObjectWriteKeepsExactPreviousPublishedPointerAndBytes(): void
+    {
+        $f = $this->fixture();
+        $previous = $f['builder']->build($f['feed']->getId(), Context::createDefaultContext(), false);
+        $previousBytes = $f['storage']->bytes($f['feed']->getId(), $previous);
+        $previousPointer = $f['storage']->pointers[$f['feed']->getId()];
+        $f['products']->first()->setTranslated(['name' => 'Changed synthetic laptop', 'description' => 'A changed safe description.']);
+        $endCheckpoints = 0;
+        $this->rejects('job_cancelled', function () use ($f, $previousPointer, &$endCheckpoints): void {
+            $f['builder']->build($f['feed']->getId(), Context::createDefaultContext(), false, function (array $progress) use ($f, $previousPointer, &$endCheckpoints): void {
+                if ($progress['processed'] === 0 || ++$endCheckpoints < 2) {
+                    return;
+                }
+                $xmlObjects = 0;
+                foreach ($f['storage']->filesystem->listContents('stpi-bazaraki/'.$f['feed']->getId(), false) as $object) {
+                    if ($object->isFile() && str_ends_with($object->path(), '.xml')) {
+                        ++$xmlObjects;
+                    }
+                }
+                self::assertSame(2, $xmlObjects, 'The final cancellation checkpoint runs after the new private XML object was written.');
+                self::assertSame($previousPointer, $f['storage']->pointers[$f['feed']->getId()], 'The pointer must still identify the previous verified artifact.');
+                throw new IntegrationException('job_cancelled', 409);
+            });
+        });
+        self::assertSame(2, $endCheckpoints);
+        self::assertSame($previous, $f['storage']->store->current($f['feed']->getId()));
+        self::assertSame($previousBytes, $f['storage']->bytes($f['feed']->getId(), $previous));
+        self::assertSame($previous['sha256'], hash('sha256', $previousBytes));
+        self::assertSame('held', $f['reports']->rows[array_key_last($f['reports']->rows)]['state']);
+        self::assertSame('job_cancelled', $f['reports']->rows[array_key_last($f['reports']->rows)]['report']['error']);
+    }
+
+    public function testProgressAcrossThousandProductsAndCancellationAtBatchBoundaryPreservesPreviousFeed(): void
+    {
+        $f = $this->fixture();
+        $previous = $f['builder']->build($f['feed']->getId(), Context::createDefaultContext(), false);
+        $previousBytes = $f['storage']->bytes($f['feed']->getId(), $previous);
+        $prototype = $f['products']->first();
+        $f['products']->clear();
+        for ($index = 1; $index <= 1001; ++$index) {
+            $product = clone $prototype;
+            $product->setId(str_pad(dechex($index), 32, '0', STR_PAD_LEFT));
+            $product->setProductNumber('BZ-PROGRESS-'.$index);
+            $product->setTranslated(['name' => 'Synthetic checkpoint laptop '.$index, 'description' => 'Synthetic batch checkpoint description.']);
+            $f['products']->add($product);
+        }
+        $f['selection']->ids = $f['products']->getIds();
+        $progress = [];
+        $report = $f['builder']->build($f['feed']->getId(), Context::createDefaultContext(), true, static function (array $checkpoint) use (&$progress): void {
+            $progress[] = $checkpoint;
+        });
+        self::assertSame(1001, $report['selected']);
+        self::assertSame(1001, $report['valid']);
+        self::assertSame([0, 500, 1000, 1001], array_column($progress, 'processed'));
+        foreach ($progress as $checkpoint) {
+            self::assertSame($checkpoint['processed'], $checkpoint['valid']);
+            self::assertSame(0, $checkpoint['invalid']);
+            self::assertSame(0, $checkpoint['excluded']);
+        }
+        $cancelledAt = null;
+        $this->rejects('job_cancelled', function () use ($f, &$cancelledAt): void {
+            $f['builder']->build($f['feed']->getId(), Context::createDefaultContext(), false, static function (array $checkpoint) use (&$cancelledAt): void {
+                if ($checkpoint['processed'] === 500) {
+                    $cancelledAt = $checkpoint;
+                    throw new IntegrationException('job_cancelled', 409);
+                }
+            });
+        });
+        self::assertSame(['processed' => 500, 'valid' => 500, 'invalid' => 0, 'excluded' => 0], $cancelledAt);
+        self::assertSame($previous, $f['storage']->store->current($f['feed']->getId()));
+        self::assertSame($previousBytes, $f['storage']->bytes($f['feed']->getId(), $previous));
     }
 
     private function rejects(string $code, callable $run): void

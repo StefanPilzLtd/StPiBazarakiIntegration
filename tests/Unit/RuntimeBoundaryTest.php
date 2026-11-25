@@ -23,7 +23,7 @@ use StPiBazarakiIntegration\Configuration\{ConfigurationService, ListingSelectio
 use StPiBazarakiIntegration\Core\Content\{AccountEntity, FeedEntity};
 use StPiBazarakiIntegration\Core\IntegrationException;
 use StPiBazarakiIntegration\Entitlements\{EntitlementService, FeatureAccessGuard, FeatureDependencyResolver, SubscriptionStatusService};
-use StPiBazarakiIntegration\Feed\{FeedBuilder, FeedCommand, FeedContract, FeedController, GenerateFeedHandler, GenerateFeedMessage, RemovalGuard, StreamingXmlWriter};
+use StPiBazarakiIntegration\Feed\{FeedBuilder, FeedCommand, FeedContract, FeedController, FeedJobStore, FeedJobs, RemovalGuard, StreamingXmlWriter};
 use StPiBazarakiIntegration\Listings\ListingValidator;
 use StPiBazarakiIntegration\Optimization\TextTemplate;
 use StPiBazarakiIntegration\Pricing\PriceStrategy;
@@ -34,7 +34,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\HttpFoundation\{Request, Response};
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
-use Symfony\Component\Messenger\Exception\UnrecoverableMessageHandlingException;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 /** Real domain services with only persistence/framework boundaries replaced; no remote or purchase claims. */
 final class RuntimeBoundaryTest extends TestCase
@@ -186,28 +186,7 @@ final class RuntimeBoundaryTest extends TestCase
         self::assertSame('feed_disabled', trim($tester->getDisplay()));
     }
 
-    public function testWorkerSkipsInactivePluginWithoutLoadingFeed(): void
-    {
-        $f = $this->fixture();
-        $f['db']->method('fetchOne')->willReturn(0);
-        $f['feedRepository']->expects(self::never())->method('search');
-        (new GenerateFeedHandler($f['builder'], $f['db']))(new GenerateFeedMessage($f['feed']->getId()));
-    }
-
-    public function testWorkerDoesNotRetryPermanentlyDisabledFeed(): void
-    {
-        $f = $this->fixture();
-        $f['db']->method('fetchOne')->willReturn(1);
-        try {
-            (new GenerateFeedHandler($f['builder'], $f['db']))(new GenerateFeedMessage($f['feed']->getId()));
-            self::fail('Permanent configuration error must terminate this message');
-        } catch (UnrecoverableMessageHandlingException $error) {
-            self::assertSame('feed_disabled', $error->getMessage());
-            self::assertInstanceOf(IntegrationException::class, $error->getPrevious());
-        }
-    }
-
-    public function testUnknownContractCannotBePublishedByConsoleOrWorker(): void
+    public function testUnknownContractCannotBePublishedByConsole(): void
     {
         $f = $this->fixture();
         $f['db']->method('fetchOne')->willReturn(1);
@@ -217,9 +196,6 @@ final class RuntimeBoundaryTest extends TestCase
         self::assertSame(Command::FAILURE, $tester->execute(['feed' => $f['feed']->getId(), '--publish' => true]));
         self::assertSame('official_xml_contract_missing', trim($tester->getDisplay()));
         self::assertNull($f['store']->current($f['feed']->getId()));
-        $this->expectException(UnrecoverableMessageHandlingException::class);
-        $this->expectExceptionMessage('official_xml_contract_missing');
-        (new GenerateFeedHandler($f['builder'], $f['db']))(new GenerateFeedMessage($f['feed']->getId()));
     }
 
     public function testDomainErrorsBecomeSafeNonCacheableApiErrors(): void
@@ -326,7 +302,8 @@ final class RuntimeBoundaryTest extends TestCase
         $store = $storage->store;
         $builder = new FeedBuilder($config, $products, $store, new StreamingXmlWriter(), new RemovalGuard(), FeedContract::bundled());
         $selection = new ListingSelectionService($config, $db, $guard, $this->createMock(EntityRepository::class));
-        $admin = new AdminController($config, $products, $builder, $taxonomy, new SubscriptionStatusService($entitlements), $prices, $templates, new ProfitabilityCalculator($guard), $selection);
+        $jobs = new FeedJobs($config, $builder, new FeedJobStore($this->createMock(Connection::class)), $this->createMock(MessageBusInterface::class));
+        $admin = new AdminController($config, $products, $jobs, $taxonomy, new SubscriptionStatusService($entitlements), $prices, $templates, new ProfitabilityCalculator($guard), $selection);
         return ['db' => $db, 'feed' => $feed, 'feedRepository' => $feedRepository, 'store' => $store, 'storage' => $storage, 'builder' => $builder, 'public' => new FeedController($config, $store, new FeedToken(), $db), 'admin' => $admin];
     }
 }

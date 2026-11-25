@@ -88,9 +88,11 @@ async function login(browser, user) {
         await wizard.locator('[data-onboarding-step="validate"]').click();
         await wizard.getByRole('button', { name: t.wizard.open, exact: true }).click();
         const overview = card(page, t.overview);
-        const validated = waitResponse(page, response => response.url().endsWith(`/api/_action/stpi-bazaraki/feed/${fixture.feedId}/validate`) && response.status() === 200);
+        const validated = waitResponse(page, response => response.url().endsWith(`/api/_action/stpi-bazaraki/feed/${fixture.feedId}/validate`) && response.status() === 202);
+        const completed = waitResponse(page, async response => response.url().includes(`/api/_action/stpi-bazaraki/feed/${fixture.feedId}/job/`) && response.status() === 200 && (await response.json()).status === 'complete');
         await overview.getByRole('button', { name: t.validate, exact: true }).click();
-        const actualReport = await (await validated).json();
+        check((await (await validated).json()).status === 'queued', 'Validation is accepted as a background job without a completed result');
+        const actualReport = (await (await completed).json()).result;
         await page.getByRole('tab', { name: t.setup, exact: true }).click();
         const expected = actualReport.selected > 0 && actualReport.valid > 0 && actualReport.invalid === 0 ? t.wizard.status.validated : t.wizard.status.issues;
         check((await wizard.locator('[data-onboarding-step="validate"] small').innerText()) === expected, 'Validation milestone follows the real native response and is explicitly local');

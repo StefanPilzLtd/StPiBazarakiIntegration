@@ -8,6 +8,9 @@ Bazaraki Pro beschreibt den Business-XML-Import. Klären Sie für Ihr eigenes H�
 
 Lokales Testziel ist Shopware 6.7.16.2 Self-hosted mit PHP 8.4, BCMath, DOM, mbstring, XMLWriter und GD. Andere Versionen sind nicht als kompatibel freigegeben. Shopware-IAP existiert ab 6.6.9.0; daraus folgt keine getestete Plugin-Kompatibilität mit 6.6. Das Plugin ändert weder Checkout noch Shoppreise oder Lagerbestand und lädt keine Storefront-Ressourcen.
 
+
+Für lokale Validierung und spätere XML-Generierung muss Shopwares Hintergrundverarbeitung eingerichtet sein und zuverlässig laufen. Lassen Sie dies durch den Shopadministrator prüfen. Ohne arbeitenden Hintergrundworker bleibt ein angenommener Auftrag im Status „Wartet“; das ist kein fertiger Prüfbericht. Für die spätere zeitgesteuerte Aktualisierung wird zusätzlich Shopwares Scheduler benötigt.
+
 ## Installation, Rollen und Einrichtung
 
 Installieren und aktivieren Sie das exakt geprüfte ZIP zunächst in einer Staging-Installation. Die nativen Rollen trennen Ansicht, Konfiguration, Konten, Standorte, Feeds, Mapping, Produktfreigabe, Generierung, Schlüssel, Preise, Vorlagen, Medien, Analysen, Exporte und Tarife. Kaufrechte erhalten ausschließlich dafür zuständige Mitarbeiter. Wählen Sie die einzelnen Rechte in der Gruppe der zusätzlichen Bazaraki-Berechtigungen. Konto- und Standorteditoren laden den gewählten Datensatz; wählen Sie Neu für einen weiteren Eintrag. Bei Feed-/Produktwechsel werden alte Werte entfernt. Nach einem Ladefehler bleibt Speichern bis zum erfolgreichen Neuladen gesperrt.
@@ -34,9 +37,21 @@ In „Produkte & Anzeigen“ können Sie mit dem Recht zur Produktfreigabe bis z
 
 Die Produktübersicht lädt Seiten mit Suche. Prüfen Sie Titel, Beschreibung, Preis, Kategorieattribute, lokalen Status und Fehlerhinweise. Alle notwendigen Sicherheits-/Compliance-Prüfungen sind kostenlos. HTML-Beschreibungen werden als Klartext aufbereitet. Links, Kontaktdaten, dokumentierte Titel-Stoppwörter und „Bazaraki“ in Beschreibungen werden zurückgewiesen. Irreführende Bilder und Kontaktdaten im Bild sind unzulässig; Eigentum und Bildinhalt müssen Menschen prüfen.
 
-Die lokale Validierung zeigt ausgewählte, gültige und fehlerhafte Produkte. Ein lokal gültiger Datensatz bestätigt weder Veröffentlichung noch Moderation oder Zahlung. CSV-Diagnoseberichte sind kostenlos; Formelinjektionen werden abgefangen. Feed-Schlüssel werden nicht exportiert.
+Ein abgeschlossener lokaler Validierungsbericht zeigt ausgewählte, gültige und fehlerhafte Produkte. Ein lokal gültiger Datensatz bestätigt weder Veröffentlichung noch Moderation oder Zahlung. CSV-Diagnoseberichte sind kostenlos; Formelinjektionen werden abgefangen. Feed-Schlüssel werden nicht exportiert.
 
 Generierung und Ablage verwenden Batches, XML-Streaming, eine Datenbanksperre und einen transaktionalen Verweis auf unveränderliche Objekte im privaten Shopware-Dateisystem. Normale Downloads prüfen die gesamte Datei vor der Ausgabe eines Schnappschusses. Leere, fehlerhafte, doppelte oder ungewöhnlich stark verkleinerte Ergebnisse ersetzen keinen gültigen Feed. Fehlerhafte Produkte führen zum Anhalten statt zum ungeprüften Entfernen vorhandener Anzeigen. Die produktive Transportsemantik ist noch nicht bestätigt.
+
+## Validierung und Generierung im Hintergrund
+
+Starten Sie die lokale Validierung in der Übersicht ausdrücklich. Der Auftrag wird zunächst angenommen und zur Hintergrundverarbeitung vorgemerkt. **Angenommen bedeutet nicht abgeschlossen oder erfolgreich.** Sie können währenddessen andere Bereiche öffnen; die Oberfläche bleibt bedienbar. XML-Generierung verwendet denselben Ablauf, sobald die offiziellen Voraussetzungen erfüllt sind. Sie bleibt in dieser Evaluierungsfassung gesperrt.
+
+Die Karte „Hintergrundverarbeitung“ zeigt „Wartet“, „Wird verarbeitet“, „Lokal abgeschlossen“, „Mit Fehler gestoppt“ oder „Abgebrochen“. Während der Verarbeitung erscheinen die tatsächlich geprüften, gültigen, ungültigen und ausgeschlossenen Produkte, sobald diese Zahlen vorliegen. Es werden weder ein erfundener Fertigstellungsgrad noch eine geschätzte Restzeit angezeigt. Ein dauerhaft wartender Auftrag erfordert eine Prüfung der Shopware-Hintergrundverarbeitung durch den Administrator; wiederholtes Klicken ersetzt keinen laufenden Worker.
+
+Der Status wird während eines aktiven Auftrags ungefähr alle zwei Sekunden abgefragt. Mit „Verarbeitungsstatus aktualisieren“ können Sie erneut abrufen, insbesondere nach einem Verbindungsfehler. Bei einem Abruffehler wird kein Erfolg angenommen. Nach Neuladen oder Rückkehr zum Feed nimmt die Oberfläche einen noch aktiven Auftrag wieder auf. Ein früher abgeschlossener Auftrag wird nach Neuladen nicht als frische Validierung übernommen. Ein Wechsel des Feeds oder das Verlassen der Seite bricht den Hintergrundauftrag nicht automatisch ab.
+
+„Verarbeitung abbrechen“ fordert den Abbruch ausdrücklich an. Ein laufender Auftrag stoppt am nächsten sicheren Prüfpunkt zwischen Produktbatches; bis zur bestätigten Beendigung kann „Abbruch angefordert“ erscheinen. Ein vor Abschluss abgebrochener oder fehlgeschlagener Neubau ersetzt den letzten gültigen Feed nicht. Änderungen an gespeicherter Plugin-Konfiguration oder Produktauswahl machen die zugehörige alte Prüfung ungültig; starten Sie danach eine neue lokale Validierung.
+
+Erst das abgeschlossene Ergebnis des aktuellen Auftrags für den ausgewählten Feed kann den lokalen Validierungsschritt des Assistenten aktualisieren. Prüfen Sie auch dann die gemeldeten Fehler und eine nicht leere Produktauswahl. Ein abgebrochener, fehlgeschlagener oder noch wartender Auftrag bestätigt keine gültigen aktuellen Daten. Auch ein erfolgreicher lokaler Abschluss bestätigt weder Bazaraki-Import noch Freigabe, Veröffentlichung oder Kostenfreiheit.
 
 ## Feed-URL und Automatisierung
 
@@ -64,3 +79,5 @@ Support: https://stefanpilz.ltd/kontakt. Teilen Sie Versionen und anonymisierte 
 
 
 Verkaufte, explizit ausgeschlossene und nicht verfügbare Produkte werden lokal als Ausschluss geführt; fehlerhafte verfügbare Produkte halten einen Neubau an. Jede mögliche Bestandsverkleinerung bleibt zusätzlich durch die Entfernungsgrenze geschützt. Ein vollständig leeres Sortiment ersetzt niemals den letzten gültigen Feed. Deshalb muss insbesondere beim letzten verkauften Artikel die Entfernung beim Betreiber manuell geklärt werden. Diese lokalen Zustände bestätigen keine Fernlöschung.
+
+Ein Abbruch ist bis zum Beginn der abschließenden Speicherung möglich. Läuft dieser Abschluss bereits, wird der Abbruch abgelehnt und der Status bis zum Ergebnis weiter aktualisiert.

@@ -11,12 +11,11 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\MessageQueue\ScheduledTask\ScheduledTaskHandler;
 use StPiBazarakiIntegration\Configuration\ConfigurationService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Messenger\MessageBusInterface;
 
 #[AsMessageHandler(handles:GenerateFeedsTask::class)]
 final class GenerateFeedsTaskHandler extends ScheduledTaskHandler
 {
-    public function __construct(EntityRepository $scheduledTaskRepository, LoggerInterface $logger, private readonly ConfigurationService $config, private readonly MessageBusInterface $bus, private readonly Connection $connection, private readonly FeedArtifactGarbageCollector $artifacts)
+    public function __construct(EntityRepository $scheduledTaskRepository, LoggerInterface $logger, private readonly ConfigurationService $config, private readonly FeedJobs $jobs, private readonly Connection $connection, private readonly FeedArtifactGarbageCollector $artifacts)
     {
         parent::__construct($scheduledTaskRepository, $logger);
     }
@@ -32,8 +31,13 @@ final class GenerateFeedsTaskHandler extends ScheduledTaskHandler
             foreach ($feeds as $feed) {
                 // Retention also applies when a configured feed is disabled and produces no new reports.
                 $this->config->purgeExpiredBuilds($feed['id']);
+                $this->jobs->recover($feed['id']);
                 if ($feed['enabled']) {
-                    $this->bus->dispatch(new GenerateFeedMessage($feed['id']));
+                    try {
+                        $this->jobs->enqueue($feed['id'], 'generate', $context);
+                    } catch (\StPiBazarakiIntegration\Core\IntegrationException $exception) {
+                        $this->exceptionLogger->warning('Bazaraki scheduled feed held', ['code' => FeedJobs::safeError($exception->errorCode)]);
+                    }
                 }
             }if (count($feeds) < 100) {
                 break;

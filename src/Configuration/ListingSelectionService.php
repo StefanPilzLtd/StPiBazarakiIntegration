@@ -72,6 +72,7 @@ final readonly class ListingSelectionService
                 $writes[] = ['id' => $row?->getId() ?? Uuid::randomHex(), 'feedId' => $feedId, 'productId' => $productId, 'settings' => $merged];
             }
             $context->scope(Context::SYSTEM_SCOPE, fn (Context $system) => $this->config->repository('override')->upsert($writes, $system));
+            $this->config->invalidateJobs();
             return ['updated' => count($writes)];
         });
     }

@@ -8,6 +8,22 @@
             <sw-tabs :default-item="tab">
                 <sw-tabs-item v-for="item in availableTabs" :key="item" :name="item" :active="tab === item" @click="tab = item">{{ t(item) }}</sw-tabs-item>
             </sw-tabs>
+            <mt-card v-if="acl.can('stpi_bazaraki.generate') && feedId && (job || jobPollError)" :title="t('jobs.title')" class="stpi-bazaraki__job">
+                <section aria-live="polite" role="status">
+                    <template v-if="job">
+                        <h3>{{ t(`jobs.kinds.${job.kind}`) }} · <span :data-job-status="job.status">{{ t(`jobs.status.${job.status}`) }}</span></h3>
+                        <p v-if="job.status === 'queued'">{{ t('jobs.queuedHelp') }}</p>
+                        <p v-if="job.status === 'running'">{{ t('jobs.runningHelp') }}</p>
+                        <p v-if="job.cancelRequested && jobActive">{{ t('jobs.cancelPending') }}</p>
+                        <dl v-if="job.progress" class="stpi-bazaraki__job-progress"><div><dt>{{ t('jobs.processed') }}</dt><dd>{{ job.progress.processed }}</dd></div><div><dt>{{ t('valid') }}</dt><dd>{{ job.progress.valid }}</dd></div><div><dt>{{ t('invalid') }}</dt><dd>{{ job.progress.invalid }}</dd></div><div><dt>{{ t('jobs.excluded') }}</dt><dd>{{ job.progress.excluded }}</dd></div></dl>
+                        <mt-banner v-if="job.status === 'failed'" variant="critical">{{ jobErrorMessage }}</mt-banner>
+                        <p v-if="job.status === 'cancelled'">{{ t('jobs.cancelledHelp') }}</p>
+                        <p v-if="job.status === 'complete'">{{ invalidatedJobIds.includes(job.jobId) ? t('jobs.staleHelp') : t('jobs.completeHelp') }}</p>
+                    </template>
+                    <mt-banner v-if="jobPollError" variant="warning">{{ t('jobs.refreshFailed') }}</mt-banner>
+                </section>
+                <div class="stpi-bazaraki__actions"><mt-button variant="secondary" :disabled="jobLoading || jobSubmitting" @click="refreshJob()">{{ t('jobs.refresh') }}</mt-button><mt-button v-if="jobActive" variant="secondary" :disabled="jobLoading || jobSubmitting || job.cancelRequested" @click="cancelJob">{{ t('jobs.cancel') }}</mt-button></div>
+            </mt-card>
             <mt-card v-if="acl.can('stpi_bazaraki.configure') && ['setup','mappings','listings'].includes(tab)" :title="t('onboarding')" class="stpi-bazaraki__onboarding">
                 <p>{{ t('wizard.intro') }}</p>
                 <mt-select v-model="feedId" :label="t('wizard.feed')" :options="feedOptions" />
@@ -39,8 +55,8 @@
                 <div class="stpi-bazaraki__stats"><div><strong>{{ state.feeds.length }}</strong><span>{{ t('feeds') }}</span></div><div><strong>{{ Object.keys(taxonomy.categories).length }}</strong><span>{{ t('reviewedCategories') }}</span></div><div><strong>—</strong><span>{{ t('remoteStatus') }}</span></div></div>
                 <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
                 <div class="stpi-bazaraki__actions">
-                    <mt-button v-if="acl.can('stpi_bazaraki.generate')" :disabled="busy || !feedId" @click="validate">{{ t('validate') }}</mt-button>
-                    <mt-button v-if="acl.can('stpi_bazaraki.generate')" :disabled="busy || !state.contractComplete || !feedId" @click="generate">{{ t('generate') }}</mt-button>
+                    <mt-button v-if="acl.can('stpi_bazaraki.generate')" :disabled="busy || jobSubmitting || jobLoading || jobActive || !feedId" @click="validate">{{ t('validate') }}</mt-button>
+                    <mt-button v-if="acl.can('stpi_bazaraki.generate')" :disabled="busy || jobSubmitting || jobLoading || jobActive || !state.contractComplete || !feedId" @click="generate">{{ t('generate') }}</mt-button>
                     <mt-button v-if="acl.can('stpi_bazaraki.configure')" :disabled="!feedId" @click="editFeed(feedId)">{{ t('edit') }}</mt-button>
                 </div>
                 <div v-if="report" class="stpi-bazaraki__report"><p>{{ t('valid') }}: {{ report.valid }} · {{ t('invalid') }}: {{ report.invalid }}</p><ul><li v-for="(count,code) in report.errors" :key="code">{{ code }}: {{ count }}</li></ul></div>

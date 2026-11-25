@@ -36,6 +36,19 @@ try {
     };
     $decode = static fn ($response) => json_decode((string)$response->getContent(), true, 512, JSON_THROW_ON_ERROR);
     $body = static fn (array $data) => Request::create('/', 'POST', [], [], [], ['CONTENT_TYPE' => 'application/json'], json_encode($data, JSON_THROW_ON_ERROR));
+    $jobs = $container->get(StPiBazarakiIntegration\Feed\FeedJobs::class);
+    // Smoke scope invokes the real handler service directly. A separate queue test
+    // verifies native transport delivery; this helper makes no transport claim.
+    $validate = static function (string $feedId) use ($api, $jobs, $context, $decode, $check): array {
+        $accepted = $api->validate($feedId, $context);
+        $check($accepted->getStatusCode() === 202 && $accepted->headers->hasCacheControlDirective('no-store'), 'validation HTTP request accepts a non-cacheable background job');
+        $ticket = $decode($accepted);
+        $check(Uuid::isValid($ticket['jobId']) && $ticket['status'] === 'queued', 'validation acceptance exposes only a queued job ticket');
+        $jobs->run($ticket['jobId']);
+        $finished = $decode($api->job($feedId, $ticket['jobId'], $context));
+        $check($finished['status'] === 'complete' && is_array($finished['result'] ?? null), 'real validation handler completes with a separately polled result');
+        return $finished['result'];
+    };
     $expect = function (string $code, callable $run) use ($check): void {
         try {
             $run();
@@ -107,7 +120,7 @@ try {
     $container->get('property_group.repository')->delete([['id' => $group]], $context);
     $container->get('product.repository')->update([['id' => $product, 'customFields' => [$customFieldName => null]]], $context);
     $container->get('custom_field.repository')->delete([['id' => $customFieldId]], $context);
-    $report = $decode($api->validate($feed, $context));
+    $report = $validate($feed);
     $check($report['selected'] === 1 && $report['invalid'] === 1, 'local validation counts');
     $first = $decode($api->token($feed, $context))['token'];
     $second = $decode($api->token($feed, $context))['token'];
@@ -139,7 +152,7 @@ try {
     $check($decode($api->products($feed, Request::create('/'), $context))['items'][0]['price'] === '110.00', 'price update uses native calculated price');
     $api->override($body(['id' => $override, 'feedId' => $feed, 'productId' => $product, 'settings' => ['enabled' => true, 'sold' => true]]), $context);
     $check($decode($api->products($feed, Request::create('/'), $context))['items'][0]['localState'] === 'sold', 'sold physical item is explicitly excluded');
-    $soldReport = $decode($api->validate($feed, $context));
+    $soldReport = $validate($feed);
     $check($soldReport['excluded'] === 1 && $soldReport['invalid'] === 0, 'sold removal is distinct from invalid data');
     $api->override($body(['id' => $override, 'feedId' => $feed, 'productId' => $product, 'settings' => ['enabled' => true]]), $context);
     $container->get('product.repository')->update([['id' => $product, 'active' => false]], $context);
@@ -159,7 +172,7 @@ try {
     $excludedSettings = $decode($api->productOverride($feed, $product, $context))['settings'];
     $check($excludedSettings === array_replace($preservedSettings, ['enabled' => false]), 'bulk exclusion changes only the requested flag');
     $api->selection($feed, $body(['productIds' => [$product, $batchProduct], 'settings' => ['enabled' => true, 'sold' => true]]), $context);
-    $batchSoldReport = $decode($api->validate($feed, $context));
+    $batchSoldReport = $validate($feed);
     $check($batchSoldReport['excluded'] === 2 && $batchSoldReport['invalid'] === 0, 'bulk sold records become intentional exclusions');
     $api->selection($feed, $body(['productIds' => [$product, $batchProduct], 'settings' => ['sold' => false]]), $context);
     $check($decode($api->products($feed, Request::create('/'), $context))['total'] === 2, 'bulk restore retains enabled selection');
@@ -231,7 +244,7 @@ try {
     $db->executeStatement("INSERT INTO stpi_bz_build (id, feed_id, state, report, created_at) VALUES (UNHEX(:old), UNHEX(:feed), 'synthetic-retention', '{}', DATE_SUB(UTC_TIMESTAMP(3), INTERVAL 31 DAY)), (UNHEX(:recent), UNHEX(:feed), 'synthetic-retention', '{}', UTC_TIMESTAMP(3))", ['old' => $expiredBuild, 'recent' => $recentBuild, 'feed' => $feed]);
     $reportsBeforeRetention = (int)$db->fetchOne('SELECT COUNT(*) FROM stpi_bz_build');
     $configuration = (new ReflectionProperty($api, 'config'))->getValue($api);
-    $scheduled = new StPiBazarakiIntegration\Feed\GenerateFeedsTaskHandler($container->get('scheduled_task.repository'), new Psr\Log\NullLogger(), $configuration, new Symfony\Component\Messenger\MessageBus(), $db, new StPiBazarakiIntegration\Feed\FeedArtifactGarbageCollector($container->get('shopware.filesystem.private'), $db, new Psr\Log\NullLogger()));
+    $scheduled = new StPiBazarakiIntegration\Feed\GenerateFeedsTaskHandler($container->get('scheduled_task.repository'), new Psr\Log\NullLogger(), $configuration, $jobs, $db, new StPiBazarakiIntegration\Feed\FeedArtifactGarbageCollector($container->get('shopware.filesystem.private'), $db, new Psr\Log\NullLogger()));
     $scheduled->run();
     $check((int)$db->fetchOne('SELECT COUNT(*) FROM stpi_bz_build WHERE id=UNHEX(:id)', ['id' => $expiredBuild]) === 0, 'scheduled cleanup removes expired report on a disabled feed without a new validation');
     $check((int)$db->fetchOne('SELECT COUNT(*) FROM stpi_bz_build WHERE id=UNHEX(:id)', ['id' => $recentBuild]) === 1, 'scheduled cleanup preserves recent report');

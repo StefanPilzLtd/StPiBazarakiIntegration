@@ -3,7 +3,7 @@ APP = $(COMPOSE) exec -T app
 PLUGIN = custom/plugins/StPiBazarakiIntegration
 TOOLS = $(PLUGIN)/dev/tools/vendor/bin
 SHOPWARE_CLI = $(PLUGIN)/dev/bin/shopware-cli
-.PHONY: setup start stop workers install build lint test test-unit test-integration test-integration-coverage test-storage-coverage test-storage test-e2e test-editors-acl test-onboarding test-storefront test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
+.PHONY: setup start stop workers install build lint test test-unit test-integration test-queue test-queue-coverage test-integration-coverage test-storage-coverage test-storage test-e2e test-editors-acl test-onboarding test-storefront test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
 setup:
 	sh scripts/setup.sh
 start:
@@ -35,19 +35,16 @@ test-storage-coverage:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php storage
 test-storage: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/storage.php
+test-queue-coverage:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage -e 'MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=false&queue_name=stpi_bazaraki_test' app php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php queue-reliability
+test-queue: test-integration
+	BAZARAKI_TEST_INSTALLATION=1 sh scripts/test-native-queue.sh
 test-e2e: test-integration
-	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
-	$(COMPOSE) --profile browser run --rm browser
-	$(COMPOSE) --profile browser run --rm browser tests/e2e/extended.cjs
-	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/mapping-bulk.cjs
-	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/editors-acl.cjs
-	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/onboarding.cjs
+	BAZARAKI_TEST_INSTALLATION=1 sh scripts/test-admin-browser.sh
 test-editors-acl: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/editors-acl.cjs
-test-onboarding: test-integration
-	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
-	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/onboarding.cjs
+test-onboarding: test-e2e
 test-storefront: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	@set -eu; \

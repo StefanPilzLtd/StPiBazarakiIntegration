@@ -49,6 +49,9 @@ final readonly class ConfigurationService
         foreach ($result->getEntities() as $entity) {
             $row = $entity->jsonSerialize();
             unset($row['tokenHash'],$row['extensions'],$row['_uniqueIdentifier'],$row['translated']);
+            if ($resource === 'build' && str_starts_with((string)($row['state'] ?? ''), 'job_')) {
+                $row['report'] = array_intersect_key(is_array($row['report'] ?? null) ? $row['report'] : [], array_flip(['kind', 'progress', 'cancelRequested', 'result', 'error']));
+            }
             $rows[] = $row;
         }
         return $rows;
@@ -279,6 +282,7 @@ final readonly class ConfigurationService
                 }
             }
             $context->scope(Context::SYSTEM_SCOPE, fn (Context $system) => $this->repository($resource)->upsert([$data], $system));
+            $this->invalidateJobs();
             return ['id' => $data['id']];
         });
     }
@@ -299,9 +303,13 @@ final readonly class ConfigurationService
         $context->scope(Context::SYSTEM_SCOPE, fn (Context $system) => $this->repository('build')->create([['id' => Uuid::randomHex(),'feedId' => $id,'state' => $state,'report' => $report]], $system));
         $this->purgeExpiredBuilds($id);
     }
+    public function invalidateJobs(): void
+    {
+        $this->connection->executeStatement("UPDATE stpi_bz_build SET report = JSON_SET(report, '$.configurationChanged', true), updated_at = UTC_TIMESTAMP(3) WHERE state IN ('job_queued','job_running')");
+    }
     public function purgeExpiredBuilds(string $feedId): int
     {
-        return (int) $this->connection->executeStatement('DELETE FROM stpi_bz_build WHERE feed_id = :feed AND created_at < :cutoff', ['feed' => Uuid::fromHexToBytes(self::id($feedId)), 'cutoff' => (new \DateTimeImmutable('-30 days'))->format('Y-m-d H:i:s')]);
+        return (int) $this->connection->executeStatement('DELETE FROM stpi_bz_build WHERE feed_id = :feed AND state NOT IN (\'job_queued\',\'job_running\') AND created_at < :cutoff', ['feed' => Uuid::fromHexToBytes(self::id($feedId)), 'cutoff' => (new \DateTimeImmutable('-30 days'))->format('Y-m-d H:i:s')]);
     }
     /**
      * @param array<string,mixed> $data

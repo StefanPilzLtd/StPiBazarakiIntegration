@@ -10,7 +10,7 @@ use StPiBazarakiIntegration\Configuration\ConfigurationService;
 use StPiBazarakiIntegration\Configuration\ListingSelectionService;
 use StPiBazarakiIntegration\Core\IntegrationException;
 use StPiBazarakiIntegration\Entitlements\SubscriptionStatusService;
-use StPiBazarakiIntegration\Feed\FeedBuilder;
+use StPiBazarakiIntegration\Feed\FeedJobs;
 use StPiBazarakiIntegration\Optimization\TextTemplate;
 use StPiBazarakiIntegration\Pricing\PriceStrategy;
 use StPiBazarakiIntegration\Security\SafeCsv;
@@ -22,7 +22,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route(defaults: ['_routeScope' => ['api']])]
 final class AdminController extends AbstractController
 {
-    public function __construct(private readonly ConfigurationService $config, private readonly ProductCatalog $products, private readonly FeedBuilder $builder, private readonly Taxonomy $taxonomy, private readonly SubscriptionStatusService $subscriptions, private readonly PriceStrategy $prices, private readonly TextTemplate $templates, private readonly \StPiBazarakiIntegration\Analytics\ProfitabilityCalculator $profitability, private readonly ListingSelectionService $selectionService)
+    public function __construct(private readonly ConfigurationService $config, private readonly ProductCatalog $products, private readonly FeedJobs $jobs, private readonly Taxonomy $taxonomy, private readonly SubscriptionStatusService $subscriptions, private readonly PriceStrategy $prices, private readonly TextTemplate $templates, private readonly \StPiBazarakiIntegration\Analytics\ProfitabilityCalculator $profitability, private readonly ListingSelectionService $selectionService)
     {
     }
     #[Route(path:'/api/_action/stpi-bazaraki/state', name:'api.action.stpi_bazaraki.state', methods:['GET'], defaults:['_acl' => ['stpi_bazaraki.viewer']])]
@@ -95,12 +95,27 @@ final class AdminController extends AbstractController
     #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/validate', name:'api.action.stpi_bazaraki.feed.validate', methods:['POST'], defaults:['_acl' => ['stpi_bazaraki.generate']], requirements:['id' => '[a-f0-9]{32}'])]
     public function validate(string $id, Context $context): JsonResponse
     {
-        return new JsonResponse($this->builder->build($id, $context, true));
+        return new JsonResponse($this->jobs->enqueue($id, 'validate', $context), 202, ['Cache-Control' => 'no-store']);
     }
     #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/generate', name:'api.action.stpi_bazaraki.feed.generate', methods:['POST'], defaults:['_acl' => ['stpi_bazaraki.generate']], requirements:['id' => '[a-f0-9]{32}'])]
     public function generate(string $id, Context $context): JsonResponse
     {
-        return new JsonResponse($this->builder->build($id, $context, false));
+        return new JsonResponse($this->jobs->enqueue($id, 'generate', $context), 202, ['Cache-Control' => 'no-store']);
+    }
+    #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/job', name:'api.action.stpi_bazaraki.feed.job.active', methods:['GET'], defaults:['_acl' => ['stpi_bazaraki.generate']], requirements:['id' => '[a-f0-9]{32}'])]
+    public function activeJob(string $id, Context $context): JsonResponse
+    {
+        return new JsonResponse($this->jobs->active($id, $context), 200, ['Cache-Control' => 'no-store']);
+    }
+    #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/job/{jobId}', name:'api.action.stpi_bazaraki.feed.job', methods:['GET'], defaults:['_acl' => ['stpi_bazaraki.generate']], requirements:['id' => '[a-f0-9]{32}', 'jobId' => '[a-f0-9]{32}'])]
+    public function job(string $id, string $jobId, Context $context): JsonResponse
+    {
+        return new JsonResponse($this->jobs->status($id, $jobId, $context), 200, ['Cache-Control' => 'no-store']);
+    }
+    #[Route(path:'/api/_action/stpi-bazaraki/feed/{id}/job/{jobId}/cancel', name:'api.action.stpi_bazaraki.feed.job.cancel', methods:['POST'], defaults:['_acl' => ['stpi_bazaraki.generate']], requirements:['id' => '[a-f0-9]{32}', 'jobId' => '[a-f0-9]{32}'])]
+    public function cancelJob(string $id, string $jobId, Context $context): JsonResponse
+    {
+        return new JsonResponse($this->jobs->cancel($id, $jobId, $context), 202, ['Cache-Control' => 'no-store']);
     }
     #[Route(path:'/api/_action/stpi-bazaraki/plans', name:'api.action.stpi_bazaraki.plans', methods:['GET'], defaults:['_acl' => ['stpi_bazaraki.plans']])]
     public function plans(): JsonResponse

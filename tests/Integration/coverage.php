@@ -7,8 +7,8 @@ if (getenv('BAZARAKI_TEST_INSTALLATION') !== '1' || !extension_loaded('xdebug') 
     exit(2);
 }
 $mode = $argv[1] ?? 'smoke';
-if (!in_array($mode, ['smoke', 'storage'], true) || count($argv) > 2) {
-    fwrite(STDERR, "Usage: coverage.php [smoke|storage]\n");
+if (!in_array($mode, ['smoke', 'storage', 'queue-reliability'], true) || count($argv) > 2) {
+    fwrite(STDERR, "Usage: coverage.php [smoke|storage|queue-reliability]\n");
     exit(2);
 }
 $pluginRoot = dirname(__DIR__, 2);
@@ -52,10 +52,16 @@ $directory = $pluginRoot.'/artifacts';
 if (!is_dir($directory)) {
     mkdir($directory, 0700, true);
 }
-$name = $mode === 'storage' ? 'storage-line-coverage.json' : 'integration-line-coverage.json';
-$scope = $mode === 'storage'
-    ? 'actual native private storage and two database connections; synthetic transport only; no official Bazaraki import'
-    : 'actual synthetic Shopware DAL integration; no official IAP or Bazaraki import';
+$name = match ($mode) {
+    'storage' => 'storage-line-coverage.json',
+    'queue-reliability' => 'queue-line-coverage.json',
+    default => 'integration-line-coverage.json',
+};
+$scope = match ($mode) {
+    'storage' => 'actual native private storage and two database connections; synthetic transport only; no official Bazaraki import',
+    'queue-reliability' => 'actual three native DBAL sessions and atomic pointer/job recovery; in-process hits only, no child-worker coverage or official import',
+    default => 'actual synthetic Shopware DAL integration; no official IAP or Bazaraki import',
+};
 file_put_contents($directory.'/'.$name, json_encode(['status' => $failure === null ? 'passed' : 'failed', 'scope' => $scope, 'php' => PHP_VERSION, 'files' => $files], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT).PHP_EOL);
 if ($failure !== null) {
     fwrite(STDERR, get_class($failure).': '.$failure->getMessage().PHP_EOL);

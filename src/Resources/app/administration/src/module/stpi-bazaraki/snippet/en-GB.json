@@ -102,7 +102,11 @@
             "invalid_configuration": "Configuration contains invalid or missing values.",
             "missing_template_variable": "A template variable is missing from the product data.",
             "invalid_price": "The price must be a positive decimal value.",
-            "invalid_value_mapping": "Each value translation needs a unique source and a permitted target value."
+            "invalid_value_mapping": "Each value translation needs a unique source and a permitted target value.",
+            "job_configuration_changed": "Configuration changed during processing. Run local validation again for the current configuration.",
+            "job_cancelled": "The background job was cancelled.",
+            "job_failed": "Background processing failed. Review configuration and retry.",
+            "job_commit_in_progress": "Completion is already in progress; cancellation is no longer possible. Status tracking continues."
         },
         "titleTemplateLabel": "Title template for this feed",
         "descriptionTemplateLabel": "Description template for this feed",
@@ -282,6 +286,32 @@
                     "body": "Only enable public retrieval and scheduled operation after the official contract, merchant review and controlled test are confirmed. Feed delivery remains disabled here. Review worker operation and removal limits separately."
                 }
             }
+        },
+        "jobs": {
+            "title": "Background processing",
+            "kinds": {
+                "validate": "Local validation",
+                "generate": "XML generation"
+            },
+            "status": {
+                "queued": "Waiting",
+                "running": "Processing",
+                "complete": "Completed locally",
+                "failed": "Stopped with an error",
+                "cancelled": "Cancelled"
+            },
+            "queuedHelp": "Waiting for background processing. You can continue working. If this persists, ask a shop administrator to check the background worker.",
+            "runningHelp": "Products are being checked in the background. Counts show actual processed products; no completion time is estimated.",
+            "cancelPending": "Cancellation requested. Processing will stop at the next safe checkpoint.",
+            "processed": "Products checked",
+            "excluded": "Excluded",
+            "cancelledHelp": "The job was cancelled. No current validation or successful generation is confirmed.",
+            "completeHelp": "The local result is available. This does not confirm a Bazaraki import or publication.",
+            "staleHelp": "Configuration changed after this job was started. Run local validation again for the current configuration.",
+            "failedHelp": "Background processing could not finish. Review the configuration and retry. The last valid feed is retained.",
+            "refreshFailed": "The current job status could not be retrieved. No successful result is assumed. Refresh the status to resume tracking.",
+            "refresh": "Refresh processing status",
+            "cancel": "Cancel processing"
         }
     },
     "sw-privileges": {

@@ -91,6 +91,22 @@ services:
     StPiBazarakiIntegration\Feed\FeedBuilder:
         autowire: true
         autoconfigure: true
+    stpi_bazaraki.job_connection:
+        class: Doctrine\DBAL\Connection
+        factory:
+            - StPiBazarakiIntegration\Feed\FeedJobStore
+            - connection
+        arguments:
+            - '@Doctrine\DBAL\Connection'
+    StPiBazarakiIntegration\Feed\FeedJobStore:
+        arguments:
+            - '@stpi_bazaraki.job_connection'
+    StPiBazarakiIntegration\Feed\FeedJobs:
+        autowire: true
+        public: true
+    StPiBazarakiIntegration\Feed\FeedJobFailedSubscriber:
+        autowire: true
+        autoconfigure: true
     StPiBazarakiIntegration\Feed\GenerateFeedHandler:
         autowire: true
         autoconfigure: true

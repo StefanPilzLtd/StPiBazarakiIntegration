@@ -62,10 +62,14 @@ jobs:
         run: docker compose --env-file dev/.env -f dev/compose.yaml exec -T app custom/plugins/StPiBazarakiIntegration/dev/bin/shopware-cli --version > artifacts/shopware-cli-version.txt
       - run: make build
       - run: make test-integration-coverage
+      - name: Test durable jobs, two DBAL sessions and dedicated native failure transport
+        run: make test-queue
+      - name: Measure actual in-process queue recovery coverage
+        run: make test-queue-coverage
       - name: Test native private storage and database publication locks
         run: make test-storage-coverage
       - run: docker compose --env-file dev/.env -f dev/compose.yaml exec -T app /usr/local/bin/npm --prefix custom/plugins/StPiBazarakiIntegration ci
-      - name: Test main, locales, mapping, bulk actions, restricted editors and guided setup
+      - name: Test queued jobs with a real worker, main, locales, mapping, bulk actions, restricted editors and guided setup
         run: make test-e2e
       - run: make test-storefront
       - run: make validate
@@ -86,7 +90,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: integration-evidence, path: coverage-input/integration}
       - run: mkdir -p artifacts
-      - run: python3 scripts/check-coverage.py coverage-input/unit/coverage.xml --integration coverage-input/integration/integration-line-coverage.json --integration coverage-input/integration/storage-line-coverage.json > artifacts/business-coverage.json
+      - run: python3 scripts/check-coverage.py coverage-input/unit/coverage.xml --integration coverage-input/integration/integration-line-coverage.json --integration coverage-input/integration/storage-line-coverage.json --integration coverage-input/integration/queue-line-coverage.json > artifacts/business-coverage.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: coverage-evidence, path: artifacts/}

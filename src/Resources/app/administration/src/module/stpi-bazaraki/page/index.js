@@ -11,6 +11,14 @@ Shopware.Component.register('stpi-bazaraki-page', {
             validationFeedId: '',
             previewReviewedFeedId: '',
             generatedFeedId: '',
+            job: null,
+            jobLoading: false,
+            jobSubmitting: false,
+            jobPollError: false,
+            jobEpoch: 0,
+            jobDisposed: false,
+            jobPollTimer: null,
+            invalidatedJobIds: [],
             tab: 'overview',
             state: { feeds: [] },
             taxonomy: { categories: {}, districts: {} },
@@ -343,6 +351,19 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 this.acl.can('stpi_bazaraki.listings')
             );
         },
+        jobActive() {
+            return (
+                !!this.job && ['queued', 'running'].includes(this.job.status)
+            );
+        },
+        jobErrorMessage() {
+            const code = this.job?.error;
+            return typeof code === 'string' &&
+                /^[a-z_]{1,100}$/.test(code) &&
+                this.$te(`stpi-bazaraki.errors.${code}`)
+                ? this.t(`errors.${code}`)
+                : this.t('jobs.failedHelp');
+        },
         selectedFeed() {
             return this.feeds.find((x) => x.id === this.feedId);
         },
@@ -351,6 +372,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
         feedId: {
             flush: 'sync',
             handler() {
+                this.invalidateJobTracking();
                 this.closePreview();
                 this.products = [];
                 this.total = 0;
@@ -362,13 +384,273 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 this.generatedFeedId = '';
                 this.feedUrl = '';
                 this.newMapping();
+                this.resumeJob();
             },
         },
     },
     created() {
         this.load();
     },
+    beforeUnmount() {
+        this.jobDisposed = true;
+        this.invalidateJobTracking();
+    },
     methods: {
+        invalidateJobTracking(stale = false) {
+            if (
+                stale &&
+                this.job?.jobId &&
+                !this.invalidatedJobIds.includes(this.job.jobId)
+            )
+                this.invalidatedJobIds.push(this.job.jobId);
+            ++this.jobEpoch;
+            if (this.jobPollTimer !== null)
+                window.clearTimeout(this.jobPollTimer);
+            this.jobPollTimer = null;
+            this.job = null;
+            this.jobLoading = false;
+            this.jobSubmitting = false;
+            this.jobPollError = false;
+        },
+        validJob(job, feedId) {
+            return (
+                job &&
+                typeof job.jobId === 'string' &&
+                job.jobId.length > 0 &&
+                job.jobId.length <= 64 &&
+                job.feedId === feedId &&
+                ['validate', 'generate'].includes(job.kind) &&
+                [
+                    'queued',
+                    'running',
+                    'complete',
+                    'failed',
+                    'cancelled',
+                ].includes(job.status)
+            );
+        },
+        applyJob(job, feedId, epoch, activeOnly = false) {
+            if (
+                epoch !== this.jobEpoch ||
+                feedId !== this.feedId ||
+                !this.validJob(job, feedId)
+            )
+                return false;
+            if (activeOnly && !['queued', 'running'].includes(job.status))
+                return false;
+            const keys = ['processed', 'valid', 'invalid', 'excluded'];
+            const progress = keys.every(
+                (key) =>
+                    Number.isSafeInteger(job.progress?.[key]) &&
+                    job.progress[key] >= 0
+            )
+                ? Object.fromEntries(
+                      keys.map((key) => [key, job.progress[key]])
+                  )
+                : null;
+            this.job = { ...job, progress };
+            this.jobPollError = false;
+            if (
+                job.status === 'complete' &&
+                job.result &&
+                !this.invalidatedJobIds.includes(job.jobId)
+            ) {
+                this.report = job.result;
+                if (
+                    job.kind === 'validate' &&
+                    Number.isSafeInteger(job.result.selected) &&
+                    Number.isSafeInteger(job.result.valid) &&
+                    Number.isSafeInteger(job.result.invalid)
+                )
+                    this.validationFeedId = feedId;
+                if (
+                    job.kind === 'generate' &&
+                    typeof job.result.sha256 === 'string' &&
+                    /^[a-f0-9]{64}$/.test(job.result.sha256)
+                )
+                    this.generatedFeedId = feedId;
+            }
+            return true;
+        },
+        scheduleJobPoll(epoch) {
+            if (
+                this.jobDisposed ||
+                epoch !== this.jobEpoch ||
+                !this.jobActive ||
+                this.jobPollError
+            )
+                return;
+            if (this.jobPollTimer !== null)
+                window.clearTimeout(this.jobPollTimer);
+            this.jobPollTimer = window.setTimeout(() => {
+                this.jobPollTimer = null;
+                this.refreshJob(true);
+            }, 2000);
+        },
+        async resumeJob() {
+            if (
+                this.jobDisposed ||
+                !this.feedId ||
+                !this.acl.can('stpi_bazaraki.generate')
+            )
+                return;
+            const feedId = this.feedId;
+            const epoch = this.jobEpoch;
+            this.jobLoading = true;
+            try {
+                const response = await this.api(`feed/${feedId}/job`);
+                if (epoch !== this.jobEpoch || feedId !== this.feedId) return;
+                const job = Object.hasOwn(response, 'job')
+                    ? response.job
+                    : response;
+                if (
+                    job === null ||
+                    (this.validJob(job, feedId) &&
+                        !['queued', 'running'].includes(job.status))
+                ) {
+                    this.job = null;
+                    this.jobPollError = false;
+                } else if (this.applyJob(job, feedId, epoch, true)) {
+                    this.scheduleJobPoll(epoch);
+                } else throw new Error('Invalid job response');
+            } catch {
+                if (epoch === this.jobEpoch && feedId === this.feedId)
+                    this.jobPollError = true;
+            } finally {
+                if (epoch === this.jobEpoch && feedId === this.feedId)
+                    this.jobLoading = false;
+            }
+        },
+        async refreshJob(automatic = false) {
+            if (
+                this.jobDisposed ||
+                !this.acl.can('stpi_bazaraki.generate') ||
+                this.jobLoading
+            )
+                return;
+            if (!this.job) {
+                await this.resumeJob();
+                return;
+            }
+            const feedId = this.feedId;
+            const jobId = this.job.jobId;
+            const kind = this.job.kind;
+            const epoch = this.jobEpoch;
+            if (this.jobPollTimer !== null)
+                window.clearTimeout(this.jobPollTimer);
+            this.jobPollTimer = null;
+            this.jobLoading = true;
+            try {
+                const job = await this.api(`feed/${feedId}/job/${jobId}`);
+                if (
+                    epoch !== this.jobEpoch ||
+                    feedId !== this.feedId ||
+                    this.job?.jobId !== jobId
+                )
+                    return;
+                if (
+                    !this.validJob(job, feedId) ||
+                    job.jobId !== jobId ||
+                    job.kind !== kind
+                )
+                    throw new Error('Invalid job response');
+                this.applyJob(job, feedId, epoch);
+            } catch (error) {
+                if (epoch === this.jobEpoch && feedId === this.feedId) {
+                    this.jobPollError = true;
+                    if (!automatic) this.error(error);
+                }
+            } finally {
+                if (epoch === this.jobEpoch && feedId === this.feedId) {
+                    this.jobLoading = false;
+                    this.scheduleJobPoll(epoch);
+                }
+            }
+        },
+        async startJob(kind) {
+            if (
+                this.jobDisposed ||
+                !this.feedId ||
+                this.jobActive ||
+                this.jobSubmitting ||
+                !this.acl.can('stpi_bazaraki.generate')
+            )
+                return;
+            const feedId = this.feedId;
+            this.invalidateJobTracking();
+            const epoch = this.jobEpoch;
+            this.report = null;
+            this.validationFeedId = '';
+            this.generatedFeedId = '';
+            this.jobSubmitting = true;
+            try {
+                const job = await this.api(
+                    `feed/${feedId}/${kind}`,
+                    {},
+                    'post'
+                );
+                if (epoch !== this.jobEpoch || feedId !== this.feedId) return;
+                if (
+                    job.kind !== kind ||
+                    !this.applyJob(job, feedId, epoch, true)
+                )
+                    throw new Error('Invalid job response');
+                this.scheduleJobPoll(epoch);
+            } catch (error) {
+                if (epoch === this.jobEpoch && feedId === this.feedId)
+                    this.error(error);
+            } finally {
+                if (epoch === this.jobEpoch && feedId === this.feedId)
+                    this.jobSubmitting = false;
+            }
+        },
+        async cancelJob() {
+            if (
+                this.jobDisposed ||
+                !this.jobActive ||
+                this.jobLoading ||
+                this.job.cancelRequested ||
+                !this.acl.can('stpi_bazaraki.generate')
+            )
+                return;
+            const feedId = this.feedId;
+            const jobId = this.job.jobId;
+            const kind = this.job.kind;
+            const epoch = this.jobEpoch;
+            this.jobLoading = true;
+            try {
+                const job = await this.api(
+                    `feed/${feedId}/job/${jobId}/cancel`,
+                    {},
+                    'post'
+                );
+                if (
+                    epoch !== this.jobEpoch ||
+                    feedId !== this.feedId ||
+                    this.job?.jobId !== jobId
+                )
+                    return;
+                if (
+                    !this.validJob(job, feedId) ||
+                    job.jobId !== jobId ||
+                    job.kind !== kind
+                )
+                    throw new Error('Invalid job response');
+                this.applyJob(job, feedId, epoch);
+            } catch (error) {
+                if (epoch === this.jobEpoch && feedId === this.feedId) {
+                    const code = error?.response?.data?.errors?.[0]?.code;
+                    this.jobPollError =
+                        code !== 'STPI_BAZARAKI.job_commit_in_progress';
+                    this.error(error);
+                }
+            } finally {
+                if (epoch === this.jobEpoch && feedId === this.feedId) {
+                    this.jobLoading = false;
+                    this.scheduleJobPoll(epoch);
+                }
+            }
+        },
         defaultFeed() {
             return {
                 name: '',
@@ -475,6 +757,8 @@ Shopware.Component.register('stpi-bazaraki-page', {
             }
         },
         async load() {
+            this.invalidateJobTracking();
+            const initialFeedId = this.feedId;
             this.validationFeedId = '';
             this.generatedFeedId = '';
             this.previewReviewedFeedId = '';
@@ -497,9 +781,13 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 if (this.acl.can('stpi_bazaraki.plans'))
                     this.plans = await this.api('plans');
             });
+            if (this.feedId === initialFeedId) this.resumeJob();
         },
         async save(resource, data) {
             if (resource === 'override' && !this.canSaveListing) return;
+            this.invalidateJobTracking(true);
+            this.validationFeedId = '';
+            this.generatedFeedId = '';
             const saved = await this.work(async () => {
                 const payload = this.clone(data);
                 if (resource === 'mapping') {
@@ -757,7 +1045,9 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 this.bulkProductIds.length > 100
             )
                 return;
+            this.invalidateJobTracking(true);
             this.validationFeedId = '';
+            this.generatedFeedId = '';
             this.previewReviewedFeedId = '';
             await this.work(async () => {
                 const result = await this.api(
@@ -772,6 +1062,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 this.bulkProductIds = [];
             });
             await this.loadProducts();
+            this.resumeJob();
         },
         async loadProducts() {
             if (!this.feedId) return;
@@ -784,32 +1075,11 @@ Shopware.Component.register('stpi-bazaraki-page', {
             });
         },
         async validate() {
-            if (!this.feedId) return;
-            this.validationFeedId = '';
-            await this.work(async () => {
-                const feedId = this.feedId;
-                this.report = await this.api(
-                    `feed/${feedId}/validate`,
-                    {},
-                    'post'
-                );
-                if (this.feedId === feedId) this.validationFeedId = feedId;
-            });
+            await this.startJob('validate');
         },
         async generate() {
-            if (!this.feedId) return;
-            this.generatedFeedId = '';
-            this.validationFeedId = '';
-            await this.work(async () => {
-                const feedId = this.feedId;
-                this.report = await this.api(
-                    `feed/${feedId}/generate`,
-                    {},
-                    'post'
-                );
-                if (this.feedId === feedId && this.report?.sha256)
-                    this.generatedFeedId = feedId;
-            });
+            if (!this.state.contractComplete) return;
+            await this.startJob('generate');
         },
         async token() {
             if (!this.feedId) return;

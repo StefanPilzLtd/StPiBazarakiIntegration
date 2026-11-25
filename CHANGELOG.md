@@ -9,3 +9,4 @@ Initial independent native integration implementation. No public release or Stor
 - Safe CSV streaming, bounded image temporary files and defensive uninstall dependency checks.
 - Reproducible CLI 0.21.0 validation, YAML service/routes and generated DE/EN/EL Store resources for local evaluation.
 - Native 500-product export batches with binary UUID cursors, bounded ID selection and ID-only detail hydration; avoids repeated exact counts and growing offsets.
+- Native Messenger background validation/generation, durable progress and cancellation, fenced recovery and atomic feed/job completion; responsive Administration with safe queued/resume behavior.

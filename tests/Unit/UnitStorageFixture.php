@@ -19,6 +19,10 @@ final class UnitStorageFixture
     public bool $active = false;
     public bool $pluginRowAvailable = true;
     public ?\Throwable $lockFailure = null;
+    /** Test-only hook immediately before the modeled pointer statement. */
+    public ?\Closure $beforePointerWrite = null;
+    /** Optional modeled job-row SQL on the same physical publication connection. */
+    public ?\Closure $statementFallback = null;
 
     public function __construct(string $directory, public Connection $connection)
     {
@@ -26,6 +30,7 @@ final class UnitStorageFixture
         $this->connection->method('isTransactionActive')->willReturnCallback(fn (): bool => $this->active);
         $this->connection->method('transactional')->willReturnCallback(function (callable $run): mixed {
             $previous = $this->pointers;
+            $previousActive = $this->active;
             $this->active = true;
             try {
                 return $run($this->connection);
@@ -33,7 +38,7 @@ final class UnitStorageFixture
                 $this->pointers = $previous;
                 throw $error;
             } finally {
-                $this->active = false;
+                $this->active = $previousActive;
             }
         });
         $this->connection->method('fetchOne')->willReturnCallback(function (string $sql, array $params = []): mixed {
@@ -46,6 +51,12 @@ final class UnitStorageFixture
             return $this->pointers[bin2hex($params['id'])] ?? false;
         });
         $this->connection->method('executeStatement')->willReturnCallback(function (string $sql, array $params): int {
+            if (!str_contains($sql, 'stpi_bz_feed_artifact') && $this->statementFallback !== null) {
+                return ($this->statementFallback)($sql, $params);
+            }
+            if ($this->beforePointerWrite !== null) {
+                ($this->beforePointerWrite)();
+            }
             $this->pointers[bin2hex($params['id'])] = $params['path'];
             return 1;
         });
