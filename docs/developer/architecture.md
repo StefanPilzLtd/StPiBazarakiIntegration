@@ -19,7 +19,7 @@ flowchart TD
     G --> E[Entitlement checks at execution]
     E --> X[Streaming XMLWriter]
     X --> L[Removal / duplicate guard]
-    L --> A[Immutable file then atomic current manifest]
+    L --> A[Private immutable objects then transactional pointer]
 ```
 
 Public generation is currently blocked by the deliberately incomplete `FeedContract::bundled()`. Do not bypass it with guessed fields. Synthetic transport fixtures exist only under tests. A complete official operator-supplied sample, required limits, XML validator result and nonpublic import must precede a transport implementation/release.
@@ -36,7 +36,7 @@ When a previously configured paid action loses entitlement, hold its last valid 
 
 ## Tasks and operations
 
-Scheduled task `stpi_bazaraki.generate_feeds` dispatches `GenerateFeedMessage` for enabled configurations. Handlers recheck activation and entitlements; file locks serialize per feed. Shopware Messenger provides retry/failure transport. Permanent configuration errors must be diagnosed before retrying; no global consumer settings are overwritten. CLI `stpi:bazaraki:feed UUID` is dry-run by default; `--publish` requires the same gates.
+Scheduled task `stpi_bazaraki.generate_feeds` dispatches `GenerateFeedMessage` for enabled configurations. Handlers recheck activation and entitlements; database row locks serialize publication and configuration changes across feeds. Shopware Messenger provides retry/failure transport. Permanent configuration errors must be diagnosed before retrying; no global consumer settings are overwritten. CLI `stpi:bazaraki:feed UUID` is dry-run by default; `--publish` requires the same gates.
 
 Dedicated authenticated API prefix `/api/_action/stpi-bazaraki/`. Inspect controller Route attributes for ACL and verbs. Public read route is `/stpi-bazaraki/feed/{uuid}/{one-time-key}.xml`; it reads only an existing artifact, requires HTTPS and never generates data. Reverse proxy configuration must avoid key logging.
 
@@ -44,6 +44,6 @@ Dedicated authenticated API prefix `/api/_action/stpi-bazaraki/`. Inspect contro
 
 Use the isolated `dev` environment only. The integration smoke script refuses any DB name except `bazaraki` and requires an explicit test flag. Unit fixtures simulate entitlement answers and a synthetic XML envelope; they never establish official licences or import behavior. Package script excludes tests/dev/docs/secrets and generates a SHA-256 checksum. Reinstall the exact generated archive in a fresh database and repeat the smoke/browser/lifecycle checks before claiming archive compatibility. Broader 6.6/6.7/PHP/MySQL compatibility requires actual evidence.
 
-Publication uses a global filesystem lock in addition to per-feed locks. This serializes cross-feed duplicate checks and manifest switches, preventing two feeds from publishing the same item concurrently. It assumes a shared private filesystem across workers; multi-node deployment must provide shared locking/storage or an equivalent distributed lock before release.
+Publication holds the plugin database row with `FOR UPDATE NOWAIT` for the entire build transaction, shared with configuration writes. Immutable XML and JSON objects use `shopware.filesystem.private`; the seventh internal table `stpi_bz_feed_artifact` atomically switches the manifest pointer on commit. Independent connections cannot publish competing feeds concurrently. Failed writes leave the previous pointer intact. Workers must share the same database and private filesystem adapter. GET requests verify the size and SHA-256 into a bounded temporary snapshot before serving bytes; HEAD/304 check metadata without generating a feed. Scheduled garbage collection preserves current/previous versions, retains other objects for 24 hours, and conservatively keeps a whole feed when its current manifest is unreadable. No local path from a filesystem adapter is required.
 
 Native sales-channel lookups can omit deleted or invisible explicit selections. The catalogue preserves diagnostic placeholders for these IDs instead of silently losing them. Sold/unavailable/excluded states are deliberate local exclusions; other invalid rows hold publication. Empty/mass removal safeguards still apply. The first retained account/feed/location defines Basic scope; every operation checks additional scopes against current native entitlements.

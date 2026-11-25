@@ -2,7 +2,8 @@ COMPOSE = docker compose --env-file dev/.env -f dev/compose.yaml
 APP = $(COMPOSE) exec -T app
 PLUGIN = custom/plugins/StPiBazarakiIntegration
 TOOLS = $(PLUGIN)/dev/tools/vendor/bin
-.PHONY: setup start stop workers install build lint test test-unit test-integration test-integration-coverage test-e2e test-storefront test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
+SHOPWARE_CLI = $(PLUGIN)/dev/bin/shopware-cli
+.PHONY: setup start stop workers install build lint test test-unit test-integration test-integration-coverage test-storage-coverage test-storage test-e2e test-editors-acl test-onboarding test-storefront test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
 setup:
 	sh scripts/setup.sh
 start:
@@ -14,6 +15,7 @@ workers:
 install:
 	$(APP) /usr/local/bin/php bin/console plugin:refresh
 	$(APP) /usr/local/bin/php bin/console plugin:install --activate StPiBazarakiIntegration
+	$(APP) /usr/local/bin/php bin/console database:migrate --all StPiBazarakiIntegration
 build:
 	$(APP) /bin/sh $(PLUGIN)/scripts/build-admin.sh
 	$(APP) /usr/local/bin/php bin/console assets:install
@@ -22,18 +24,30 @@ lint:
 	$(APP) /usr/local/bin/php $(TOOLS)/phpstan analyse -c $(PLUGIN)/phpstan.neon --memory-limit=512M
 	$(APP) /usr/local/bin/npm --prefix $(PLUGIN) run lint
 	python3 scripts/check-snippets.py
-test: test-unit test-integration test-e2e test-storefront
+test: test-unit test-storage test-e2e test-storefront
 test-unit:
 	$(APP) /usr/local/bin/php $(TOOLS)/phpunit -c $(PLUGIN)/phpunit.xml
 test-integration:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php -d variables_order=EGPCS $(PLUGIN)/tests/Integration/smoke.php
 test-integration-coverage:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php
+test-storage-coverage:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php storage
+test-storage: test-integration
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/storage.php
 test-e2e: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	$(COMPOSE) --profile browser run --rm browser
 	$(COMPOSE) --profile browser run --rm browser tests/e2e/extended.cjs
 	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/mapping-bulk.cjs
+	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/editors-acl.cjs
+	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/onboarding.cjs
+test-editors-acl: test-integration
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
+	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/editors-acl.cjs
+test-onboarding: test-integration
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
+	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/onboarding.cjs
 test-storefront: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	@set -eu; \
@@ -51,7 +65,7 @@ test-live:
 	python3 scripts/live-prerequisites.py
 validate:
 	$(APP) /usr/local/bin/composer validate --no-check-publish $(PLUGIN)/composer.json
-	$(APP) /usr/local/bin/shopware-cli extension validate $(PLUGIN) --full --store-compliance
+	$(COMPOSE) exec -T -e SHOPWARE_CLI_STORE_COMPLIANCE=1 app $(SHOPWARE_CLI) extension validate $(PLUGIN)
 screenshots: test-e2e
 package:
 	python3 scripts/package.py

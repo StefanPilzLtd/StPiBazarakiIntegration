@@ -32,6 +32,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: python3 scripts/check-snippets.py
+      - run: python3 -m unittest discover -s tests/Tools -p 'test_*.py'
       - run: composer audit --working-dir=dev/tools --locked --format=json > artifacts/dependency-audit.json
       - run: npm audit --json > artifacts/npm-audit.json
       - name: Install pinned Gitleaks
@@ -54,11 +55,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: '24'}
+      - name: Prepare pinned native CLI 0.21.0 and private development environment
+        run: sh scripts/setup.sh --prepare-only
       - run: make setup
+      - name: Record the CLI used by the application container
+        run: docker compose --env-file dev/.env -f dev/compose.yaml exec -T app custom/plugins/StPiBazarakiIntegration/dev/bin/shopware-cli --version > artifacts/shopware-cli-version.txt
       - run: make build
       - run: make test-integration-coverage
+      - name: Test native private storage and database publication locks
+        run: make test-storage-coverage
       - run: docker compose --env-file dev/.env -f dev/compose.yaml exec -T app /usr/local/bin/npm --prefix custom/plugins/StPiBazarakiIntegration ci
-      - run: make test-e2e
+      - name: Test main, locales, mapping, bulk actions, restricted editors and guided setup
+        run: make test-e2e
       - run: make test-storefront
       - run: make validate
       - run: make package
@@ -78,7 +86,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: integration-evidence, path: coverage-input/integration}
       - run: mkdir -p artifacts
-      - run: python3 scripts/check-coverage.py coverage-input/unit/coverage.xml --integration coverage-input/integration/integration-line-coverage.json > artifacts/business-coverage.json
+      - run: python3 scripts/check-coverage.py coverage-input/unit/coverage.xml --integration coverage-input/integration/integration-line-coverage.json --integration coverage-input/integration/storage-line-coverage.json > artifacts/business-coverage.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: coverage-evidence, path: artifacts/}

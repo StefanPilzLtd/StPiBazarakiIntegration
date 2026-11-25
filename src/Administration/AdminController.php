@@ -136,18 +136,15 @@ final class AdminController extends AbstractController
         $feed = $this->config->feed($id, $context);
         $selectedIds = $feed->getProductStreamId() === null ? $this->config->selectedProductIds($id) : null;
         return new StreamedResponse(function () use ($feed, $context, $selectedIds): void {
-            $out = fopen('php://output', 'w');
-            if ($out === false) {
-                return;
-            }fputcsv($out, ['product_number','local_state','errors'], ',', '"', '');
+            echo "product_number,local_state,errors\r\n";
             for ($page = 1;;++$page) {
                 $batch = $this->products->page($feed, $context, $page, 100, '', $selectedIds);
                 foreach ($batch['items'] as $item) {
-                    fputcsv($out, array_map(SafeCsv::cell(...), [$item['productNumber'],$item['localState'],implode(';', $item['errors'])]), ',', '"', '');
+                    echo SafeCsv::line([$item['productNumber'],$item['localState'],implode(';', $item['errors'])]);
                 }if ($page * 100 >= $batch['total']) {
                     break;
                 }
-            }fclose($out);
+            }
         }, 200, ['Content-Type' => 'text/csv; charset=UTF-8','Content-Disposition' => 'attachment; filename="bazaraki-local-report.csv"','Cache-Control' => 'no-store','X-Content-Type-Options' => 'nosniff']);
     }
 

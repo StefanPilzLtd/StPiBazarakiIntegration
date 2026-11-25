@@ -33,48 +33,57 @@ final readonly class MediaOptimizationService
         if (($media->getFileSize() ?? 0) > 20971520) {
             throw new IntegrationException('invalid_image');
         }
-        // Read only Shopware's configured public filesystem. Never fetch caller-supplied URLs.
-        $stream = $this->filesystem->readStream($media->getPath());
-        $source = tempnam(sys_get_temp_dir(), 'stpi-bz-src-');
-        $target = tempnam(sys_get_temp_dir(), 'stpi-bz-dst-');
-        if ($source === false || $target === false) {
-            if (is_resource($stream)) {
-                fclose($stream);
-            }if ($source !== false) {
-                unlink($source);
-            }throw new IntegrationException('image_write_failed', 500);
-        }
+        // Native Core media code uses the system temporary directory; tmpfile adds handle-owned cleanup.
+        // Persistent output still goes exclusively through Shopware's FileSaver/public Flysystem.
+        $sourceTemp = null;
+        $targetTemp = null;
+        $stream = null;
         $newId = null;
         try {
-            $out = fopen($source, 'wb');
-            if ($out === false) {
+            $sourceTemp = tmpfile();
+            $targetTemp = tmpfile();
+            if ($sourceTemp === false || $targetTemp === false) {
                 throw new IntegrationException('image_write_failed', 500);
             }
-            try {
-                $copied = stream_copy_to_stream($stream, $out, 20971521);
-            } finally {
-                fclose($out);
-                fclose($stream);
+            $sourcePath = stream_get_meta_data($sourceTemp)['uri'] ?? null;
+            $targetPath = stream_get_meta_data($targetTemp)['uri'] ?? null;
+            $temporaryDirectory = realpath(sys_get_temp_dir());
+            if (!is_string($sourcePath) || !is_string($targetPath) || $temporaryDirectory === false || realpath(dirname($sourcePath)) !== $temporaryDirectory || realpath(dirname($targetPath)) !== $temporaryDirectory) {
+                throw new IntegrationException('image_write_failed', 500);
             }
-            if ($copied === false || $copied > 20971520) {
+            // Read only Shopware's configured public filesystem; never accept a caller-supplied path or URL.
+            $stream = $this->filesystem->readStream($media->getPath());
+            if (!is_resource($stream)) {
                 throw new IntegrationException('invalid_image');
             }
-            $this->optimizer->optimize($source, $target);
-            $size = filesize($target);
-            if ($size === false) {
+            $copied = stream_copy_to_stream($stream, $sourceTemp, 20971521);
+            if ($copied === false || $copied === 0 || $copied > 20971520) {
+                throw new IntegrationException('invalid_image');
+            }
+            if (!fflush($sourceTemp)) {
+                throw new IntegrationException('image_write_failed', 500);
+            }
+            $this->optimizer->optimize($sourcePath, $targetPath);
+            clearstatcache(true, $targetPath);
+            $size = filesize($targetPath);
+            if ($size === false || $size === 0) {
                 throw new IntegrationException('image_write_failed', 500);
             }
             $newId = Uuid::randomHex();
             $this->media->create([['id' => $newId,'private' => false,'alt' => 'Bazaraki listing image derivative']], $context);
-            $this->saver->persistFileToMedia(new MediaFile($target, 'image/jpeg', 'jpg', $size), 'stpi-bazaraki-'.$mediaId.'-'.substr($newId, 0, 8), $newId, $context);
+            $this->saver->persistFileToMedia(new MediaFile($targetPath, 'image/jpeg', 'jpg', $size), 'stpi-bazaraki-'.$mediaId.'-'.substr($newId, 0, 8), $newId, $context);
             return ['mediaId' => $newId,'bytes' => $size,'source' => 'local_shopware_media'];
         } catch (\Throwable $e) {
             if ($newId !== null) {
                 $this->media->delete([['id' => $newId]], $context);
             }throw $e;
         } finally {
-            unlink($source);
-            unlink($target);
+            // Close every successfully allocated resource, including partial allocation/read failures.
+            foreach ([$sourceTemp, $targetTemp, $stream] as $resource) {
+                if (is_resource($resource)) {
+                    fclose($resource);
+                }
+            }
         }
     }
 }

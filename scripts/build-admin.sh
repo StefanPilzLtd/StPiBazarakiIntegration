@@ -1,7 +1,35 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 shopware-cli extension build .
+case "${1:-}" in
+ '') check_only=0 ;;
+ --check-toolchain) check_only=1 ;;
+ *) echo 'Usage: scripts/build-admin.sh [--check-toolchain]' >&2; exit 2 ;;
+esac
+if [ "$#" -gt 1 ]; then
+ echo 'Usage: scripts/build-admin.sh [--check-toolchain]' >&2
+ exit 2
+fi
+if [ -n "${SHOPWARE_CLI_BIN:-}" ]; then
+ cli=$SHOPWARE_CLI_BIN
+elif [ -x dev/bin/shopware-cli ]; then
+ cli=$(pwd)/dev/bin/shopware-cli
+else
+ cli=shopware-cli
+fi
+if ! cli_path=$(command -v "$cli"); then
+ echo 'Shopware CLI missing. Run scripts/setup.sh --prepare-only or set SHOPWARE_CLI_BIN.' >&2
+ exit 1
+fi
+cli_version=$("$cli_path" --version)
+"${PHP_BIN:-php}" -r '
+if (!preg_match("/shopware-cli version ([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?)/", $argv[1], $match) || version_compare($match[1], "0.21.0", "<")) {
+ fwrite(STDERR, "Shopware CLI >=0.21.0 is required for the configured PHP 8.4 validation.\n");
+ exit(1);
+}
+' "$cli_version"
+if [ "$check_only" -eq 1 ]; then exit 0; fi
+SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 "$cli_path" extension build .
 # The CLI also emits Core Storefront metadata into a standalone extension tree.
 # It is not part of this plugin; remove only the two recognized generated files.
 "${PHP_BIN:-php}" -r '

@@ -1,6 +1,6 @@
 {
   "name": "Bazaraki Listing Manager",
-  "shortDescription": "Prepare and locally validate Bazaraki product listings in Shopware. Development build; public XML import has not been approved.",
+  "shortDescription": "Prepare Bazaraki listings in Shopware with category mapping, product selection and local validation. Evaluation build; official public XML import approval remains pending.",
   "highlights": [
     "Native Shopware management and product-detail tab",
     "Traceable category and required-attribute validation",
@@ -18,5 +18,7 @@
   "status": "unpublished_draft",
   "externalCosts": "Bazaraki charges require operator confirmation",
   "certified": false,
-  "productionApproved": false
+  "productionApproved": false,
+  "metaTitle": "Bazaraki listings for Shopware",
+  "metaDescription": "Prepare Bazaraki listings in Shopware with category mapping, product selection and local validation. Evaluation build; official public XML import approval remains pending."
 }

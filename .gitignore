@@ -11,3 +11,7 @@
 /dev/tools/.php-cs-fixer.cache
 /test-results/
 /playwright-report/
+/dev/bin/
+
+__pycache__/
+*.py[cod]

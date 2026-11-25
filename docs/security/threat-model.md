@@ -27,7 +27,7 @@ Boundaries: browser to Shopware API, administrator privileges to protected DAL s
 | Private image leak / decompression bomb | Private media rejected, 20 MiB and 20 MP guards; copied local derivative, original never modified | GD unit tests; manual visible-content review remains necessary |
 | XSS | Vue text interpolation; no v-html; text templates never evaluate code | Browser tests and code review |
 | SQL injection | DAL and bound DBAL parameters; fixed table allowlists | No user SQL identifiers |
-| Mass deletion / partial writes | Never replace with empty, duplicate, failed or excessive-removal snapshot; exclusive build lock and atomic manifest | Failure-preservation and lock tests; real import semantics still missing |
+| Mass deletion / partial writes | Never replace with empty, duplicate, failed or excessive-removal snapshot; shared database row lock, immutable private objects and transactional pointer | Unit failure-preservation/lock tests and native two-connection checks; real import semantics still missing |
 | CSV formula injection | Prefix dangerous leading formula markers including whitespace | Parameterized tests |
 | Shop impact | No storefront JS/CSS, no checkout listeners or outgoing storefront requests | Storefront regression verification required |
 

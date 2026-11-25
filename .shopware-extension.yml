@@ -1,0 +1,120 @@
+{
+  "compatibility_date": "2026-11-25",
+  "validation": {
+    "php_version": "8.4",
+    "store_compliance": true
+  },
+  "store": {
+    "availabilities": [
+      "German",
+      "International"
+    ],
+    "default_locale": "de_DE",
+    "localizations": [
+      "de_DE",
+      "en_GB",
+      "el_GR"
+    ],
+    "type": "extension",
+    "icon": "src/Resources/config/plugin.png",
+    "automatic_bugfix_version_compatibility": false,
+    "meta_title": {
+      "de": "Bazaraki-Anzeigen in Shopware vorbereiten",
+      "en": "Bazaraki listings for Shopware"
+    },
+    "meta_description": {
+      "de": "Bereiten Sie Bazaraki-Anzeigen direkt in Shopware vor: Kategorien, Attribute, Produktauswahl und lokale Prüfungen. Evaluierungsfassung; die öffentliche XML-Freigabe steht aus.",
+      "en": "Prepare Bazaraki listings in Shopware with category mapping, product selection and local validation. Evaluation build; official public XML import approval remains pending."
+    },
+    "description": {
+      "de": "file:src/Resources/store/description.de.html",
+      "en": "file:src/Resources/store/description.en.html"
+    },
+    "installation_manual": {
+      "de": "file:src/Resources/store/configuration.de.html",
+      "en": "file:src/Resources/store/configuration.en.html"
+    },
+    "tags": {
+      "de": [
+        "Bazaraki",
+        "XML Feed",
+        "Shopware Zypern",
+        "Anzeigenverwaltung",
+        "Produktdaten"
+      ],
+      "en": [
+        "Bazaraki",
+        "XML feed",
+        "Shopware Cyprus",
+        "Listing manager",
+        "Product data"
+      ]
+    },
+    "videos": {
+      "de": [],
+      "en": []
+    },
+    "highlights": {
+      "de": [
+        "Native Shopware-Verwaltung und Produktdetail",
+        "Nachvollziehbare Kategorie- und Pflichtattributprüfung",
+        "Bestands- und Variantenprüfung ohne Shopänderungen",
+        "Geschützte Konfiguration und Feed-Schlüssel",
+        "Kostenlose Basic-Prüfungen, offizielle Shopware-IAP-Architektur"
+      ],
+      "en": [
+        "Native Shopware management and product-detail tab",
+        "Traceable category and required-attribute validation",
+        "Stock and variant checks without shop-price changes",
+        "Protected configuration and feed-key rotation",
+        "Free Basic validation and official Shopware IAP architecture"
+      ]
+    },
+    "features": {
+      "de": [
+        "Native Shopware-Verwaltung und Produktdetail",
+        "Nachvollziehbare Kategorie- und Pflichtattributprüfung",
+        "Bestands- und Variantenprüfung ohne Shopänderungen",
+        "Geschützte Konfiguration und Feed-Schlüssel",
+        "Kostenlose Basic-Prüfungen, offizielle Shopware-IAP-Architektur"
+      ],
+      "en": [
+        "Native Shopware management and product-detail tab",
+        "Traceable category and required-attribute validation",
+        "Stock and variant checks without shop-price changes",
+        "Protected configuration and feed-key rotation",
+        "Free Basic validation and official Shopware IAP architecture"
+      ]
+    },
+    "faq": {
+      "de": [
+        {
+          "question": "Ist diese Fassung produktiv freigegeben?",
+          "answer": "Nein. Betreiberfreigaben und offizielle Import-/IAP-Tests stehen aus."
+        }
+      ],
+      "en": [
+        {
+          "question": "Is this build approved for production?",
+          "answer": "No. Operator permissions and official import/IAP tests remain pending."
+        }
+      ]
+    },
+    "image_directory": "src/Resources/store/images"
+  },
+  "build": {
+    "zip": {
+      "composer": {
+        "enabled": false
+      },
+      "assets": {
+        "enabled": true,
+        "enable_asset_caching": true,
+        "enable_es_build_for_admin": false,
+        "enable_es_build_for_storefront": false,
+        "disable_sass": false,
+        "npm_strict": false
+      }
+    }
+  }
+}

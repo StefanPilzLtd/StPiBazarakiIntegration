@@ -1,6 +1,6 @@
 {
   "name": "Διαχείριση αγγελιών Bazaraki",
-  "shortDescription": "Προετοιμασία και τοπικός έλεγχος αγγελιών προϊόντων Bazaraki στο Shopware. Έκδοση ανάπτυξης χωρίς έγκριση δημόσιας εισαγωγής XML.",
+  "shortDescription": "Προετοιμάστε αγγελίες Bazaraki στο Shopware με κατηγορίες, χαρακτηριστικά, επιλογή προϊόντων και τοπικό έλεγχο. Έκδοση αξιολόγησης· εκκρεμεί η επίσημη έγκριση δημόσιας εισαγωγής XML.",
   "highlights": [
     "Εγγενής διαχείριση Shopware και καρτέλα προϊόντος",
     "Σαφής έλεγχος κατηγορίας και υποχρεωτικών χαρακτηριστικών",
@@ -18,5 +18,7 @@
   "status": "unpublished_draft",
   "externalCosts": "Bazaraki charges require operator confirmation",
   "certified": false,
-  "productionApproved": false
+  "productionApproved": false,
+  "metaTitle": "Αγγελίες Bazaraki στο Shopware",
+  "metaDescription": "Προετοιμάστε αγγελίες Bazaraki στο Shopware με κατηγορίες, χαρακτηριστικά, επιλογή προϊόντων και τοπικό έλεγχο. Έκδοση αξιολόγησης· εκκρεμεί η επίσημη έγκριση δημόσιας εισαγωγής XML."
 }

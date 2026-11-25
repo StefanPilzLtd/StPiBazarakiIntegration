@@ -11,7 +11,7 @@ use StPiBazarakiIntegration\Core\IntegrationException;
 
 final readonly class FeedBuilder
 {
-    public function __construct(private ConfigurationService $config, private ProductCatalog $catalog, private AtomicFeedStore $store, private StreamingXmlWriter $writer, private RemovalGuard $removals)
+    public function __construct(private ConfigurationService $config, private ProductCatalog $catalog, private AtomicFeedStore $store, private StreamingXmlWriter $writer, private RemovalGuard $removals, private FeedContract $contract)
     {
     }
     /**
@@ -67,7 +67,7 @@ final readonly class FeedBuilder
                 $this->config->recordBuild($id, 'dry_run', $report, $context);
                 return $report;
             }
-            $contract = FeedContract::bundled();
+            $contract = $this->contract;
             $contract->requireComplete();
             $s = $feed->getSettings();
             if (($s['businessApproved'] ?? false) !== true || ($s['imageReviewed'] ?? false) !== true || ($s['ownershipConfirmed'] ?? false) !== true) {

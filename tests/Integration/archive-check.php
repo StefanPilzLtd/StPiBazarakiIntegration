@@ -34,29 +34,33 @@ try {
     };
     $tables = (int) $db->fetchOne("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name LIKE 'stpi\\_bz\\_%'");
     $active = (bool) $db->fetchOne("SELECT active FROM plugin WHERE name='StPiBazarakiIntegration'");
-    $marker = $root.'/files/stpi-bazaraki/archive-lifecycle-marker';
+    $filesystem = $container->get('shopware.filesystem.private');
+    $marker = 'stpi-bazaraki/archive-lifecycle-marker';
+    $unrelated = 'stpi-bazaraki-unrelated-archive-marker';
     if ($phase === 'installed') {
-        $check($active && $tables === 6, 'Exact archive installs and activates six DAL tables');
+        $check($active && $tables === 7, 'Exact archive installs and activates six DAL tables and private artifact pointer');
         $reflection = new ReflectionClass(ConfigurationService::class);
         $check(str_starts_with((string) $reflection->getFileName(), $root.'/custom/plugins/'), 'Services execute extracted ZIP source, not development checkout');
         $request = Request::create('/', 'POST', [], [], [], ['CONTENT_TYPE' => 'application/json'], json_encode(['name' => 'Synthetic archive retain-data fixture', 'settings' => []], JSON_THROW_ON_ERROR));
         $container->get(AdminController::class)->account($request, Context::createDefaultContext());
-        mkdir(dirname($marker), 0700, true);
-        file_put_contents($marker, 'Synthetic private lifecycle fixture');
+        $filesystem->write($marker, 'Synthetic private lifecycle fixture', ['visibility' => 'private']);
+        $filesystem->write($unrelated, 'Synthetic unrelated private fixture', ['visibility' => 'private']);
     } elseif ($phase === 'inactive') {
-        $check(!$active && $tables === 6, 'Deactivation preserves schema and data');
+        $check(!$active && $tables === 7, 'Deactivation preserves schema and data');
     } elseif ($phase === 'retained') {
-        $check(!$active && $tables === 6, 'Keep-user-data uninstall preserves all own tables');
-        $check((int) $db->fetchOne('SELECT COUNT(*) FROM stpi_bz_account') === 1 && is_file($marker), 'Keep-user-data preserves configuration and private files');
+        $check(!$active && $tables === 7, 'Keep-user-data uninstall preserves all own tables');
+        $check((int) $db->fetchOne('SELECT COUNT(*) FROM stpi_bz_account') === 1 && $filesystem->fileExists($marker), 'Keep-user-data preserves configuration and private files');
     } elseif ($phase === 'reinstalled') {
-        $check($active && $tables === 6, 'Reinstallation and activation succeeds with retained schema');
+        $check($active && $tables === 7, 'Reinstallation and activation succeeds with retained schema');
         $check((int) $db->fetchOne('SELECT COUNT(*) FROM stpi_bz_account') === 1, 'Retained merchant configuration survives reinstall');
     } elseif ($phase === 'removed') {
         $check(!$active && $tables === 0, 'Full uninstall removes all own tables');
-        $check(!file_exists(dirname($marker)), 'Full uninstall removes only own private feed directory');
+        $check(!$filesystem->directoryExists('stpi-bazaraki'), 'Full uninstall removes only own private feed directory');
+        $check($filesystem->read($unrelated) === 'Synthetic unrelated private fixture', 'Full uninstall preserves private files outside the plugin directory');
     } elseif ($phase === 'fresh') {
-        $check($active && $tables === 6, 'Fresh reinstall after full uninstall recreates schema');
+        $check($active && $tables === 7, 'Fresh reinstall after full uninstall recreates schema');
         $check((int) $db->fetchOne('SELECT COUNT(*) FROM stpi_bz_account') === 0, 'Fresh reinstall contains no retained fixture');
+        $filesystem->delete($unrelated);
     } else {
         throw new RuntimeException('Unknown lifecycle phase');
     }

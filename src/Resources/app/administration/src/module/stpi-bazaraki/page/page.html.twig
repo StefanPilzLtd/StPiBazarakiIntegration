@@ -8,6 +8,32 @@
             <sw-tabs :default-item="tab">
                 <sw-tabs-item v-for="item in availableTabs" :key="item" :name="item" :active="tab === item" @click="tab = item">{{ t(item) }}</sw-tabs-item>
             </sw-tabs>
+            <mt-card v-if="acl.can('stpi_bazaraki.configure') && ['setup','mappings','listings'].includes(tab)" :title="t('onboarding')" class="stpi-bazaraki__onboarding">
+                <p>{{ t('wizard.intro') }}</p>
+                <mt-select v-model="feedId" :label="t('wizard.feed')" :options="feedOptions" />
+                <p>{{ onboardingConfiguredCount }} / 18 · {{ t('wizard.progressNotice') }}</p>
+                <nav :aria-label="t('onboarding')">
+                    <ol class="stpi-bazaraki__steps">
+                        <li v-for="(step,index) in onboardingSteps" :key="step.id">
+                            <button type="button" :aria-current="onboardingIndex === index ? 'step' : undefined" :data-onboarding-step="step.id" @click="onboardingIndex = index">
+                                <span>{{ index + 1 }}. {{ t(`wizard.steps.${step.id}.title`) }}</span>
+                                <small>{{ t(`wizard.status.${step.status}`) }}</small>
+                            </button>
+                        </li>
+                    </ol>
+                </nav>
+                <section class="stpi-bazaraki__task" aria-live="polite">
+                    <h3>{{ onboardingIndex + 1 }}. {{ t(`wizard.steps.${onboardingStep.id}.title`) }}</h3>
+                    <p>{{ t(`wizard.steps.${onboardingStep.id}.body`) }}</p>
+                    <p class="stpi-bazaraki__step-status">{{ t(`wizard.status.${onboardingStep.status}`) }}</p>
+                    <p v-if="onboardingStep.right && !acl.can(`stpi_bazaraki.${onboardingStep.right}`)">{{ t('wizard.permissionNotice') }}</p>
+                    <div class="stpi-bazaraki__actions">
+                        <mt-button variant="secondary" :disabled="onboardingIndex === 0" @click="onboardingIndex--">{{ t('wizard.back') }}</mt-button>
+                        <mt-button :disabled="busy || (onboardingStep.right && !acl.can(`stpi_bazaraki.${onboardingStep.right}`))" @click="openOnboardingStep">{{ t('wizard.open') }}</mt-button>
+                        <mt-button variant="secondary" :disabled="onboardingIndex === 17" @click="onboardingIndex++">{{ t('wizard.continue') }}</mt-button>
+                    </div>
+                </section>
+            </mt-card>
             <mt-card v-if="tab === 'overview'" :title="t('overview')" :is-loading="busy">
                 <p>{{ t('localOnly') }}</p>
                 <div class="stpi-bazaraki__stats"><div><strong>{{ state.feeds.length }}</strong><span>{{ t('feeds') }}</span></div><div><strong>{{ Object.keys(taxonomy.categories).length }}</strong><span>{{ t('reviewedCategories') }}</span></div><div><strong>—</strong><span>{{ t('remoteStatus') }}</span></div></div>
@@ -21,20 +47,23 @@
                 <mt-banner variant="info">{{ t('noPublishProof') }}</mt-banner>
             </mt-card>
             <template v-if="tab === 'setup' && acl.can('stpi_bazaraki.configure')">
-                <mt-card :title="t('onboarding')"><ol><li>{{ t('stepAccount') }}</li><li>{{ t('stepMap') }}</li><li>{{ t('stepValidate') }}</li><li>{{ t('stepTest') }}</li></ol></mt-card>
-                <mt-card :title="t('accounts')">
+                <mt-card ref="onboarding-accounts" :title="t('accounts')">
                     <mt-text-field v-model="account.name" :label="t('name')" />
                     <mt-button :disabled="busy || !account.name || !acl.can('stpi_bazaraki.accounts')" @click="save('account',account)">{{ t('save') }}</mt-button>
-                    <ul><li v-for="row in accounts" :key="row.id">{{ row.name }}</li></ul>
+                    <mt-button variant="secondary" :disabled="busy || !acl.can('stpi_bazaraki.accounts')" @click="newAccount">{{ t('newAccount') }}</mt-button>
+                    <p>{{ account.id ? t('editingAccount') : t('creatingAccount') }}</p>
+                    <ul><li v-for="row in accounts" :key="row.id"><mt-button variant="secondary" @click="editAccount(row)">{{ t('edit') }} · {{ row.name }}</mt-button></li></ul>
                 </mt-card>
-                <mt-card :title="t('locations')">
+                <mt-card ref="onboarding-locations" :title="t('locations')">
                     <mt-select v-model="location.accountId" :label="t('account')" :options="accountOptions" />
                     <mt-text-field v-model="location.name" :label="t('name')" />
                     <mt-select v-model="location.district" :label="t('district')" :options="districtOptions" />
                     <mt-button :disabled="busy || !location.district || !location.accountId || !acl.can('stpi_bazaraki.locations')" @click="save('location',location)">{{ t('save') }}</mt-button>
-                    <ul><li v-for="row in locations" :key="row.id">{{ row.name }} — {{ taxonomy.districts[row.district] }}</li></ul>
+                    <mt-button variant="secondary" :disabled="busy || !acl.can('stpi_bazaraki.locations')" @click="newLocation">{{ t('newLocation') }}</mt-button>
+                    <p>{{ location.id ? t('editingLocation') : t('creatingLocation') }}</p>
+                    <ul><li v-for="row in locations" :key="row.id"><mt-button variant="secondary" @click="editLocation(row)">{{ t('edit') }} · {{ row.name }} — {{ taxonomy.districts[row.district] }}</mt-button></li></ul>
                 </mt-card>
-                <mt-card :title="t('feed')">
+                <mt-card ref="onboarding-feed" :title="t('feed')">
                     <mt-text-field v-model="feed.name" :label="t('name')" />
                     <mt-select v-model="feed.accountId" :label="t('account')" :options="accountOptions" />
                     <sw-entity-single-select v-model:value="feed.salesChannelId" entity="sales_channel" :label="t('salesChannel')" />
@@ -57,11 +86,13 @@
                     </template>
                     <p>{{ t('selectionNotice') }}</p>
                     <mt-button :disabled="busy || !feed.salesChannelId || !feed.languageId || !feed.accountId || !acl.can('stpi_bazaraki.feeds')" @click="save('feed',feed)">{{ t('save') }}</mt-button>
+                    <mt-button variant="secondary" :disabled="busy || !acl.can('stpi_bazaraki.feeds')" @click="newFeed">{{ t('newFeed') }}</mt-button>
+                    <p>{{ feed.id ? t('editingFeed') : t('creatingFeed') }}</p>
                     <div class="stpi-bazaraki__actions"><mt-button v-if="acl.can('stpi_bazaraki.secrets')" :disabled="busy || !feedId" @click="token">{{ t('rotateToken') }}</mt-button></div>
                     <mt-banner v-if="feedUrl" variant="warning">{{ t('tokenNotice') }}<code class="stpi-bazaraki__url">{{ feedUrl }}</code></mt-banner>
                 </mt-card>
             </template>
-            <mt-card v-if="tab === 'mappings' && acl.can('stpi_bazaraki.configure')" :title="t('mappings')">
+            <mt-card ref="onboarding-mappings" v-if="tab === 'mappings' && acl.can('stpi_bazaraki.configure')" :title="t('mappings')">
                 <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
                 <sw-entity-single-select v-model:value="mapping.shopwareCategoryId" entity="category" :label="t('shopwareCategory')" />
                 <mt-select v-model="mapping.bazarakiCategory" :label="t('bazarakiCategory')" :options="categoryOptions" @update:model-value="changeCategory" />
@@ -93,7 +124,7 @@
                 <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId || !mapping.shopwareCategoryId || !mapping.bazarakiCategory || !acl.can('stpi_bazaraki.mapping')" @click="save('mapping',mapping)">{{ t('save') }}</mt-button><mt-button @click="newMapping">{{ t('new') }}</mt-button></div>
                 <ul><li v-for="row in mappings.filter(x => x.feedId === feedId)" :key="row.id"><mt-button variant="secondary" @click="editMapping(row)">{{ categoryLabel(row.bazarakiCategory) }} · {{ row.shopwareCategoryId }}</mt-button></li></ul>
             </mt-card>
-            <mt-card v-if="tab === 'listings'" :title="t('listings')">
+            <mt-card ref="onboarding-listings" v-if="tab === 'listings'" :title="t('listings')">
                 <mt-select v-model="feedId" :label="t('feed')" :options="feedOptions" />
                 <template v-if="acl.can('stpi_bazaraki.listings')">
                     <p>{{ t('bulkNotice') }}</p>
@@ -107,7 +138,7 @@
                 </template>
                 <mt-text-field v-model="search" :label="t('search')" @keyup.enter="page = 1; loadProducts()" />
                 <div class="stpi-bazaraki__actions"><mt-button :disabled="busy || !feedId" @click="page = 1; loadProducts()">{{ t('loadProducts') }}</mt-button><mt-button v-if="acl.can('stpi_bazaraki.export')" :disabled="busy || !feedId" @click="exportReport">{{ t('export') }}</mt-button></div>
-                <sw-data-grid v-if="products.length" :data-source="products" :columns="productColumns" :show-selection="false" :show-actions="true" :is-loading="busy" @row-click="inspect">
+                <sw-data-grid v-if="products.length" :data-source="products" :columns="productColumns" :show-selection="false" :show-actions="true" :rows-clickable="true" :is-loading="busy" @row-click="inspect">
                     <template #column-localState="{ item }">{{ stateLabel(item.localState) }}</template>
                     <template #actions="{ item }"><sw-context-menu-item @click="inspect(item)">{{ t('preview') }}</sw-context-menu-item></template>
                 </sw-data-grid>
@@ -137,15 +168,17 @@
             </mt-card>
             <mt-card v-if="tab === 'help'" :title="t('help')"><p>{{ t('helpText') }}</p><ul><li><a href="https://pro.bazaraki.com/" target="_blank" rel="noopener noreferrer">Bazaraki Pro</a></li><li><a href="https://www.bazaraki.com/business-xml-guide/" target="_blank" rel="noopener noreferrer">{{ t('xmlGuide') }}</a></li><li><a href="https://www.bazaraki.com/about/rules/" target="_blank" rel="noopener noreferrer">{{ t('listingRules') }}</a></li><li><a href="https://stefanpilz.ltd/kontakt" target="_blank" rel="noopener noreferrer">Stefan Pilz Ltd</a></li></ul></mt-card>
         </sw-card-view>
-        <sw-modal v-if="preview" :title="t('preview')" variant="large" @modal-close="preview = null">
+        <sw-modal v-if="preview" :title="t('preview')" variant="large" @modal-close="closePreview">
             <h3>{{ preview.title }}</h3><p class="stpi-bazaraki__description">{{ preview.description }}</p><p>{{ preview.price }} {{ preview.currency }}</p>
             <p>{{ t('localState') }}: {{ stateLabel(preview.localState) }} · {{ t('remoteStatus') }}: {{ t('unknown') }}</p>
             <ul><li v-for="code in preview.errors" :key="code">{{ code }}</li></ul>
             <template v-if="acl.can('stpi_bazaraki.listings')">
-                <mt-switch v-model="listing.settings.enabled" :label="t('include')" /><mt-switch v-model="listing.settings.representative" :label="t('representative')" /><mt-switch v-model="listing.settings.sold" :label="t('sold')" />
-                <mt-select v-model="listing.settings.category" :label="t('bazarakiCategory')" :options="categoryOptions" />
-                <mt-select v-for="field in listingAttributes" :key="field.key" v-model="listing.settings.attributes[field.key]" :label="`${field.label}${field.required ? ' *' : ''}`" :options="attributeOptions(field)" />
-                <mt-button :disabled="busy" @click="save('override',listing)">{{ t('save') }}</mt-button>
+                <mt-banner v-if="listingLoadError" variant="critical">{{ t('editorLoadError') }}</mt-banner>
+                <mt-button :disabled="listingLoading || busy || !acl.can('stpi_bazaraki.configure')" @click="inspect(preview)">{{ t('refresh') }}</mt-button>
+                <mt-switch v-model="listing.settings.enabled" :disabled="!canSaveListing" :label="t('include')" /><mt-switch v-model="listing.settings.representative" :disabled="!canSaveListing" :label="t('representative')" /><mt-switch v-model="listing.settings.sold" :disabled="!canSaveListing" :label="t('sold')" />
+                <mt-select v-model="listing.settings.category" :disabled="!canSaveListing" :label="t('bazarakiCategory')" :options="categoryOptions" />
+                <mt-select v-for="field in listingAttributes" :key="field.key" v-model="listing.settings.attributes[field.key]" :disabled="!canSaveListing" :label="`${field.label}${field.required ? ' *' : ''}`" :options="attributeOptions(field)" />
+                <mt-button :disabled="!canSaveListing" @click="save('override',listing)">{{ t('save') }}</mt-button>
             </template>
         </sw-modal>
     </template>

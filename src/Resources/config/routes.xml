@@ -1,2 +1,0 @@
-<?xml version="1.0"?>
-<routes xmlns="http://symfony.com/schema/routing"><import resource="../../Administration/*Controller.php" type="attribute"/><import resource="../../Feed/*Controller.php" type="attribute"/></routes>

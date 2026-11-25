@@ -1,0 +1,160 @@
+services:
+    StPiBazarakiIntegration\Core\Content\AccountDefinition:
+        tags:
+            - name: shopware.entity.definition
+              entity: stpi_bz_account
+    StPiBazarakiIntegration\Core\Content\LocationDefinition:
+        tags:
+            - name: shopware.entity.definition
+              entity: stpi_bz_location
+    StPiBazarakiIntegration\Core\Content\FeedDefinition:
+        tags:
+            - name: shopware.entity.definition
+              entity: stpi_bz_feed
+    StPiBazarakiIntegration\Core\Content\MappingDefinition:
+        tags:
+            - name: shopware.entity.definition
+              entity: stpi_bz_mapping
+    StPiBazarakiIntegration\Core\Content\ListingOverrideDefinition:
+        tags:
+            - name: shopware.entity.definition
+              entity: stpi_bz_listing_override
+    StPiBazarakiIntegration\Core\Content\BuildDefinition:
+        tags:
+            - name: shopware.entity.definition
+              entity: stpi_bz_build
+    StPiBazarakiIntegration\Configuration\ConfigurationService:
+        autowire: true
+        arguments:
+            - account: '@stpi_bz_account.repository'
+              location: '@stpi_bz_location.repository'
+              feed: '@stpi_bz_feed.repository'
+              mapping: '@stpi_bz_mapping.repository'
+              override: '@stpi_bz_listing_override.repository'
+              build: '@stpi_bz_build.repository'
+    StPiBazarakiIntegration\Configuration\ListingSelectionService:
+        autowire: true
+        arguments:
+            $products: '@product.repository'
+    StPiBazarakiIntegration\Taxonomy\Taxonomy:
+        factory:
+            - StPiBazarakiIntegration\Taxonomy\Taxonomy
+            - bundled
+    StPiBazarakiIntegration\Entitlements\ShopwareInAppPurchaseAdapter:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Entitlements\PurchaseProvider:
+        alias: StPiBazarakiIntegration\Entitlements\ShopwareInAppPurchaseAdapter
+    StPiBazarakiIntegration\Entitlements\FeatureDependencyResolver:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Entitlements\EntitlementService:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Entitlements\FeatureAccessGuard:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Entitlements\SubscriptionStatusService:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Pricing\PriceStrategy:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Optimization\TextTemplate:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Media\ImageOptimizer:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Availability\AvailabilityPolicy:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Listings\ListingValidator:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Security\FeedToken:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Security\ExceptionSubscriber:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Feed\RemovalGuard:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Feed\StreamingXmlWriter:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Feed\FeedContract:
+        factory:
+            - StPiBazarakiIntegration\Feed\FeedContract
+            - bundled
+    StPiBazarakiIntegration\Feed\FeedBuilder:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Feed\GenerateFeedHandler:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Feed\FeedCommand:
+        autowire: true
+        autoconfigure: true
+    StPiBazarakiIntegration\Feed\FeedArtifactGarbageCollector:
+        autowire: true
+        arguments:
+            - '@shopware.filesystem.private'
+    StPiBazarakiIntegration\Feed\AtomicFeedStore:
+        autowire: true
+        autoconfigure: true
+        arguments:
+            - '@shopware.filesystem.private'
+    StPiBazarakiIntegration\Catalog\ProductCatalog:
+        autowire: true
+        autoconfigure: true
+        arguments:
+            - '@sales_channel.product.repository'
+            - '@Shopware\Core\System\SalesChannel\Context\SalesChannelContextFactory'
+            - '@Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder'
+    StPiBazarakiIntegration\Feed\GenerateFeedsTask:
+        autowire: true
+        autoconfigure: true
+        tags:
+            - name: shopware.scheduled.task
+    StPiBazarakiIntegration\Feed\GenerateFeedsTaskHandler:
+        autowire: true
+        autoconfigure: true
+        arguments:
+            - '@scheduled_task.repository'
+            - '@logger'
+    StPiBazarakiIntegration\Administration\AdminController:
+        autowire: true
+        autoconfigure: true
+        public: true
+        tags:
+            - name: controller.service_arguments
+        calls:
+            - - setContainer
+              - - '@service_container'
+    StPiBazarakiIntegration\Feed\FeedController:
+        autowire: true
+        autoconfigure: true
+        public: true
+        tags:
+            - name: controller.service_arguments
+        calls:
+            - - setContainer
+              - - '@service_container'
+    StPiBazarakiIntegration\Media\MediaOptimizationService:
+        autowire: true
+        arguments:
+            - '@media.repository'
+            - '@shopware.filesystem.public'
+    StPiBazarakiIntegration\Analytics\ProfitabilityCalculator:
+        autowire: true
+    StPiBazarakiIntegration\Administration\MediaController:
+        autowire: true
+        autoconfigure: true
+        public: true
+        tags:
+            - name: controller.service_arguments
+        calls:
+            - - setContainer
+              - - '@service_container'

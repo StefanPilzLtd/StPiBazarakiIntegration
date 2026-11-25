@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 $root = dirname(__DIR__);
-$shop = getenv('SHOPWARE_ROOT') ?: dirname(__DIR__, 4) . '/scratch/bazaraki-shop';
+$shop = getenv('SHOPWARE_ROOT') ?: $root . '/dev/shop';
 if (is_file($shop . '/vendor/autoload.php')) {
     $loader = require $shop . '/vendor/autoload.php';
     $loader->addPsr4('StPiBazarakiIntegration\\', $root . '/src/');

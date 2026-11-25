@@ -3,11 +3,11 @@
   "entryPoints": {
     "st-pi-bazaraki-integration": {
       "css": [
-        "/bundles/stpibazarakiintegration/administration/assets/st-pi-bazaraki-integration-CjhkrXsp.css"
+        "/bundles/stpibazarakiintegration/administration/assets/st-pi-bazaraki-integration-BqixeX_w.css"
       ],
       "dynamic": [],
       "js": [
-        "/bundles/stpibazarakiintegration/administration/assets/st-pi-bazaraki-integration-Bstmrhw0.js"
+        "/bundles/stpibazarakiintegration/administration/assets/st-pi-bazaraki-integration-DIRwx1Gc.js"
       ],
       "legacy": false,
       "preload": []

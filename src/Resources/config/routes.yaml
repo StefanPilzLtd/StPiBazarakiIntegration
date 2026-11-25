@@ -1,0 +1,6 @@
+stpi_bazaraki_admin:
+    resource: ../../Administration/*Controller.php
+    type: attribute
+stpi_bazaraki_feed:
+    resource: ../../Feed/*Controller.php
+    type: attribute

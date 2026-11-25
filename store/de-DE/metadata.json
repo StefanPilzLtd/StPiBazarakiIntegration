@@ -1,6 +1,6 @@
 {
   "name": "Bazaraki Anzeigen & Produktintegration",
-  "shortDescription": "Produktdaten für Bazaraki in Shopware vorbereiten und lokal prüfen. Entwicklungsfassung; noch keine Freigabe für öffentliche XML-Imports.",
+  "shortDescription": "Bereiten Sie Bazaraki-Anzeigen direkt in Shopware vor: Kategorien, Attribute, Produktauswahl und lokale Prüfungen. Evaluierungsfassung; die öffentliche XML-Freigabe steht aus.",
   "highlights": [
     "Native Shopware-Verwaltung und Produktdetail",
     "Nachvollziehbare Kategorie- und Pflichtattributprüfung",
@@ -18,5 +18,7 @@
   "status": "unpublished_draft",
   "externalCosts": "Bazaraki charges require operator confirmation",
   "certified": false,
-  "productionApproved": false
+  "productionApproved": false,
+  "metaTitle": "Bazaraki-Anzeigen in Shopware vorbereiten",
+  "metaDescription": "Bereiten Sie Bazaraki-Anzeigen direkt in Shopware vor: Kategorien, Attribute, Produktauswahl und lokale Prüfungen. Evaluierungsfassung; die öffentliche XML-Freigabe steht aus."
 }

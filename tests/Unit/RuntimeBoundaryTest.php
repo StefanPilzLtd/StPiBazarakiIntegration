@@ -23,7 +23,7 @@ use StPiBazarakiIntegration\Configuration\{ConfigurationService, ListingSelectio
 use StPiBazarakiIntegration\Core\Content\{AccountEntity, FeedEntity};
 use StPiBazarakiIntegration\Core\IntegrationException;
 use StPiBazarakiIntegration\Entitlements\{EntitlementService, FeatureAccessGuard, FeatureDependencyResolver, SubscriptionStatusService};
-use StPiBazarakiIntegration\Feed\{AtomicFeedStore, FeedBuilder, FeedCommand, FeedController, GenerateFeedHandler, GenerateFeedMessage, RemovalGuard, StreamingXmlWriter};
+use StPiBazarakiIntegration\Feed\{FeedBuilder, FeedCommand, FeedContract, FeedController, GenerateFeedHandler, GenerateFeedMessage, RemovalGuard, StreamingXmlWriter};
 use StPiBazarakiIntegration\Listings\ListingValidator;
 use StPiBazarakiIntegration\Optimization\TextTemplate;
 use StPiBazarakiIntegration\Pricing\PriceStrategy;
@@ -63,7 +63,7 @@ final class RuntimeBoundaryTest extends TestCase
         $f['feedRepository']->expects(self::never())->method('search');
         $response = $f['public']->download($f['feed']->getId(), str_repeat('a', 64), Request::create('https://example.test/'), Context::createDefaultContext());
         self::assertSame(404, $response->getStatusCode());
-        self::assertSame('', $response->getContent());
+        self::assertSame('Not found', $response->getContent());
     }
 
     /** @return array<string,array{bool,bool,bool,bool,int}> */
@@ -88,7 +88,9 @@ final class RuntimeBoundaryTest extends TestCase
         $f['feed']->setTokenHash($issued['hash']);
         $response = $f['public']->download($f['feed']->getId(), $tokenValid ? $issued['token'] : str_repeat('f', 64), Request::create(($secure ? 'https' : 'http').'://example.test/'), Context::createDefaultContext());
         self::assertSame($expected, $response->getStatusCode());
-        self::assertSame('', $response->getContent());
+        self::assertSame([404 => 'Not found', 503 => 'Feed unavailable', 426 => 'HTTPS required'][$expected], $response->getContent());
+        self::assertTrue($response->headers->hasCacheControlDirective('no-store'));
+        self::assertSame('text/plain; charset=UTF-8', $response->headers->get('Content-Type'));
         if ($expected === 503) {
             self::assertSame('3600', $response->headers->get('Retry-After'));
         }
@@ -108,13 +110,62 @@ final class RuntimeBoundaryTest extends TestCase
         });
         $response = $f['public']->download($f['feed']->getId(), $issued['token'], Request::create('https://example.test/'), Context::createDefaultContext());
         self::assertSame(200, $response->getStatusCode());
-        self::assertSame($xml, file_get_contents($response->getFile()->getPathname()));
+        ob_start();
+        $response->sendContent();
+        self::assertSame($xml, ob_get_clean());
         self::assertSame('application/xml; charset=UTF-8', $response->headers->get('Content-Type'));
         self::assertSame('no-referrer', $response->headers->get('Referrer-Policy'));
         self::assertSame('nosniff', $response->headers->get('X-Content-Type-Options'));
         $request = Request::create('https://example.test/', 'GET', [], [], [], ['HTTP_IF_NONE_MATCH' => $response->getEtag()]);
         $cached = $f['public']->download($f['feed']->getId(), $issued['token'], $request, Context::createDefaultContext());
         self::assertSame(Response::HTTP_NOT_MODIFIED, $cached->getStatusCode());
+        $head = $f['public']->download($f['feed']->getId(), $issued['token'], Request::create('https://example.test/', 'HEAD'), Context::createDefaultContext());
+        self::assertSame(200, $head->getStatusCode());
+        ob_start();
+        $head->sendContent();
+        self::assertSame('', ob_get_clean());
+        self::assertSame((string) strlen($xml), $head->headers->get('Content-Length'));
+        $manifest = $f['store']->current($f['feed']->getId());
+        $f['storage']->filesystem->delete('stpi-bazaraki/'.$f['feed']->getId().'/'.$manifest['file']);
+        $missingHead = $f['public']->download($f['feed']->getId(), $issued['token'], Request::create('https://example.test/', 'HEAD'), Context::createDefaultContext());
+        self::assertSame(503, $missingHead->getStatusCode());
+        $missingConditional = $f['public']->download($f['feed']->getId(), $issued['token'], $request, Context::createDefaultContext());
+        self::assertSame(503, $missingConditional->getStatusCode());
+        $missingBody = $f['public']->download($f['feed']->getId(), $issued['token'], Request::create('https://example.test/'), Context::createDefaultContext());
+        self::assertSame(503, $missingBody->getStatusCode());
+    }
+
+    public function testCorruptStoragePointerBecomesUnavailableWithoutDisclosingItsValue(): void
+    {
+        $f = $this->fixture();
+        $f['db']->method('fetchOne')->willReturn(1);
+        $f['feed']->setEnabled(true);
+        $issued = (new FeedToken())->issue();
+        $f['feed']->setTokenHash($issued['hash']);
+        $f['storage']->pointers[$f['feed']->getId()] = '../private-manifest-path';
+        $response = $f['public']->download($f['feed']->getId(), $issued['token'], Request::create('https://example.test/'), Context::createDefaultContext());
+        self::assertSame(503, $response->getStatusCode());
+        self::assertSame('Feed unavailable', $response->getContent());
+        self::assertTrue($response->headers->hasCacheControlDirective('no-store'));
+    }
+
+    public function testSameSizeCorruptionIsRejectedBeforeAnyResponseBody(): void
+    {
+        $f = $this->fixture();
+        $f['db']->method('fetchOne')->willReturn(1);
+        $f['feed']->setEnabled(true);
+        $issued = (new FeedToken())->issue();
+        $f['feed']->setTokenHash($issued['hash']);
+        $xml = '<synthetic-test-only>valid bytes</synthetic-test-only>';
+        $manifest = $f['store']->publish($f['feed']->getId(), static function (string $path) use ($xml): array {
+            file_put_contents($path, $xml);
+            return ['ids' => ['synthetic']];
+        });
+        $f['storage']->filesystem->write('stpi-bazaraki/'.$f['feed']->getId().'/'.$manifest['file'], str_replace('valid', 'wrong', $xml));
+        self::assertTrue($f['store']->available($f['feed']->getId(), $manifest));
+        $response = $f['public']->download($f['feed']->getId(), $issued['token'], Request::create('https://example.test/'), Context::createDefaultContext());
+        self::assertSame(503, $response->getStatusCode());
+        self::assertSame('Feed unavailable', $response->getContent());
     }
 
     public function testConsoleValidationPrintsOnlyLocalReport(): void
@@ -165,7 +216,7 @@ final class RuntimeBoundaryTest extends TestCase
         $tester = new CommandTester(new FeedCommand($f['builder']));
         self::assertSame(Command::FAILURE, $tester->execute(['feed' => $f['feed']->getId(), '--publish' => true]));
         self::assertSame('official_xml_contract_missing', trim($tester->getDisplay()));
-        self::assertNull($f['store']->path($f['feed']->getId()));
+        self::assertNull($f['store']->current($f['feed']->getId()));
         $this->expectException(UnrecoverableMessageHandlingException::class);
         $this->expectExceptionMessage('official_xml_contract_missing');
         (new GenerateFeedHandler($f['builder'], $f['db']))(new GenerateFeedMessage($f['feed']->getId()));
@@ -271,10 +322,11 @@ final class RuntimeBoundaryTest extends TestCase
         $prices = new PriceStrategy($guard);
         $templates = new TextTemplate($guard);
         $products = new ProductCatalog($this->createMock(SalesChannelRepository::class), $contexts, $this->createMock(AbstractProductStreamBuilder::class), $config, new AvailabilityPolicy(), new ListingValidator($taxonomy), $prices, $templates, $guard);
-        $store = new AtomicFeedStore($this->directory);
-        $builder = new FeedBuilder($config, $products, $store, new StreamingXmlWriter(), new RemovalGuard());
+        $storage = new UnitStorageFixture($this->directory, $this->createMock(Connection::class));
+        $store = $storage->store;
+        $builder = new FeedBuilder($config, $products, $store, new StreamingXmlWriter(), new RemovalGuard(), FeedContract::bundled());
         $selection = new ListingSelectionService($config, $db, $guard, $this->createMock(EntityRepository::class));
         $admin = new AdminController($config, $products, $builder, $taxonomy, new SubscriptionStatusService($entitlements), $prices, $templates, new ProfitabilityCalculator($guard), $selection);
-        return ['db' => $db, 'feed' => $feed, 'feedRepository' => $feedRepository, 'store' => $store, 'builder' => $builder, 'public' => new FeedController($config, $store, new FeedToken(), $db), 'admin' => $admin];
+        return ['db' => $db, 'feed' => $feed, 'feedRepository' => $feedRepository, 'store' => $store, 'storage' => $storage, 'builder' => $builder, 'public' => new FeedController($config, $store, new FeedToken(), $db), 'admin' => $admin];
     }
 }

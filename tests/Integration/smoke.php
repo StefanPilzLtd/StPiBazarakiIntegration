@@ -231,7 +231,7 @@ try {
     $db->executeStatement("INSERT INTO stpi_bz_build (id, feed_id, state, report, created_at) VALUES (UNHEX(:old), UNHEX(:feed), 'synthetic-retention', '{}', DATE_SUB(UTC_TIMESTAMP(3), INTERVAL 31 DAY)), (UNHEX(:recent), UNHEX(:feed), 'synthetic-retention', '{}', UTC_TIMESTAMP(3))", ['old' => $expiredBuild, 'recent' => $recentBuild, 'feed' => $feed]);
     $reportsBeforeRetention = (int)$db->fetchOne('SELECT COUNT(*) FROM stpi_bz_build');
     $configuration = (new ReflectionProperty($api, 'config'))->getValue($api);
-    $scheduled = new StPiBazarakiIntegration\Feed\GenerateFeedsTaskHandler($container->get('scheduled_task.repository'), new Psr\Log\NullLogger(), $configuration, new Symfony\Component\Messenger\MessageBus(), $db);
+    $scheduled = new StPiBazarakiIntegration\Feed\GenerateFeedsTaskHandler($container->get('scheduled_task.repository'), new Psr\Log\NullLogger(), $configuration, new Symfony\Component\Messenger\MessageBus(), $db, new StPiBazarakiIntegration\Feed\FeedArtifactGarbageCollector($container->get('shopware.filesystem.private'), $db, new Psr\Log\NullLogger()));
     $scheduled->run();
     $check((int)$db->fetchOne('SELECT COUNT(*) FROM stpi_bz_build WHERE id=UNHEX(:id)', ['id' => $expiredBuild]) === 0, 'scheduled cleanup removes expired report on a disabled feed without a new validation');
     $check((int)$db->fetchOne('SELECT COUNT(*) FROM stpi_bz_build WHERE id=UNHEX(:id)', ['id' => $recentBuild]) === 1, 'scheduled cleanup preserves recent report');

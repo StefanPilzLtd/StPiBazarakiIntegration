@@ -16,7 +16,7 @@ use Symfony\Component\Messenger\MessageBusInterface;
 #[AsMessageHandler(handles:GenerateFeedsTask::class)]
 final class GenerateFeedsTaskHandler extends ScheduledTaskHandler
 {
-    public function __construct(EntityRepository $scheduledTaskRepository, LoggerInterface $logger, private readonly ConfigurationService $config, private readonly MessageBusInterface $bus, private readonly Connection $connection)
+    public function __construct(EntityRepository $scheduledTaskRepository, LoggerInterface $logger, private readonly ConfigurationService $config, private readonly MessageBusInterface $bus, private readonly Connection $connection, private readonly FeedArtifactGarbageCollector $artifacts)
     {
         parent::__construct($scheduledTaskRepository, $logger);
     }
@@ -25,6 +25,7 @@ final class GenerateFeedsTaskHandler extends ScheduledTaskHandler
         if (!(bool)$this->connection->fetchOne("SELECT active FROM plugin WHERE name = 'StPiBazarakiIntegration'")) {
             return;
         }
+        $this->artifacts->collect();
         $context = Context::createCLIContext();
         for ($page = 1;;++$page) {
             $feeds = $this->config->list('feed', $context, null, 100, $page);

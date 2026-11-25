@@ -1,13 +1,15 @@
-<mt-card :title="t('title')" :is-loading="busy">
+<mt-card :title="t('title')" :is-loading="busy || saving">
     <mt-banner variant="info">{{ t('noPublishProof') }}</mt-banner>
-    <mt-select v-model="feedId" :label="t('feed')" :options="feeds" @update:model-value="load" />
+    <mt-select v-model="feedId" :label="t('feed')" :options="feeds" :disabled="saving" />
     <template v-if="feedId">
-        <mt-switch v-model="settings.enabled" :label="t('include')" :disabled="!acl.can('stpi_bazaraki.listings')" />
-        <mt-switch v-model="settings.representative" :label="t('representative')" :disabled="!acl.can('stpi_bazaraki.listings')" />
-        <mt-switch v-model="settings.sold" :label="t('sold')" :disabled="!acl.can('stpi_bazaraki.listings')" />
-        <mt-select v-model="settings.category" :label="t('bazarakiCategory')" :options="categories" :disabled="!acl.can('stpi_bazaraki.listings')" />
-        <mt-select v-for="field in attributes" :key="field.key" v-model="settings.attributes[field.key]" :label="`${field.label}${field.required ? ' *' : ''}`" :options="options(field)" :disabled="!acl.can('stpi_bazaraki.listings')" />
+        <mt-banner v-if="loadError" variant="critical">{{ t('editorLoadError') }}</mt-banner>
+        <mt-button :disabled="busy || saving || !acl.can('stpi_bazaraki.configure')" @click="load">{{ t('refresh') }}</mt-button>
+        <mt-switch v-model="settings.enabled" :label="t('include')" :disabled="!canEdit" />
+        <mt-switch v-model="settings.representative" :label="t('representative')" :disabled="!canEdit" />
+        <mt-switch v-model="settings.sold" :label="t('sold')" :disabled="!canEdit" />
+        <mt-select v-model="settings.category" :label="t('bazarakiCategory')" :options="categories" :disabled="!canEdit" />
+        <mt-select v-for="field in attributes" :key="field.key" v-model="settings.attributes[field.key]" :label="`${field.label}${field.required ? ' *' : ''}`" :options="options(field)" :disabled="!canEdit" />
         <p>{{ t('selectionNotice') }}</p>
-        <mt-button :disabled="busy || !acl.can('stpi_bazaraki.listings')" @click="save">{{ t('save') }}</mt-button>
+        <mt-button :disabled="!canEdit" @click="save">{{ t('save') }}</mt-button>
     </template>
 </mt-card>

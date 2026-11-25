@@ -10,11 +10,11 @@ The current local test target is self-hosted Shopware 6.7.16.2 and PHP 8.4. Requ
 
 ## Installation and permissions
 
-Use a staging shop and the exact reviewed ZIP. Install/activate through Shopware's extension management, then grant the necessary Bazaraki privileges in native roles. Viewer, configuration, accounts, locations, feeds, mappings, listing edits, generation, token management, pricing, templates, media, analytics, exports and plans are distinct capabilities. Grant purchase access only to authorized staff. System administrators retain normal Shopware permissions.
+Use a staging shop and the exact reviewed ZIP. Install/activate through Shopware's extension management, then grant the necessary Bazaraki privileges in native roles. Viewer, configuration, accounts, locations, feeds, mappings, listing edits, generation, token management, pricing, templates, media, analytics, exports and plans are distinct capabilities. Grant purchase access only to authorized staff. Choose individual capabilities in the Bazaraki additional-permissions group. Account and location editors load the selected record; choose New before creating another one. Editors clear old values on feed/product changes and lock saving after a failed load until a successful reload. System administrators retain normal Shopware permissions.
 
 ## Setup in Shopware
 
-Open Catalogues → Bazaraki Listing Manager → Setup. Create a merchant label, then choose the actual locality from documented IDs. Never choose an invented branch. Choose a gross-price EUR sales channel and a configured listing language. Save one Basic feed. Choose a dynamic product group or explicitly opt products in through their Bazaraki product-detail tab. An empty group selection never silently exports all products. Basic has no artificial product-count cap.
+Open Catalogues → Bazaraki Listing Manager → Setup. The assistant guides you through 18 selectable steps with Back/Next navigation. It distinguishes saved local settings, preview and local validation from pending operator checks. It does not confirm a business account, XML permission or import. Choose New feed to begin a new form; saved feeds remain intact. Create a merchant label, then choose the actual locality from documented IDs. Never choose an invented branch. Choose a gross-price EUR sales channel and a configured listing language. Save one Basic feed. Choose a dynamic product group or explicitly opt products in through their Bazaraki product-detail tab. An empty group selection never silently exports all products. Basic has no artificial product-count cap.
 
 Public activation is currently blocked. There is no fake connection test or API-password field. After the operator contract is implemented, merchant account/import approval, ownership and image review must be confirmed before activation. Give a feed URL to Bazaraki only as part of an authorized import procedure.
 
@@ -38,13 +38,13 @@ Products & listings is paginated and searchable. Preview the actual selected pro
 
 Local validation reports selected, valid and invalid counts. A ready local record is not a published, moderated or paid Bazaraki advertisement. Export a local CSV diagnostic report if required; dangerous formula prefixes are escaped. Reports never contain feed tokens.
 
-Generation uses streaming batches, an exclusive lock and atomic last-good snapshots. Empty, failed, duplicate or unusually reduced output cannot replace the previous valid artifact. Invalid selected goods hold publication rather than silently changing existing ads. Known transport activation remains blocked; no production import or remote deletion behavior has yet been tested.
+Generation uses streaming batches, a database lock and a transactional pointer to immutable objects in Shopware’s private filesystem. Normal downloads verify the entire file before serving a snapshot. Empty, failed, duplicate or unusually reduced output cannot replace the previous valid artifact. Invalid selected goods hold publication rather than silently changing existing ads. Known transport activation remains blocked; no production import or remote deletion behavior has yet been tested.
 
 ## Feed URL and automation
 
 Token rotation requires the separate secrets privilege. The URL is a bearer secret and appears once; rotation immediately revokes the previous key. Store it securely and configure web-server/proxy/APM logging to redact the entire feed path. Production requires HTTPS. A normal feed request only reads a prebuilt file; it never regenerates the catalogue or contacts external services. Disabled delivery returns an unsuccessful response, never an empty successful feed.
 
-The hourly local scheduled task queues builds only for enabled feeds. Configure Shopware's own worker and scheduler. Per-feed locks and execution-time entitlement checks remain active. A successful local task says nothing about when Bazaraki retrieves or moderates the file.
+The hourly local scheduled task queues builds only for enabled feeds. Configure Shopware's own worker and scheduler. A shared database lock and execution-time entitlement checks remain active. A successful local task says nothing about when Bazaraki retrieves or moderates the file.
 
 ## Plans, pricing, text and images
 
@@ -62,7 +62,7 @@ For invalid data, correct the indicated category, condition, location, text, pri
 
 ## Privacy and uninstall
 
-No manufacturer tracking, buyer data, order import or messaging synchronization is included. Configuration and local code/count reports are stored in the merchant installation. When a new report is saved, reports older than 30 days for that feed are deleted. The scheduled hourly task also clears expired reports for every configured feed, including disabled feeds. This requires an active plugin and successfully running Shopware scheduler and queue workers. During operational interruptions, while the plugin is disabled or after keep-data uninstall, the merchant must arrange retention and deletion. Normal feed-artifact cleanup retains only current/previous good versions. Keep-data uninstall preserves configuration, full uninstall removes only plugin tables and private feed artifacts. Optimized media copies remain merchant-managed Shopware media. Disabling/uninstalling removes feed availability and stops jobs; it does not prove remote withdrawal. Contact Bazaraki for already published advertisements.
+No manufacturer tracking, buyer data, order import or messaging synchronization is included. Configuration and local code/count reports are stored in the merchant installation. When a new report is saved, reports older than 30 days for that feed are deleted. The scheduled hourly task also clears expired reports for every configured feed, including disabled feeds. This requires an active plugin and successfully running Shopware scheduler and queue workers. During operational interruptions, while the plugin is disabled or after keep-data uninstall, the merchant must arrange retention and deletion. Scheduled artifact cleanup retains current/previous good versions; other unreferenced objects are removed after 24 hours, including deleted feeds. An unreadable manifest pauses cleanup for that feed. Keep-data uninstall preserves configuration, full uninstall removes only plugin tables and private feed artifacts. Optimized media copies remain merchant-managed Shopware media. Disabling/uninstalling removes feed availability and stops jobs; it does not prove remote withdrawal. Contact Bazaraki for already published advertisements.
 
 Support: https://stefanpilz.ltd/kontakt. Share versions and anonymized codes; never send passwords, signed claims, private phone data or complete feed URLs in public tickets.
 

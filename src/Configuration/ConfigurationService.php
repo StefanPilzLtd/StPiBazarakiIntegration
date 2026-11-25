@@ -185,7 +185,7 @@ final readonly class ConfigurationService
             if (isset($s['removalLimitPercent']) && (!is_int($s['removalLimitPercent']) || $s['removalLimitPercent'] < 0 || $s['removalLimitPercent'] > 50)) {
                 throw new IntegrationException('invalid_removal_limit');
             }
-            if (isset($s['variantStrategy']) && !in_array($s['variantStrategy'], ['parent','representative'], true)) {
+            if (isset($s['variantStrategy']) && $s['variantStrategy'] !== 'representative') {
                 throw new IntegrationException('invalid_variant_strategy');
             }
             foreach (['businessApproved','imageReviewed','ownershipConfirmed'] as $key) {

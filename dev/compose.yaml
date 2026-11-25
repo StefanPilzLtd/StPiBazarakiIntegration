@@ -20,6 +20,7 @@ services:
     init: true
     environment:
       APP_ENV: prod
+      APP_SECRET: ${BAZARAKI_APP_SECRET:?Run scripts/setup.sh first}
       APP_DEBUG: 0
       DATABASE_URL: mysql://root:${BAZARAKI_DB_PASSWORD:?Run scripts/setup.sh first}@db:3306/bazaraki
       MAILER_DSN: null://null
