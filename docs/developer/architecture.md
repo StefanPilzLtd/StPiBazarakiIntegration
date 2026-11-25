@@ -10,7 +10,7 @@ Independent namespace and package. No dependency on Skroutz or BestPrice plugins
 
 ```mermaid
 flowchart TD
-    S[Explicit selection or dynamic group] --> P[SalesChannelRepository: batches of 100]
+    S[Explicit selection or dynamic group] --> P[SalesChannelRepository: bounded ID and detail batches of 500]
     P --> R[Calculated gross EUR price and inherited data]
     R --> C[Unambiguous category / mapped attributes]
     C --> V[Stock, variants, media and listing policy]
@@ -47,3 +47,5 @@ Use the isolated `dev` environment only. The integration smoke script refuses an
 Publication holds the plugin database row with `FOR UPDATE NOWAIT` for the entire build transaction, shared with configuration writes. Immutable XML and JSON objects use `shopware.filesystem.private`; the seventh internal table `stpi_bz_feed_artifact` atomically switches the manifest pointer on commit. Independent connections cannot publish competing feeds concurrently. Failed writes leave the previous pointer intact. Workers must share the same database and private filesystem adapter. GET requests verify the size and SHA-256 into a bounded temporary snapshot before serving bytes; HEAD/304 check metadata without generating a feed. Scheduled garbage collection preserves current/previous versions, retains other objects for 24 hours, and conservatively keeps a whole feed when its current manifest is unreadable. No local path from a filesystem adapter is required.
 
 Native sales-channel lookups can omit deleted or invisible explicit selections. The catalogue preserves diagnostic placeholders for these IDs instead of silently losing them. Sold/unavailable/excluded states are deliberate local exclusions; other invalid rows hold publication. Empty/mass removal safeguards still apply. The first retained account/feed/location defines Basic scope; every operation checks additional scopes against current native entitlements.
+
+Exports use a native ID-only stream query with no exact total and a binary UUID cursor. Detail hydration is restricted to each selected batch of at most 500 IDs and retains native sales-channel prices/visibility. One sales-channel context is reused per traversal, while entitlements are rechecked per batch. Manual selection reads scalar IDs once and loads the same bounded detail batches. The UI retains its separate page/count contract. Catalog reads are not a database-wide snapshot of concurrent merchant product edits.

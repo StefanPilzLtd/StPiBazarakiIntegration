@@ -8,3 +8,4 @@ Initial independent native integration implementation. No public release or Stor
 - Private Flysystem artifacts with a transactional database pointer, cross-feed locking, verified read snapshots and scheduled orphan cleanup.
 - Safe CSV streaming, bounded image temporary files and defensive uninstall dependency checks.
 - Reproducible CLI 0.21.0 validation, YAML service/routes and generated DE/EN/EL Store resources for local evaluation.
+- Native 500-product export batches with binary UUID cursors, bounded ID selection and ID-only detail hydration; avoids repeated exact counts and growing offsets.

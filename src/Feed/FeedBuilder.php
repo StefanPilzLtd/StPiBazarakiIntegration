@@ -30,33 +30,26 @@ final readonly class FeedBuilder
         $count = 0;
         $invalid = 0;
         $excluded = 0;
-        $selectedIds = $feed->getProductStreamId() === null ? $this->config->selectedProductIds($id) : null;
-        $listings = function () use ($feed, $context, $selectedIds, &$ids, &$physical, &$fingerprints, &$errors, &$count, &$invalid, &$excluded): \Generator {
-            for ($page = 1;;++$page) {
-                $batch = $this->catalog->page($feed, $context, $page, 100, '', $selectedIds);
-                foreach ($batch['items'] as $listing) {
-                    ++$count;
-                    if (in_array($listing['localState'], ['excluded', 'sold', 'unavailable'], true)) {
-                        ++$excluded;
-                        continue;
-                    }
-                    if ($listing['errors'] !== []) {
-                        ++$invalid;
-                        foreach ($listing['errors'] as $code) {
-                            $errors[$code] = ($errors[$code] ?? 0) + 1;
-                        }continue;
-                    }
-                    if (isset($ids[$listing['externalId']]) || isset($physical[$listing['physicalItemId']]) || isset($fingerprints[$listing['deduplicationKey']])) {
-                        throw new IntegrationException('duplicate_physical_item', 409);
-                    }
-                    $ids[$listing['externalId']] = true;
-                    $physical[$listing['physicalItemId']] = true;
-                    $fingerprints[$listing['deduplicationKey']] = true;
-                    yield $listing;
+        $listings = function () use ($feed, $context, &$ids, &$physical, &$fingerprints, &$errors, &$count, &$invalid, &$excluded): \Generator {
+            foreach ($this->catalog->iterate($feed, $context) as $listing) {
+                ++$count;
+                if (in_array($listing['localState'], ['excluded', 'sold', 'unavailable'], true)) {
+                    ++$excluded;
+                    continue;
                 }
-                if ($page * 100 >= $batch['total']) {
-                    break;
+                if ($listing['errors'] !== []) {
+                    ++$invalid;
+                    foreach ($listing['errors'] as $code) {
+                        $errors[$code] = ($errors[$code] ?? 0) + 1;
+                    }continue;
                 }
+                if (isset($ids[$listing['externalId']]) || isset($physical[$listing['physicalItemId']]) || isset($fingerprints[$listing['deduplicationKey']])) {
+                    throw new IntegrationException('duplicate_physical_item', 409);
+                }
+                $ids[$listing['externalId']] = true;
+                $physical[$listing['physicalItemId']] = true;
+                $fingerprints[$listing['deduplicationKey']] = true;
+                yield $listing;
             }
         };
         try {

@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace StPiBazarakiIntegration\Catalog;
 
-use Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity;
+use Shopware\Core\Content\Product\SalesChannel\{SalesChannelProductCollection, SalesChannelProductEntity};
 use Shopware\Core\Content\ProductStream\Service\AbstractProductStreamBuilder;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\{Criteria,Sorting\FieldSorting};
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\{ContainsFilter, EqualsAnyFilter, EqualsFilter};
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\{ContainsFilter, EqualsAnyFilter, EqualsFilter, RangeFilter};
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\SalesChannel\Context\AbstractSalesChannelContextFactory;
 use Shopware\Core\System\SalesChannel\Entity\SalesChannelRepository;
+use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use StPiBazarakiIntegration\Availability\AvailabilityPolicy;
 use StPiBazarakiIntegration\Configuration\ConfigurationService;
 use StPiBazarakiIntegration\Core\Content\{FeedEntity,ListingOverrideEntity};
@@ -38,10 +39,7 @@ final readonly class ProductCatalog
         $requestedIds = [];
         $limit = max(1, min(100, $limit));
         $page = max(1, min(1000000, $page));
-        $salesContext = $this->contexts->create(Uuid::randomHex(), $feed->getSalesChannelId(), ['languageId' => $feed->getLanguageId()]);
-        if ($salesContext->getCurrency()->getIsoCode() !== 'EUR' || $salesContext->getTaxState() !== 'gross') {
-            throw new IntegrationException('gross_eur_sales_channel_required');
-        }
+        $salesContext = $this->salesContext($feed);
         $criteria = (new Criteria())->setLimit($limit)->setOffset(($page - 1) * $limit)->setTotalCountMode(Criteria::TOTAL_COUNT_MODE_EXACT)->addSorting(new FieldSorting('id'));
         $criteria->addAssociations(['cover.media','media.media','categories','manufacturer','properties.group','options.group']);
         if ($feed->getProductStreamId() !== null) {
@@ -67,7 +65,90 @@ final readonly class ProductCatalog
             $criteria->addFilter(new ContainsFilter('name', mb_substr($search, 0, 100)));
         }
         $result = $this->products->search($criteria, $salesContext);
-        $ids = $result->getEntities()->getIds();
+        return ['total' => $selectedTotal ?? $result->getTotal(), 'items' => $this->mapBatch($result->getEntities(), $feed, $context, $requestedIds)];
+    }
+
+    /**
+     * Read native IDs in bounded batches, then hydrate only those products. Export
+     * never repeats an exact catalog count or advances a growing SQL OFFSET.
+     *
+     * @return \Generator<int, array<string,mixed>>
+     */
+    public function iterate(FeedEntity $feed, Context $context): \Generator
+    {
+        $this->config->assertFeedEntitlements($feed, $context);
+        $salesContext = $this->salesContext($feed);
+        if ($feed->getProductStreamId() === null) {
+            $selectedIds = $this->config->selectedProductIds($feed->getId());
+            foreach (array_chunk($selectedIds, 500) as $ids) {
+                $this->config->assertFeedEntitlements($feed, $context);
+                yield from $this->loadBatch($ids, $feed, $context, $salesContext);
+            }
+            return;
+        }
+
+        $criteria = (new Criteria())->setLimit(500)->setOffset(0)->setTotalCountMode(Criteria::TOTAL_COUNT_MODE_NONE)->addSorting(new FieldSorting('id'));
+        $criteria->addFields(['id']);
+        $this->streams->enrichCriteria($criteria, $feed->getProductStreamId(), $context);
+        $cursor = null;
+        while (true) {
+            $this->config->assertFeedEntitlements($feed, $context);
+            $selection = clone $criteria;
+            if ($cursor !== null) {
+                // DAL RangeFilter parameters compare the binary UUID column directly.
+                $selection->addFilter(new RangeFilter('id', [RangeFilter::GT => Uuid::fromHexToBytes($cursor)]));
+            }
+            $ids = $this->products->searchIds($selection, $salesContext)->getIds();
+            if ($ids === []) {
+                return;
+            }
+            foreach ($ids as $id) {
+                if (!Uuid::isValid($id) || ($cursor !== null && strcmp($id, $cursor) <= 0)) {
+                    throw new IntegrationException('catalog_cursor_did_not_advance', 409);
+                }
+            }
+            if (count(array_unique($ids)) !== count($ids)) {
+                throw new IntegrationException('catalog_cursor_did_not_advance', 409);
+            }
+            sort($ids, SORT_STRING);
+            $cursor = $ids[array_key_last($ids)];
+            yield from $this->loadBatch($ids, $feed, $context, $salesContext);
+            if (count($ids) < 500) {
+                return;
+            }
+        }
+    }
+
+    private function salesContext(FeedEntity $feed): SalesChannelContext
+    {
+        $salesContext = $this->contexts->create(Uuid::randomHex(), $feed->getSalesChannelId(), ['languageId' => $feed->getLanguageId()]);
+        if ($salesContext->getCurrency()->getIsoCode() !== 'EUR' || $salesContext->getTaxState() !== 'gross') {
+            throw new IntegrationException('gross_eur_sales_channel_required');
+        }
+        return $salesContext;
+    }
+
+    /**
+     * @param list<string> $ids
+     *
+     * @return list<array<string,mixed>>
+     */
+    private function loadBatch(array $ids, FeedEntity $feed, Context $context, SalesChannelContext $salesContext): array
+    {
+        $criteria = (new Criteria($ids))->setLimit(count($ids))->setTotalCountMode(Criteria::TOTAL_COUNT_MODE_NONE);
+        $criteria->addAssociations(['cover.media', 'media.media', 'categories', 'manufacturer', 'properties.group', 'options.group']);
+        $products = $this->products->search($criteria, $salesContext)->getEntities();
+        return $this->mapBatch($products, $feed, $context, $ids);
+    }
+
+    /**
+     * @param list<string> $requestedIds
+     *
+     * @return list<array<string,mixed>>
+     */
+    private function mapBatch(SalesChannelProductCollection $products, FeedEntity $feed, Context $context, array $requestedIds): array
+    {
+        $ids = $products->getIds();
         $overrides = [];
         if ($ids !== []) {
             $rows = $this->config->repository('override')->search((new Criteria())->addFilter(new EqualsFilter('feedId', $feed->getId()), new EqualsAnyFilter('productId', $ids)), $context);
@@ -79,7 +160,7 @@ final readonly class ProductCatalog
         }
         // Query every mapping relevant to this product batch; a UI page limit must not truncate export mappings.
         $categoryIds = [];
-        foreach ($result->getEntities() as $product) {
+        foreach ($products as $product) {
             $categoryIds = [...$categoryIds, ...($product->getCategoryIds() ?? [])];
         }
         $mappings = [];
@@ -109,13 +190,13 @@ final readonly class ProductCatalog
             }
         }
         $items = [];
-        foreach ($result->getEntities() as $product) {
+        foreach ($products as $product) {
             $items[] = $this->map($product, $feed, $overrides[$product->getId()] ?? [], $mappings, $locations);
         }
         foreach (array_diff($requestedIds, $ids) as $missingId) {
             $items[] = ['id' => $missingId, 'productId' => $missingId, 'productNumber' => $missingId, 'title' => '', 'description' => '', 'price' => null, 'currency' => 'EUR', 'category' => '', 'attributes' => [], 'images' => [], 'localState' => 'unavailable', 'remoteState' => null, 'errors' => ['product_missing_or_unavailable']];
         }
-        return ['total' => $selectedTotal ?? $result->getTotal(),'items' => $items];
+        return $items;
     }
     /**
      * @param array<string,mixed> $override
