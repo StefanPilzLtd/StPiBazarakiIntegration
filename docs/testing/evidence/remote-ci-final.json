@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-25",
+  "commit": "cb3604bf979a33c229a1e28e56707b3995b2d663",
+  "pullRequest": 8,
+  "runId": 45695745624,
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "integration-tests",
+      "conclusion": "failure",
+      "executedSteps": 0
+    },
+    {
+      "name": "php-and-admin-quality (8.4, 6.7.16.2)",
+      "conclusion": "failure",
+      "executedSteps": 0
+    },
+    {
+      "name": "business-coverage",
+      "conclusion": "failure",
+      "executedSteps": 0
+    }
+  ],
+  "annotations": [
+    "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+  ],
+  "localPassed": true,
+  "remoteCiPassed": false
+}

@@ -10,7 +10,6 @@
     "completeLocalIntegrationMatrix",
     "completeBrowserAndLocaleMatrix",
     "fullStorefrontRegression",
-    "privateRemoteRepository",
     "remoteCiPassed",
     "storeAccountDraftVerified",
     "manufacturerLicenseAndPricingApproved"

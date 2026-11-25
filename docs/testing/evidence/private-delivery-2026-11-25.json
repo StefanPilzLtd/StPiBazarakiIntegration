@@ -1,0 +1,26 @@
+{
+  "repositoryPrivate": true,
+  "sourceCommit": "cb3604bf979a33c229a1e28e56707b3995b2d663",
+  "branch": "feature/complete-business-xml",
+  "pullRequestNumber": 8,
+  "draftReleaseId": 458617595,
+  "draft": true,
+  "prerelease": true,
+  "tagName": "v1.0.0-candidate.20261125",
+  "assets": [
+    {
+      "id": 793041892,
+      "name": "StPiBazarakiIntegration-1.0.0.zip",
+      "size": 853480,
+      "digest": "sha256:3a53941f3dd9492dadf85b2d04007b90393d8bf87f40e9220d6cf88de3d2b405"
+    },
+    {
+      "id": 793041964,
+      "name": "StPiBazarakiIntegration-1.0.0.zip.sha256",
+      "size": 100,
+      "digest": "sha256:d66ba9d962f55e9014bfb7cdeda7184d15816d317faf238a4c1ec98dd39a309f"
+    }
+  ],
+  "productionApproved": false,
+  "publicRelease": false
+}
