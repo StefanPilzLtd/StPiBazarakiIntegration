@@ -56,11 +56,17 @@ function check(condition, name) { results.push({ name, passed: !!condition }); i
         check(await page.locator('#recoverMail').isVisible(), 'Password recovery: native form available without sending mail');
         await navigate('/', 'Anonymous repeated home request');
         check((await page.locator('h1').innerText()).trim() === snapshots.homeHeading, 'Repeated home: heading stable');
+        await navigate('/navigation/' + fixture.categoryId, 'Category listing');
+        snapshots.categoryProductPresent = await page.locator('.product-box').filter({ hasText: 'Synthetic laptop' }).count() > 0;
+        check(snapshots.categoryProductPresent, 'Category: native product card remains visible');
+        await navigate('/search?search=Synthetic%20laptop', 'Product search');
+        snapshots.searchProductPresent = await page.locator('.product-box').filter({ hasText: 'Synthetic laptop' }).count() > 0;
+        check(snapshots.searchProductPresent, 'Search: native product card remains visible');
         check(errors.length === 0, `No browser page errors (${errors.length})`);
         if (mode === 'active') {
             const baseline = JSON.parse(fs.readFileSync(path.join(root, 'artifacts/storefront-inactive.json')));
             check(baseline.status === 'passed', 'Comparison: inactive baseline passed');
-            check(JSON.stringify(snapshots) === JSON.stringify(baseline.snapshots), 'Comparison: headings, gross price, canonical URL and cart product count unchanged with active plugin');
+            check(JSON.stringify(snapshots) === JSON.stringify(baseline.snapshots), 'Comparison: headings, gross price, canonical URL, cart, category and search results unchanged with active plugin');
         }
     } finally { await context.close(); await browser.close(); }
 })().then(() => {
