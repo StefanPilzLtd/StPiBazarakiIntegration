@@ -16,7 +16,7 @@ $source = realpath($pluginRoot.'/src');
 if ($source === false) {
     throw new RuntimeException('Source path missing');
 }
-if ($mode === 'storage') {
+if (in_array($mode, ['storage', 'queue-reliability'], true)) {
     // Test collector scope only; production code never checks this constant.
     define('BAZARAKI_COVERAGE_IN_PROCESS', true);
 }
@@ -28,8 +28,8 @@ try {
     $result = (static function (string $script): mixed {
         return require $script;
     })(__DIR__.'/'.$mode.'.php');
-    if ($mode === 'storage' && $result !== 0) {
-        throw new RuntimeException('Native storage integration failed; coverage is not eligible for release evidence');
+    if (in_array($mode, ['storage', 'queue-reliability'], true) && $result !== 0) {
+        throw new RuntimeException('Native integration failed; coverage is not eligible for release evidence');
     }
 } catch (Throwable $error) {
     $failure = $error;

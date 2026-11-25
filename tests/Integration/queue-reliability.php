@@ -145,4 +145,8 @@ try {
 $report = ['status' => $failure === null ? 'passed' : 'failed', 'assertions' => count($checks), 'checks' => $checks, 'error' => $failure, 'scope' => 'three native database sessions; private Flysystem pointer and persistent job completion share one actual transaction; disabled synthetic fixture only', 'remoteTests' => false, 'checkedAt' => gmdate('c')];
 file_put_contents(__DIR__.'/../../artifacts/queue-reliability.json', json_encode($report, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT)."\n");
 echo json_encode($report, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT), PHP_EOL;
-exit($failure === null ? 0 : 1);
+$status = $failure === null ? 0 : 1;
+if (defined('BAZARAKI_COVERAGE_IN_PROCESS') && BAZARAKI_COVERAGE_IN_PROCESS === true) {
+    return $status;
+}
+exit($status);
