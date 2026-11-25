@@ -1,6 +1,6 @@
 # Merchant guide
 
-**Development build 1.0.0. No production release or operator approval.** Public feed delivery is intentionally disabled until the full Bazaraki XML contract and controlled test import are confirmed. The screens support local preparation and validation now.
+**Development build 1.0.0. No production release or operator approval.** XML generation and HTTPS delivery use an explicitly confirmed per-feed merchant format. A complete default Bazaraki schema and controlled import acceptance remain unconfirmed.
 
 ## Accounts and prerequisites
 
@@ -19,7 +19,7 @@ Use a staging shop and the exact reviewed ZIP. Install/activate through Shopware
 
 Open Catalogues → Bazaraki Listing Manager → Setup. The assistant guides you through 18 selectable steps with Back/Next navigation. It distinguishes saved local settings, preview and local validation from pending operator checks. It does not confirm a business account, XML permission or import. Choose New feed to begin a new form; saved feeds remain intact. Create a merchant label, then choose the actual locality from documented IDs. Never choose an invented branch. Choose a gross-price EUR sales channel and a configured listing language. Save one Basic feed. Choose a dynamic product group or explicitly opt products in through their Bazaraki product-detail tab. An empty group selection never silently exports all products. Basic has no artificial product-count cap.
 
-Public activation is currently blocked. There is no fake connection test or API-password field. After the operator contract is implemented, merchant account/import approval, ownership and image review must be confirmed before activation. Give a feed URL to Bazaraki only as part of an authorized import procedure.
+Configure and confirm the merchant XML format in the feed editor, then confirm merchant account/import approval, ownership and image review before activation. See XML format and activation below. Give the feed URL to Bazaraki only as part of an authorized import procedure.
 
 ## Category and attribute mapping
 
@@ -41,11 +41,11 @@ Products & listings is paginated and searchable. Preview the actual selected pro
 
 A completed local validation report shows selected, valid and invalid counts. A ready local record is not a published, moderated or paid Bazaraki advertisement. Export a local CSV diagnostic report if required; dangerous formula prefixes are escaped. Reports never contain feed tokens.
 
-Generation uses streaming batches, a database lock and a transactional pointer to immutable objects in Shopware’s private filesystem. Normal downloads verify the entire file before serving a snapshot. Empty, failed, duplicate or unusually reduced output cannot replace the previous valid artifact. Invalid selected goods hold publication rather than silently changing existing ads. Known transport activation remains blocked; no production import or remote deletion behavior has yet been tested.
+Generation uses streaming batches, a database lock and a transactional pointer to immutable objects in Shopware’s private filesystem. Normal downloads verify the entire file before serving a snapshot. Empty, failed, duplicate or unusually reduced output cannot replace the previous valid artifact. Invalid selected goods hold publication rather than silently changing existing ads. No production import or remote deletion behavior has yet been tested.
 
 ## Background validation and generation
 
-Start local validation explicitly from Overview. The job is first accepted for background processing. **Accepted does not mean completed or successful.** You can open other screens and continue working. XML generation uses the same process once its official prerequisites are met. It remains blocked in this evaluation build.
+Start local validation explicitly from Overview. The job is first accepted for background processing. **Accepted does not mean completed or successful.** You can open other screens and continue working. XML generation uses the same process for enabled feeds with a confirmed format and merchant review flags.
 
 The Background processing card shows Waiting, Processing, Completed locally, Stopped with an error or Cancelled. During processing it displays actual checked, valid, invalid and excluded product counts once those counts are available. It does not invent a percentage or estimated completion time. A job that keeps waiting needs an administrator to check Shopware background processing; repeatedly clicking does not replace a running worker.
 
@@ -71,7 +71,7 @@ Local cost scenarios distinguish merchant-entered costs from platform data. Baza
 
 ## Upgrade, downgrade, cancellation and errors
 
-Use the official Shopware licence refresh and account controls. Real wildcard tests are still required. On entitlement loss, dependent work stops and configurations are preserved. A feed depending on a lost paid feature is held at its last valid version; do not assume it continues to update stock. Review existing ads in Bazaraki. An unaffected Basic feed remains independent of premium purchases once the official transport is approved.
+Use the official Shopware licence refresh and account controls. Real wildcard tests are still required. On entitlement loss, dependent work stops and configurations are preserved. A feed depending on a lost paid feature is held at its last valid version; do not assume it continues to update stock. Review existing ads in Bazaraki. An unaffected Basic feed remains independent of premium purchases with a confirmed merchant XML format.
 
 For invalid data, correct the indicated category, condition, location, text, price or media issue and validate again. For excessive removals, compare the selected assortment and the previous snapshot before changing limits. Never replace a missing data source with an empty feed. Consult the release report for known blockers instead of retrying unconfirmed live imports.
 
@@ -85,3 +85,7 @@ Support: https://stefanpilz.ltd/kontakt. Share versions and anonymized codes; ne
 Sold, explicitly excluded and unavailable products are tracked as local exclusions; invalid available products hold a rebuild. Any reduction is additionally protected by the removal threshold. A completely empty selection never replaces the last valid feed. In particular, removal of the final sold item must be resolved manually with the operator. These local states do not confirm remote deletion.
 
 Cancellation is available until final saving begins. Once completion has started, cancellation is rejected and status tracking continues until the result is available.
+
+## XML format and activation
+
+Open XML format in the feed editor. Enter the root, item, six mandatory scalar fields, image and attribute element names from your merchant template. Enter its source and version, inspect the structure preview and explicitly confirm the format. The server binds confirmation to its exact hash; every format change requires confirmation again. Source references are stored only and never fetched or treated as official validation. Confirm business import access, ownership and photograph review, enable and save the feed, then generate it. Only an enabled feed with a confirmed profile can generate and deliver XML over HTTPS. No Bazaraki API key is needed for XML delivery. Bazaraki must enable the business import; local success does not establish acceptance.

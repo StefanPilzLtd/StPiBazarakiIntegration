@@ -33,8 +33,8 @@
         "lokal getestet",
         "gegen Mock getestet"
       ],
-      "evidence": "tests/Unit/FeedTest.php",
-      "scope": "Ausschließlich synthetischer Transportvertrag geprüft. Bundled-Vertrag absichtlich unvollständig."
+      "evidence": "docs/developer/xml-contract-profile.md",
+      "scope": "Pro Feed konfigurierbares, streng geprüftes und hashbestätigtes Händlerformat; native Generierung ohne DI-Eingriff. Lokale Tests verwenden ausdrücklich synthetische Tags. Kein offizielles Standardformat oder Betreiberimport behauptet."
     },
     {
       "feature": "Öffentlicher Feed-Abruf",
@@ -42,8 +42,8 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "docs/testing/evidence/storage-integration.json",
-      "scope": "Native geschützte Route und Hash-verifizierter Snapshot implementiert; HTTP-Schlüsselwiderruf/disabled-503 geprüft. Kein offiziell gültiges Bazaraki-Artefakt ausgeliefert."
+      "evidence": "docs/testing/evidence/merchant-feed.json",
+      "scope": "15 native Prüfungen: tatsächliche Generierung, GET200, HEAD200, ETag304, HTTP426, Tokenrotation und bytegleicher letzter gültiger Feed bei Neubaufehler. Direkte HTTPS-Request-Objekte, kein TLS-Netzwerk oder offizieller Import."
     },
     {
       "feature": "Kategorie-/Attributprüfung",
@@ -61,8 +61,8 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "tests/Integration/smoke.php",
-      "scope": "79 native DAL-Assertions im realen Shopware 6.7.16.2; decken mehrere Funktionen ab. Vollständige Varianten-/Vererbungsmatrix offen."
+      "evidence": "docs/testing/evidence/variants-pricing.json",
+      "scope": "28 native Prüfungen für Eltern/Kind-Vererbung, Stock/minPurchase/Buffer, EUR-Bruttopreis, Medien, Regelhierarchie und XML-Konfiguration. Premium nur expliziter Testprozess; keine offizielle IAP-Lizenz."
     },
     {
       "feature": "Bestand / verkauft / deaktiviert / fehlend",
@@ -99,8 +99,8 @@
         "lokal getestet",
         "gegen Mock getestet"
       ],
-      "evidence": "tests/Unit/DomainTest.php",
-      "scope": "Reale Basic-Sperre geprüft; Premium nur Test-Provider. Umfangreiche Regelhierarchie nicht vollständig."
+      "evidence": "docs/developer/listing-rules.md",
+      "scope": "Implementierte feldweise Hierarchie Feed/Standort/Kategorie/Kombination/Produkt, maximal200Regeln, Priorität und strikte Konflikterkennung. Rechte und IAP werden zusätzlich serverseitig geprüft."
     },
     {
       "feature": "Bildoptimierung",
@@ -137,8 +137,8 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "docs/testing/evidence/browser-editors-acl.json",
-      "scope": "180 Checks in sechs nativen Admin-Suiten: 23 Haupt-, 20 Locale/Produktdetail-, 18 Mapping/Bulk-, 51 Editoren/ACL- und 38 Onboarding- und 30 Hintergrundjob-Prüfungen. Tatsächliche HTTP-403, Lesefehler, Schreibfehler und Wiederherstellung geprüft. Docker- und Host-Browserumgebungen getrennt dokumentiert; vollständige Premium-/Sprachmatrix offen."
+      "evidence": "docs/testing/evidence/browser-finalization.json",
+      "scope": "Finaler vollständiger7-Suiten-Harness:203Basic-Checks; zusätzlich20positive Premiumeditor-Checks und4native HTTP-Prüfungen nach Testprovider-Rückbau. Echte Benutzer/Rollen/DAL/Worker; keine Routenmocks. HostPlaywright1.58/Chromium145.0.7632.6."
     },
     {
       "feature": "Signierte Core-IAP-Prüfung",
@@ -167,7 +167,7 @@
         "aufgrund fehlender Berechtigungen blockiert"
       ],
       "evidence": "docs/partner/bazaraki/status.md",
-      "scope": "Englische Anfrage einmal am 24.11.2026 um 20:32 UTC über das offizielle Pro-Formular eingereicht; HTTP 200 und sichtbare Erfolgsbestätigung. Automatische Eingangsbestätigung vom Hersteller übermittelt; fachliche Antwort ausstehend; keine Registrierung, XML-Freigabe oder Zertifizierung."
+      "scope": "Hersteller hat Betreiberantwort übermittelt: XML für berechtigte Geschäftskonten; keine API. Kein Testkonto, keine projektbezogene XML-Freigabe oder Zertifizierung erhalten."
     },
     {
       "feature": "Privates GitHub / Remote-CI",
@@ -175,8 +175,8 @@
         "implementiert",
         "aufgrund fehlender Berechtigungen blockiert"
       ],
-      "evidence": ".github/workflows/quality.yml",
-      "scope": "Lokales Git und Workflows vorhanden; erneuter App-Zugriff auf das vorgesehene private Repository liefert 404. Kein erreichbares Remote und kein Remote-CI-Lauf."
+      "evidence": "docs/testing/evidence/github-remote-2026-11-25.json",
+      "scope": "Privates Repository angelegt und Ausgangsstand gepusht. Actions lehnt Jobs wegen Kontoabrechnung vor Schritt1 ab; privater Branchschutz verlangt GitHub Pro. Keine bezahlte oder öffentliche Änderung vorgenommen."
     },
     {
       "feature": "Store-/Marketing-/IAP-Texte",
@@ -204,7 +204,7 @@
         "lokal getestet"
       ],
       "evidence": "docs/testing/evidence/storefront-active.json",
-      "scope": "Finaler Stand auf 6.7.16.2: 33 inaktive +35 aktive Checks für Kategorie/Suche, Preis, Canonical, Warenkorb und Checkout-Einstieg bestanden. Keine Bestellung/Kontoanlage/E-Mail; vollständige Zahlungs-/Proxy-Cache-/Sprachmatrix offen."
+      "scope": "Aktueller Stand:33inaktive+35aktive native Checks zu Home,Produkt/Preis,Canonical,Kategorie,Suche,Warenkorb,Checkout-Einstieg,Login/Recovery. Keine Bestellung/Kontoanlage/E-Mail/externe Zahlung; kein vollständiger Zahlungs-/Proxy-Cache-Nachweis."
     },
     {
       "feature": "Mapping-Oberfläche und lokale Mehrfachauswahl",
@@ -240,7 +240,7 @@
         "lokal getestet"
       ],
       "evidence": "docs/testing/evidence/business-coverage.json",
-      "scope": "309 Unit-Tests/1142 Assertions; Geschäftslogik 1290/1367 = 94,37 %, Full Runtime 1371/1486 = 92,26 %. Unverändertes 90-%-Gate bestanden. Native CLI 0.21.0 mit vollständiger Standardprüfung und Store-Compliance: null Befunde, keine Baseline/Ausschlüsse."
+      "scope": "382Unit-Tests/1259Assertions;1471/1551=94,84%Geschäftslogik und1553/1670=92,99%gesamte Runtime. Unverändertes90%-Gate mit fünf aktuellen nativen Berichten. Vollständige CLI0.21.0:keine Befunde/Toolfehler/Baseline/Ausblendungen."
     },
     {
       "feature": "Geführtes Onboarding und Neuer-Feed-Reset",
@@ -249,7 +249,7 @@
         "lokal getestet"
       ],
       "evidence": "docs/testing/evidence/browser-onboarding.json",
-      "scope": "18 frei wählbare Schritte, Zurück/Weiter und kontextbezogene Formulare. Lokale Konfiguration und echte Validierung getrennt von ausstehender Betreiberfreigabe. 37 Checks inklusive Identitäts-/Status-/Schlüsselreset und Viewer-403."
+      "scope": "18frei wählbare Schritte, Zurück/Weiter, lokale Konfiguration und Validierung getrennt von Betreiberfreigabe.38aktuelle Browserchecks inklusive Identitäts-/Status-/Schlüsselreset und Viewer403."
     },
     {
       "feature": "Native ZIP-Update- und Lifecycle-Abnahme",
@@ -257,8 +257,8 @@
         "implementiert",
         "lokal getestet"
       ],
-      "evidence": "docs/testing/evidence/archive-lifecycle.json",
-      "scope": "7 Updatechecks zwischen zwei unveröffentlichten 1.0.0-Kandidaten und 12 Lifecyclechecks in sechs Phasen; 99 Dateien bytegenau. Separater frischer Core/DB; keine künftige öffentliche Versions-Upgradegarantie."
+      "evidence": "docs/testing/evidence/archive-final-2026-11-25.json",
+      "scope": "100exakte Dateien und zwölf Lifecycleprüfungen in sechs Phasen des finalen ZIPs. Separater frisch vorbereiteter Core/DB, keine Checkout-Source-Ausweichlösung. Frühere sieben Updatechecks bleiben historisch; keine öffentliche Upgradegarantie."
     },
     {
       "feature": "Native Katalog- und Feed-Lastmessung",
@@ -284,7 +284,7 @@
         "nicht verfügbar"
       ],
       "evidence": "docs/developer/release-gates.json",
-      "scope": "Produktionsfreigabe fehlt. Externe XML-/IAP-/Store-/GitHub-Voraussetzungen und vollständige interne Funktions-/Varianten-/Premium-/Regressionsmatrix sind ausdrücklich offen."
+      "scope": "Lokaler Funktionsumfang und konkrete Prüfsuiten bestanden. Betreiberimport, IAP-Katalog/Wildcard,Store-Abnahme,Nutzungs-/Markenrechte und GitHub-CI/Branchschutz-Kontoanforderungen sowie breitere Matrizen bleiben offen."
     }
   ],
   "localTestTarget": {
@@ -292,7 +292,7 @@
     "php": "8.4.19",
     "scope": "Frische Compose-Einrichtung, native Installation/Aktivierung und die ausdrücklich genannten lokalen Prüfungen; keine Produktionsfreigabe."
   },
-  "localVerification": {
+  "previousVerification": {
     "unitTests": 309,
     "unitAssertions": 1142,
     "nativeDalAssertions": 79,
@@ -365,6 +365,42 @@
       "cleanup": true,
       "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
       "evidence": "docs/testing/evidence/performance-native.json"
+    }
+  },
+  "currentVerification": {
+    "unitTests": 382,
+    "unitAssertions": 1259,
+    "nativeVariantsAndXmlConfigurationAssertions": 28,
+    "nativeMerchantFeedAssertions": 15,
+    "finalArchive": "docs/testing/evidence/archive-final-2026-11-25.json",
+    "fullStoreCli": "docs/testing/evidence/shopware-cli-full.json",
+    "browserAndCoverage": "passed on current source; see browser-finalization.json and native-finalization.json",
+    "nativeHttpFieldAclAssertions": 20,
+    "nativeAssertionsTotal": 245,
+    "adminBrowserChecks": 223,
+    "nativeEntitlementResetChecks": 4,
+    "basicBrowserChecks": 203,
+    "premiumBrowserChecks": 20,
+    "storefront": {
+      "inactiveChecks": 33,
+      "activeChecks": 35,
+      "passed": true
+    },
+    "coverage": {
+      "business": 94.84,
+      "fullRuntime": 92.99,
+      "minimum": 90,
+      "passed": true
+    },
+    "archiveSha256": "3a53941f3dd9492dadf85b2d04007b90393d8bf87f40e9220d6cf88de3d2b405",
+    "consoleAudit": {
+      "views": 6,
+      "coreLoginDeprecations": 1,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "httpErrors": 0,
+      "scope": "bounded en-GB audit, see admin-console-audit.json"
     }
   }
 }

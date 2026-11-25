@@ -2,8 +2,8 @@
     "stpi-bazaraki": {
         "title": "Bazaraki Listing Manager",
         "description": "Prepare product data and listings for Bazaraki",
-        "contractNotice": "Development status: the complete XML contract and controlled Bazaraki test import still require confirmation. Public feeds remain disabled.",
-        "localOnly": "This overview shows local Shopware data. Listing views, moderation and leads are not retrieved from Bazaraki.",
+        "contractNotice": "Manage Bazaraki Business XML data from Shopware. Bazaraki must approve XML imports for your merchant account.",
+        "localOnly": "This overview shows your Shopware selection and XML processing. Bazaraki does not provide an API for listing status, moderation, statistics, leads or messages.",
         "noPublishProof": "A valid local listing does not prove publication on Bazaraki.",
         "overview": "Overview",
         "setup": "Setup",
@@ -28,7 +28,7 @@
         "stepAccount": "Confirm Bazaraki Business and XML eligibility with Bazaraki; configure the merchant and actual location.",
         "stepMap": "Select a gross EUR sales channel and language. Map the product group, category and required attributes.",
         "stepValidate": "Review previews and local validation. Confirm images, condition and availability.",
-        "stepTest": "After the interface contract is confirmed, arrange an unpublished test import with Bazaraki.",
+        "stepTest": "Arrange your first import with Bazaraki before allowing live advertisements or charges.",
         "accounts": "Merchant accounts",
         "account": "Merchant account",
         "locations": "Locations",
@@ -42,7 +42,7 @@
         "removalLimit": "Maximum removals (%)",
         "selectionNotice": "Without a product group, only explicitly opted-in products are selected. Variants require a representative selection.",
         "rotateToken": "Rotate feed key",
-        "tokenNotice": "This URL is confidential and shown only once. The previous key is immediately invalid. Feed retrieval stays disabled until approval.",
+        "tokenNotice": "This URL is confidential and shown only once. The previous key becomes invalid immediately. Bazaraki can retrieve the last valid XML only when delivery is enabled.",
         "shopwareCategory": "Shopware category",
         "bazarakiCategory": "Bazaraki category",
         "attributeNotice": "Required fields are marked *. Choose a fixed value, a product custom field or a property group for each attribute.",
@@ -67,7 +67,7 @@
         "fixed": "Fixed surcharge in EUR",
         "templates": "Text templates",
         "template": "Template",
-        "premiumNotice": "Preview requires a valid Shopware IAP entitlement. Product and shop prices are unchanged.",
+        "premiumNotice": "These tools require the corresponding active Shopware IAP entitlement. They change only Bazaraki data; Shopware product text and prices stay unchanged.",
         "iapNotice": "Basic remains permanently free. Paid offers are not yet registered in the Shopware Account and cannot be purchased. Prices and terms appear only in the official Shopware checkout.",
         "currentPlan": "Current plan",
         "feature": "Feature",
@@ -84,7 +84,7 @@
         "multi-account": "Multiple accounts & branches",
         "analytics": "Local analytics",
         "lead-management": "Lead management (unavailable)",
-        "helpText": "Bazaraki is a classified advertising platform. This integration does not process orders or payments. Confirm XML access, costs, image rights and listing rules with Bazaraki. Platform status requires official evidence.",
+        "helpText": "Bazaraki imports and updates advertisements by XML for eligible business accounts. Set up your feed, validate products, generate XML and provide the confidential URL through the approved merchant process. Check import results, messages and statistics in the Bazaraki account. This plugin does not process orders or payments.",
         "xmlGuide": "Official XML guide",
         "listingRules": "Listing rules",
         "saved": "Saved",
@@ -93,7 +93,7 @@
         "requestFailed": "The action could not be completed. Check configuration and permissions.",
         "errors": {
             "entitlement_required": "A valid Shopware IAP entitlement is required.",
-            "official_xml_contract_missing": "The complete official XML contract is missing. No feed was published.",
+            "official_xml_contract_missing": "Configure and confirm the XML format from the approved template for this feed. No feed has been generated.",
             "feed_disabled": "Public feed delivery is disabled.",
             "gross_eur_sales_channel_required": "Use a gross-price sales channel in EUR.",
             "removal_threshold_exceeded": "The removal limit was exceeded. The last valid feed is retained.",
@@ -106,7 +106,16 @@
             "job_configuration_changed": "Configuration changed during processing. Run local validation again for the current configuration.",
             "job_cancelled": "The background job was cancelled.",
             "job_failed": "Background processing failed. Review configuration and retry.",
-            "job_commit_in_progress": "Completion is already in progress; cancellation is no longer possible. Status tracking continues."
+            "job_commit_in_progress": "Completion is already in progress; cancellation is no longer possible. Status tracking continues.",
+            "ambiguous_listing_rule": "Conflicting rules have the same scope and priority. Change their priority or conditions.",
+            "invalid_listing_rules": "Each rule needs a category or location and at least one valid price or text action.",
+            "invalid_xml_contract": "Check the XML profile: all required elements, a source reference and valid element names are required.",
+            "merchant_review_required": "Confirm merchant approval, image review and ownership before enabling XML delivery.",
+            "action_permission_required": "Your role lacks permission to change these price or text settings.",
+            "price_out_of_bounds": "The calculated price is outside the configured limits. Review the price rule.",
+            "invalid_margin": "Enter cost and margin together, with a margin below 100 percent.",
+            "invalid_price_rule": "Check price adjustments, rounding and limits.",
+            "invalid_template": "Use only the documented template variables and plain text."
         },
         "titleTemplateLabel": "Title template for this feed",
         "descriptionTemplateLabel": "Description template for this feed",
@@ -210,7 +219,8 @@
                 "generated": "Local artifact generated in this session",
                 "validated": "Local validation passed in this session",
                 "issues": "Local validation needs review",
-                "keyCreated": "Confidential key created — feed delivery is not confirmed"
+                "keyCreated": "Confidential key created — feed delivery is not confirmed",
+                "enabled": "XML delivery enabled"
             },
             "steps": {
                 "account": {
@@ -223,7 +233,7 @@
                 },
                 "company": {
                     "title": "Business details",
-                    "body": "Check the legal company name, business contacts, branch details and image rights in the Bazaraki account. No API credentials or company approval are inferred from a local merchant name."
+                    "body": "Confirm XML import approval for this merchant account, then record it under Merchant review in the feed form. This checkbox records your confirmation; it does not obtain approval."
                 },
                 "channel": {
                     "title": "Sales channel",
@@ -259,7 +269,7 @@
                 },
                 "generate": {
                     "title": "Generate XML",
-                    "body": "Generation requires a complete officially confirmed XML contract and merchant/image/ownership review. It remains blocked here. A generated local artifact would not establish publication."
+                    "body": "After reviewing the feed and merchant permissions, generate the XML in Overview. The last valid artifact is retained if generation fails. A generated file does not confirm a Bazaraki import."
                 },
                 "validate": {
                     "title": "Validate locally",
@@ -267,7 +277,7 @@
                 },
                 "url": {
                     "title": "Confidential feed URL",
-                    "body": "In the feed form, explicitly rotate the feed key only when needed. This invalidates the old key and reveals the URL once. Keep it private. A key alone does not enable feed delivery or confirm an import."
+                    "body": "Use the feed form to create or rotate its confidential key. The URL is shown once and the previous key becomes invalid. Enable retrieval only after your merchant review; keep the URL private."
                 },
                 "handoff": {
                     "title": "Provide URL to Bazaraki",
@@ -283,7 +293,7 @@
                 },
                 "automation": {
                     "title": "Enable automation",
-                    "body": "Only enable public retrieval and scheduled operation after the official contract, merchant review and controlled test are confirmed. Feed delivery remains disabled here. Review worker operation and removal limits separately."
+                    "body": "In the feed form, confirm merchant approval, image review and ownership, then enable XML retrieval. Background processing updates enabled feeds. Review the first import with Bazaraki and keep removal limits appropriate."
                 }
             }
         },
@@ -312,7 +322,66 @@
             "refreshFailed": "The current job status could not be retrieved. No successful result is assumed. Refresh the status to resume tracking.",
             "refresh": "Refresh processing status",
             "cancel": "Cancel processing"
-        }
+        },
+        "basic": "Basic",
+        "merchantReview": "Merchant review and XML delivery",
+        "merchantReviewNotice": "Confirm these points for this feed before enabling XML retrieval. They record your own review; they do not request or grant Bazaraki approval.",
+        "businessApproved": "Bazaraki has approved this merchant account for XML imports",
+        "imageReviewed": "Images, condition and product data have been reviewed",
+        "ownershipConfirmed": "I am entitled to advertise these products and use their images",
+        "enableDelivery": "Enable XML retrieval and scheduled feed updates",
+        "deliveryNotice": "When enabled, the confidential URL serves the last valid generated feed. Failed builds keep that feed. Disabling stops retrieval and future scheduled builds; manage existing advertisements with Bazaraki.",
+        "deliveryContractMissing": "Complete the XML format from your approved merchant template and confirm it before enabling delivery.",
+        "overrideNotice": "Leave fields empty to use the feed or matching category/location rule. Product overrides take precedence.",
+        "overrideLocation": "Location override (optional)",
+        "overrideTitle": "Title override (optional)",
+        "overrideDescription": "Description override (optional)",
+        "overridePrice": "Gross EUR price override (optional)",
+        "rules": {
+            "title": "Category and location rules",
+            "notice": "Choose a category, a location, or both, and at least one price or text action. More specific rules take precedence; a higher priority resolves rules with the same scope. Conflicting rules with equal scope and priority stop validation. Product overrides take precedence. Prices are calculated once from the original gross price.",
+            "rule": "Rule",
+            "priority": "Priority",
+            "category": "Shopware category (optional)",
+            "location": "Location (optional)",
+            "usePriceRule": "Apply a price adjustment",
+            "add": "Add rule",
+            "remove": "Remove rule"
+        },
+        "xmlProfile": {
+            "title": "XML format from your Bazaraki template",
+            "notice": "Enter the XML element names exactly as specified in the import template approved for your merchant account. This extension does not assume an undocumented Bazaraki envelope. The source reference is saved for your records and is not fetched.",
+            "version": "Template name / version",
+            "source": "Template reference (HTTPS URL or urn:)",
+            "root": "Root element",
+            "item": "Advertisement element",
+            "imagesContainer": "Images container element",
+            "image": "Image URL element",
+            "attributesContainer": "Attributes container element",
+            "fields": {
+                "externalId": "Element for your external product ID",
+                "category": "Element for category ID",
+                "title": "Element for title",
+                "description": "Element for description",
+                "price": "Element for price",
+                "district": "Element for district ID"
+            },
+            "preview": "Show XML structure",
+            "previewNotice": "Structure preview with fictitious values. Compare it with your approved template. This is neither an exported product feed nor confirmation of Bazaraki acceptance.",
+            "confirm": "This XML format matches the template approved for my merchant account",
+            "confirmNotice": "Confirm only after comparing the structure with your template. Changing any format field removes this confirmation. Save before generating XML."
+        },
+        "pricingLimitsNotice": "Optional limits use the same gross EUR basis as the listing price. Enter cost and minimum margin together. Prices outside the minimum or maximum stop validation instead of being published.",
+        "pricingLimits": {
+            "cost": "Cost basis in gross EUR (optional)",
+            "marginPercent": "Minimum margin in percent (optional)",
+            "minimum": "Minimum gross EUR price (optional)",
+            "maximum": "Maximum gross EUR price (optional)"
+        },
+        "templateVariablesNotice": "Available variables: name, manufacturer, productNumber, description. Enter sample data below for the preview.",
+        "templateManufacturer": "Manufacturer",
+        "templateDescription": "Product description",
+        "generationNeedsEnable": "Before generating, complete the merchant review and explicitly enable delivery in the feed form."
     },
     "sw-privileges": {
         "additional_permissions": {

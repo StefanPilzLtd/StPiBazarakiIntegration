@@ -1,0 +1,61 @@
+{
+  "checked": "2026-11-25",
+  "completeTransportContractVerified": false,
+  "sources": [
+    {
+      "url": "https://www.bazaraki.com/business-xml-guide/",
+      "httpStatus": 200,
+      "checked": "2026-11-25",
+      "normalizedDocumentationSha256": "db28aa639517c94d9d6224c8b57dc2d7a9c71ec340e9e8be737ee260c238aabf",
+      "documentationCategoryLinks": 2066,
+      "xmlExamples": [
+        "<district>42</district>"
+      ],
+      "externalOrDownloadLinks": [],
+      "scope": "public documentation only; no listings requested and no merchant import attempted"
+    },
+    {
+      "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=263",
+      "httpStatus": 200,
+      "checked": "2026-11-25",
+      "normalizedDocumentationSha256": "49a9ca80d1ba1e1aba1fa705ca7407ac8ed1c664f705c4e9fda1977ae9fa73f2",
+      "documentationCategoryLinks": 2066,
+      "xmlExamples": [
+        "<district>42</district>",
+        "<attrs>\n                <condition>1</condition>\n                <cpu>160</cpu>\n                <gpu>10</gpu>\n                <hard-drive-type>10</hard-drive-type>\n                <make>10</make>\n                <ram>10</ram>\n                <screen-size>10</screen-size>\n                <storage>128</storage>\n            </attrs>"
+      ],
+      "externalOrDownloadLinks": [],
+      "scope": "public documentation only; no listings requested and no merchant import attempted"
+    }
+  ],
+  "verifiedElements": {
+    "district": "district locality numeric identifiers; documented example42",
+    "attributes": "attrs with documented category-specific child elements and allowed values; e.g.category263conditionrequired1Used/2New"
+  },
+  "notEstablished": [
+    "root envelope element",
+    "listing item element",
+    "external ID element and lifecycle rules",
+    "category ID element",
+    "title element and length limit",
+    "description element and length/markup rules",
+    "price/currency shape",
+    "images container and image element, size/count limits",
+    "contact/company/delivery element names",
+    "retrieval authentication",
+    "update/removal/empty-feed semantics"
+  ],
+  "officialChecker": {
+    "url": "https://www.bazaraki.com/checklink/",
+    "discoveredFrom": "https://www.bazaraki.com/help/",
+    "anonymousGetResult": "redirects to sign-in; no feed submitted"
+  },
+  "operatorReply": {
+    "source": "user-provided reply attachment, reviewed2026-11-25",
+    "xml": "eligible business accounts may import and update own advertisements",
+    "api": "no listing data, performance statistics, leads, messages, moderation or other platform APIs",
+    "collection": "automated collection prohibited",
+    "grantsMerchantAccess": false
+  },
+  "implementationDecision": "Do not invent a Bazaraki XML envelope. Keep the bundled contract incomplete. A merchant may configure and explicitly confirm its own complete transport profile per feed; the runtime records merchant_provided provenance and operatorVerified=false, never infers operator approval from a source URL, and binds confirmation to the exact profile hash. See docs/developer/xml-contract-profile.md."
+}

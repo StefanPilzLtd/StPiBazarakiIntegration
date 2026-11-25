@@ -1,14 +1,14 @@
 {
+  "date": "2026-11-25",
   "status": "passed",
-  "sourceCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac",
   "tool": "Shopware CLI 0.21.0",
   "target": "Shopware 6.7.16.2",
   "nativeAdministrationBuild": true,
   "buildOnlyExtensions": true,
-  "secondsReportedByCli": 9.319,
-  "sourceLogSha256": "1ef7fd89debb10af3f993b435bc30dff07b4c299daff9d60825daa7b0dcf36b0",
-  "javascript": "st-pi-bazaraki-integration-DVp8A9T9.js",
-  "stylesheet": "st-pi-bazaraki-integration-BN9d_tfP.css",
+  "secondsReportedByCli": 27.815,
+  "javascript": "st-pi-bazaraki-integration-CAiqHsaX.js",
+  "stylesheet": "st-pi-bazaraki-integration-BxA0aM2a.css",
   "nativeAssetsInstalledBeforeBrowser": true,
-  "note": "Native snippet discovery; only own Administration assets bundled. No Core/Storefront JS or CSS in ZIP."
+  "postBuildSourceChange": "Official Prettier formatting only in administration JS; no UI behavior change. Later corrections affect PHP mapping/ACL only.",
+  "note": "Only own compiled Administration assets packaged. No Core/Storefront JS or CSS."
 }

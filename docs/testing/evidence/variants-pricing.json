@@ -1,0 +1,123 @@
+{
+    "status": "passed",
+    "assertions": 28,
+    "results": [
+        {
+            "name": "a real child requires explicit merchant representative selection",
+            "passed": true
+        },
+        {
+            "name": "child inherits native translated name",
+            "passed": true
+        },
+        {
+            "name": "child inherits and sanitizes native translated description",
+            "passed": true
+        },
+        {
+            "name": "child inherits category IDs for native mapping",
+            "passed": true
+        },
+        {
+            "name": "child inherits actual native gross calculated price",
+            "passed": true
+        },
+        {
+            "name": "child inherits native cover and media association without duplicates",
+            "passed": true
+        },
+        {
+            "name": "representative identity is actual native family UUID",
+            "passed": true
+        },
+        {
+            "name": "actual native representative with inherited fields passes representative and availability checks",
+            "passed": true
+        },
+        {
+            "name": "representative choice keeps external identity and makes no remote success claim",
+            "passed": true
+        },
+        {
+            "name": "actual family parent remains invalid as a standalone physical item",
+            "passed": true
+        },
+        {
+            "name": "native siblings share physical identity and cannot become duplicate independent advertisements",
+            "passed": true
+        },
+        {
+            "name": "zero physical child stock is unavailable despite positive parent stock",
+            "passed": true
+        },
+        {
+            "name": "minimum purchase and security buffer apply to child physical stock",
+            "passed": true
+        },
+        {
+            "name": "exact child stock minus buffer equal to minimum purchase is available",
+            "passed": true
+        },
+        {
+            "name": "native inactive parent propagates to inheriting representative",
+            "passed": true
+        },
+        {
+            "name": "explicit native child price and description replace inherited values",
+            "passed": true
+        },
+        {
+            "name": "category plus location selects exactly one rule on actual child native gross price",
+            "passed": true
+        },
+        {
+            "name": "field-wise native category and location templates resolve independently",
+            "passed": true
+        },
+        {
+            "name": "saved per-product listing values have highest priority",
+            "passed": true
+        },
+        {
+            "name": "listing rules leave actual native shop prices unchanged",
+            "passed": true
+        },
+        {
+            "name": "merchant_review_required rejected",
+            "passed": true
+        },
+        {
+            "name": "native feed save binds exact merchant profile to server-derived fingerprint",
+            "passed": true
+        },
+        {
+            "name": "confirmed merchant profile never becomes official Bazaraki verification",
+            "passed": true
+        },
+        {
+            "name": "native state reports per-feed confirmation without global official contract claim",
+            "passed": true
+        },
+        {
+            "name": "unconfirming a profile clears its server fingerprint",
+            "passed": true
+        },
+        {
+            "name": "entitlement_required rejected",
+            "passed": true
+        },
+        {
+            "name": "downgrade retains merchant settings while blocking use",
+            "passed": true
+        },
+        {
+            "name": "all fixture changes rolled back with native and plugin row counts restored",
+            "passed": true
+        }
+    ],
+    "shopware": "v6.7.16.2",
+    "php": "8.4.19",
+    "scope": "actual native DAL inheritance, physical stock and calculated gross prices; synthetic in-process IAP provider only for premium listing logic",
+    "officialIapTests": false,
+    "remoteImportTests": false
+}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace StPiBazarakiIntegration\Configuration;
 
 use Doctrine\DBAL\Connection;
+use Shopware\Core\Framework\Api\Context\AdminApiSource;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\{Criteria,Sorting\FieldSorting};
@@ -89,13 +90,7 @@ final readonly class ConfigurationService
         if ($firstAccount === null || $firstAccount->getUniqueIdentifier() !== $feed->getAccountId()) {
             $this->guard->require(Feature::MultiAccount);
         }
-        $settings = $feed->getSettings();
-        if (!empty($settings['priceRule'])) {
-            $this->guard->require(Feature::AdvancedPricing);
-        }
-        if (!empty($settings['titleTemplate']) || !empty($settings['descriptionTemplate'])) {
-            $this->guard->require(Feature::ListingOptimizer);
-        }
+        $this->premium($feed->getSettings());
     }
     /** @param list<string> $locationIds */
     public function assertLocationEntitlements(array $locationIds, string $accountId, Context $context): void
@@ -152,6 +147,9 @@ final readonly class ConfigurationService
                 }
             }
         }
+        if (in_array($resource, ['feed', 'override'], true)) {
+            $this->assertActionPermissions($resource, $data['settings'] ?? [], $existing?->get('settings') ?? [], $context);
+        }
         if ($resource === 'account') {
             $this->keys($data['settings'], ['externalReference']);
             if (isset($data['settings']['externalReference']) && (!is_string($data['settings']['externalReference']) || strlen($data['settings']['externalReference']) > 120)) {
@@ -169,16 +167,38 @@ final readonly class ConfigurationService
             if (!is_bool($data['enabled'])) {
                 throw new IntegrationException('invalid_configuration:enabled');
             }
-            if ($data['enabled']) {
-                FeedContract::bundled()->requireComplete();
-            }
             if (isset($data['productStreamId'])) {
                 self::id((string)$data['productStreamId']);
             } else {
                 $data['productStreamId'] = null;
             }
             $s = $data['settings'];
-            $this->keys($s, ['locationId','stockBuffer','variantStrategy','removalLimitPercent','titleTemplate','descriptionTemplate','priceRule','businessApproved','imageReviewed','ownershipConfirmed']);
+            $this->keys($s, ['locationId','stockBuffer','variantStrategy','removalLimitPercent','titleTemplate','descriptionTemplate','priceRule','rules','xmlContract','xmlContractConfirmed','xmlContractConfirmedHash','businessApproved','imageReviewed','ownershipConfirmed']);
+            if (array_key_exists('xmlContract', $s)) {
+                if (!is_array($s['xmlContract'])) {
+                    throw new IntegrationException('invalid_xml_contract');
+                }
+                $profile = FeedContract::validateProfile($s['xmlContract']);
+                if (isset($s['xmlContractConfirmed']) && !is_bool($s['xmlContractConfirmed'])) {
+                    throw new IntegrationException('invalid_xml_contract');
+                }
+                if (($s['xmlContractConfirmed'] ?? false) === true) {
+                    $s['xmlContractConfirmedHash'] = $profile->fingerprint();
+                } else {
+                    unset($s['xmlContractConfirmedHash']);
+                }
+            } elseif (isset($s['xmlContractConfirmed']) || isset($s['xmlContractConfirmedHash'])) {
+                throw new IntegrationException('invalid_xml_contract');
+            }
+            if ($data['enabled']) {
+                FeedContract::fromSettings($s)->requireComplete();
+                foreach (['businessApproved', 'imageReviewed', 'ownershipConfirmed'] as $review) {
+                    if (($s[$review] ?? false) !== true) {
+                        throw new IntegrationException('merchant_review_required', 409);
+                    }
+                }
+            }
+            $data['settings'] = $s;
             if (isset($s['locationId'])) {
                 $this->location((string)$s['locationId'], $data['accountId'], $context);
             }
@@ -197,6 +217,11 @@ final readonly class ConfigurationService
                 }
             }
             $this->premium($s);
+            foreach ($s['rules'] ?? [] as $rule) {
+                if (isset($rule['locationId'])) {
+                    $this->location($rule['locationId'], $data['accountId'], $context);
+                }
+            }
             if ($existing instanceof FeedEntity && $existing->getAccountId() !== $data['accountId']) {
                 throw new IntegrationException('account_change_requires_new_feed');
             }
@@ -320,6 +345,51 @@ final readonly class ConfigurationService
             throw new IntegrationException('unknown_configuration_field');
         }
     }
+    /** @param array<string,mixed> $settings
+     * @param array<string,mixed> $previous */
+    private function assertActionPermissions(string $resource, array $settings, array $previous, Context $context): void
+    {
+        $source = $context->getSource();
+        if (!$source instanceof AdminApiSource || !in_array($resource, ['feed', 'override'], true)) {
+            return;
+        }
+        $actions = $resource === 'feed' ? ['prices' => ['priceRule'], 'templates' => ['titleTemplate', 'descriptionTemplate']] : ['prices' => ['price'], 'templates' => ['title', 'description']];
+        foreach ($actions as $right => $fields) {
+            $signature = static function (array $data) use ($fields, $resource): array {
+                $values = array_intersect_key($data, array_flip($fields));
+                foreach ($resource === 'feed' && is_array($data['rules'] ?? null) ? $data['rules'] : [] as $index => $rule) {
+                    if (!is_array($rule)) {
+                        continue;
+                    }
+                    $configured = array_intersect_key($rule, array_flip($fields));
+                    if ($configured !== []) {
+                        $key = is_string($rule['id'] ?? null) ? $rule['id'] : 'invalid-'.$index;
+                        $values['rules'][$key] = array_intersect_key($rule, array_flip(['id', 'priority', 'categoryId', 'locationId', ...$fields]));
+                    }
+                }
+                return self::canonicalActionValues($values);
+            };
+            if ($signature($settings) !== $signature($previous) && !$source->isAllowed('stpi_bazaraki.'.$right)) {
+                throw new IntegrationException('action_permission_required:'.$right, 403);
+            }
+        }
+    }
+
+    /** Canonicalize object keys while retaining every scalar type and value.
+     * @param array<mixed> $values
+     *
+     * @return array<mixed> */
+    private static function canonicalActionValues(array $values): array
+    {
+        ksort($values, SORT_STRING);
+        foreach ($values as $key => $value) {
+            if (is_array($value)) {
+                $values[$key] = self::canonicalActionValues($value);
+            }
+        }
+        return $values;
+    }
+
     /**
      * @param array<string,mixed> $settings */
     private function premium(array $settings): void
@@ -336,7 +406,17 @@ final readonly class ConfigurationService
         if (!empty($settings['priceRule'])) {
             if (!is_array($settings['priceRule'])) {
                 throw new IntegrationException('invalid_price_rule');
-            }$this->guard->require(Feature::AdvancedPricing);
+            }\StPiBazarakiIntegration\Pricing\PriceStrategy::validate($settings['priceRule']);
+            $this->guard->require(Feature::AdvancedPricing);
+        }
+        \StPiBazarakiIntegration\Optimization\ListingRules::validate($settings['rules'] ?? []);
+        foreach ($settings['rules'] ?? [] as $rule) {
+            if (isset($rule['priceRule'])) {
+                $this->guard->require(Feature::AdvancedPricing);
+            }
+            if (isset($rule['titleTemplate']) || isset($rule['descriptionTemplate'])) {
+                $this->guard->require(Feature::ListingOptimizer);
+            }
         }
     }
 }

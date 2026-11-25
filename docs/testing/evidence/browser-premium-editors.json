@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Native synthetic administrator OAuth succeeds",
+      "passed": true
+    },
+    {
+      "name": "Native feed configuration can be read",
+      "passed": true
+    },
+    {
+      "name": "Only the disabled owned synthetic feed is used",
+      "passed": true
+    },
+    {
+      "name": "Selected feed loads the matching saved form immediately",
+      "passed": true
+    },
+    {
+      "name": "Delivery cannot be enabled without confirmed XML and merchant review",
+      "passed": true
+    },
+    {
+      "name": "An incomplete format cannot show a misleading XML preview",
+      "passed": true
+    },
+    {
+      "name": "Only the explicitly synthetic temporary provider enables premium UI coverage",
+      "passed": true
+    },
+    {
+      "name": "Original synthetic product override is captured for exact restoration",
+      "passed": true
+    },
+    {
+      "name": "Rule scope uses the owned merchant location",
+      "passed": true
+    },
+    {
+      "name": "Add rule opens a bounded native rule editor",
+      "passed": true
+    },
+    {
+      "name": "Native rule save persists identity, scope, priority and price action",
+      "passed": true
+    },
+    {
+      "name": "Actual ProductCatalog applies the saved location title rule",
+      "passed": true
+    },
+    {
+      "name": "Reopening the feed loads the existing rule for editing",
+      "passed": true
+    },
+    {
+      "name": "Editing updates the same saved rule without duplication",
+      "passed": true
+    },
+    {
+      "name": "Removing the rule clears the actual persisted rule set",
+      "passed": true
+    },
+    {
+      "name": "Native price preview enforces margin, rounding and price bounds from actual UI fields",
+      "passed": true
+    },
+    {
+      "name": "Native template preview uses supported manufacturer/name/product-number variables",
+      "passed": true
+    },
+    {
+      "name": "Native product override editor updates the existing saved title, description and gross price",
+      "passed": true
+    },
+    {
+      "name": "Actual ProductCatalog uses the explicit product overrides",
+      "passed": true
+    },
+    {
+      "name": "Premium rule, price, template and product override workflows have no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false,
+  "officialIapTests": false,
+  "syntheticIapProvider": true,
+  "officialPurchases": false,
+  "assertions": 20
+}

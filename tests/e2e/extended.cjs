@@ -66,7 +66,7 @@ async function screenshot(page, name) { await dismissUpdate(page); await page.sc
                 try {
                     const t = snippets(locale); await plugin(page, true);
                     await page.getByRole('heading', { name: t.title, exact: true }).waitFor();
-                    check(await page.getByText(t.contractNotice, { exact: true }).isVisible(), `${locale} real translated development notice`);
+                    check(await page.getByText(t.contractNotice, { exact: true }).isVisible(), `${locale} real translated merchant XML notice`);
                     await screenshot(page, `dashboard-${locale}.png`);
                     await page.getByRole('tab', { name: t.mappings, exact: true }).click();
                     await page.getByRole('button').filter({ hasText: t.categories['263'] }).first().click();

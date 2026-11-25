@@ -1,7 +1,7 @@
 name: stpi-bazaraki-dev
 services:
   db:
-    image: mariadb:10.11
+    image: mariadb@sha256:2f2b6bbcdbaf88afe53b76cb8d73927b623559180c5ab15db2049736f32ec590
     environment:
       MARIADB_ROOT_PASSWORD: ${BAZARAKI_DB_PASSWORD:?Run scripts/setup.sh first}
       MARIADB_DATABASE: bazaraki
@@ -12,7 +12,7 @@ services:
       timeout: 5s
       retries: 30
   app: &app
-    image: ghcr.io/shopware/docker-dev:php8.4-node24-caddy
+    image: ghcr.io/shopware/docker-dev@sha256:bb393fc39ccf8fc90b1859e717bd5d093e9b311ac56c5b164db98354aabc4d1a
     working_dir: /var/www/html
     user: "${BAZARAKI_UID:-1000}:${BAZARAKI_GID:-1000}"
     entrypoint: ["/usr/local/bin/php"]

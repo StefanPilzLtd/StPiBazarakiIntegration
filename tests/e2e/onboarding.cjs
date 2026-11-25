@@ -1,6 +1,7 @@
 const { chromium, request } = require('playwright');
 const fs = require('fs');
 const path = require('path');
+const { isDeepStrictEqual } = require('util');
 const root = path.resolve(__dirname, '../..');
 const base = process.env.BAZARAKI_BASE_URL || 'http://app:8000';
 const fixtureDir = process.env.BAZARAKI_FIXTURE_DIR || '/fixtures';
@@ -70,12 +71,13 @@ async function login(browser, user) {
         check(await wizard.locator('[data-onboarding-step="xml"]').getAttribute('aria-current') === 'step', 'Next moves to XML approval without saving or marking completion');
         await wizard.getByRole('button', { name: t.wizard.back, exact: true }).click();
         check(await wizard.locator('[data-onboarding-step="account"]').getAttribute('aria-current') === 'step', 'Previous returns to the account step');
-        for (const id of ['xml', 'company', 'handoff', 'test', 'result']) {
+        for (const id of ['xml', 'handoff', 'test', 'result']) {
             const step = wizard.locator(`[data-onboarding-step="${id}"]`);
             await step.click();
             check((await step.locator('small').innerText()) === t.wizard.status.external, `${id} remains awaiting external confirmation`);
             check(await wizard.getByText(t.wizard.steps[id].body, { exact: true }).isVisible(), `${id} explains its actual external prerequisite`);
         }
+        check((await wizard.locator('[data-onboarding-step="company"] small').innerText()) === t.wizard.status.todo, 'Merchant approval remains unconfirmed until explicitly recorded by the merchant');
         check((await wizard.locator('[data-onboarding-step="channel"] small').innerText()) === t.wizard.status.configured, 'Saved channel is labelled local configuration rather than platform approval');
         for (const id of ['generate', 'automation']) check((await wizard.locator(`[data-onboarding-step="${id}"] small`).innerText()) === t.wizard.status.locked, `${id} remains blocked by official prerequisites`);
         await wizard.locator('[data-onboarding-step="attributes"]').click();
@@ -111,11 +113,13 @@ async function login(browser, user) {
         check(await feedCard.getByRole('button', { name: t.save, exact: true }).isDisabled(), 'Blank new feed cannot accidentally save over the previous feed');
         check(await wizard.getByLabel(t.wizard.feed, { exact: true }).inputValue() === '', 'New feed also clears the selected persisted feed context');
         check(await feedCard.getByRole('button', { name: t.rotateToken, exact: true }).isDisabled(), 'New feed cannot rotate the previous feed key');
+        check((await wizard.locator('[data-onboarding-step="company"] small').innerText()) === t.wizard.status.todo, 'Merchant approval remains unconfirmed until explicitly recorded by the merchant');
         check((await wizard.locator('[data-onboarding-step="channel"] small').innerText()) === t.wizard.status.todo, 'New feed wizard no longer presents previous saved channel as configured');
         const rows = await readFeeds();
         const after = rows.find(row => row.id === original.id);
         const fields = ['id', 'name', 'accountId', 'salesChannelId', 'languageId', 'productStreamId', 'enabled', 'settings'];
-        check(fields.every(field => JSON.stringify(after[field]) === JSON.stringify(original[field])) && rows.length === originalRows.length, 'Existing actual feed data stays unchanged and no extra feed is created');
+        const expectedSettings = { ...original.settings, businessApproved: false, imageReviewed: false, ownershipConfirmed: false };
+        check(fields.filter(field => field !== 'settings').every(field => JSON.stringify(after[field]) === JSON.stringify(original[field])) && isDeepStrictEqual(after.settings, expectedSettings) && rows.length === originalRows.length, 'Existing actual feed data stays unchanged apart from explicit unchecked review defaults, and no extra feed is created');
         check(errors.length === 0, 'Guided setup produces no browser runtime errors');
         viewer = await login(browser, credentials.viewer); activePage = viewer.page;
         check(await viewer.page.getByRole('tab', { name: t.setup, exact: true }).count() === 0 && await viewer.page.locator('[data-onboarding-step]').count() === 0, 'Viewer role cannot access setup or guided configuration');

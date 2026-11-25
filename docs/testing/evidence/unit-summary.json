@@ -1,13 +1,10 @@
 {
-  "passed": true,
-  "sourceCommit": "3a5626d2ae8662035205a2cc6335f39d7372cb73",
-  "runtimeCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac",
-  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
-  "tests": 309,
-  "assertions": 1142,
+  "date": "2026-11-25",
+  "status": "passed",
+  "tests": 382,
+  "assertions": 1259,
   "php": "8.4.19",
   "phpunit": "11.5.58",
-  "xdebug": "3.5.0",
-  "seconds": 5.614749,
-  "officialIapTests": false
+  "coverageCollector": "Xdebug 3.5.0",
+  "scope": "entire final Unit suite, includes new strict ACL and listing rule regressions"
 }

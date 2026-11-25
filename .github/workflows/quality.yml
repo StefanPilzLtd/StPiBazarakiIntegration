@@ -62,6 +62,9 @@ jobs:
         run: docker compose --env-file dev/.env -f dev/compose.yaml exec -T app custom/plugins/StPiBazarakiIntegration/dev/bin/shopware-cli --version > artifacts/shopware-cli-version.txt
       - run: make build
       - run: make test-integration-coverage
+      - run: make test-variants-coverage
+      - run: make test-field-acl
+      - run: make test-merchant-feed-coverage
       - name: Test durable jobs, two DBAL sessions and dedicated native failure transport
         run: make test-queue
       - name: Measure actual in-process queue recovery coverage
@@ -90,7 +93,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: integration-evidence, path: coverage-input/integration}
       - run: mkdir -p artifacts
-      - run: python3 scripts/check-coverage.py coverage-input/unit/coverage.xml --integration coverage-input/integration/integration-line-coverage.json --integration coverage-input/integration/storage-line-coverage.json --integration coverage-input/integration/queue-line-coverage.json > artifacts/business-coverage.json
+      - run: python3 scripts/check-coverage.py coverage-input/unit/coverage.xml --integration coverage-input/integration/integration-line-coverage.json --integration coverage-input/integration/storage-line-coverage.json --integration coverage-input/integration/queue-line-coverage.json --integration coverage-input/integration/variants-line-coverage.json --integration coverage-input/integration/merchant-feed-line-coverage.json > artifacts/business-coverage.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: coverage-evidence, path: artifacts/}

@@ -1,0 +1,72 @@
+{
+    "status": "passed",
+    "assertions": 15,
+    "results": [
+        {
+            "name": "container-wired catalog validates one actual native product with confirmed synthetic merchant profile",
+            "passed": true
+        },
+        {
+            "name": "actual native FeedBuilder publishes one immutable private XML artifact without DI overrides",
+            "passed": true
+        },
+        {
+            "name": "native FeedController GET streams exact verified private artifact bytes",
+            "passed": true
+        },
+        {
+            "name": "generated synthetic envelope contains exactly one structurally parsed item",
+            "passed": true
+        },
+        {
+            "name": "XML contains native gross price and mapped product title",
+            "passed": true
+        },
+        {
+            "name": "feed response prevents indexing and referrer disclosure",
+            "passed": true
+        },
+        {
+            "name": "native HEAD returns metadata without XML body",
+            "passed": true
+        },
+        {
+            "name": "native conditional ETag request returns 304",
+            "passed": true
+        },
+        {
+            "name": "native controller refuses insecure request",
+            "passed": true
+        },
+        {
+            "name": "rotation immediately revokes old feed token",
+            "passed": true
+        },
+        {
+            "name": "new feed token reads existing artifact without regeneration",
+            "passed": true
+        },
+        {
+            "name": "invalid subsequent native product is held rather than published",
+            "passed": true
+        },
+        {
+            "name": "failed regeneration preserves exact last valid immutable pointer",
+            "passed": true
+        },
+        {
+            "name": "last valid XML remains byte-identical and downloadable after failed regeneration",
+            "passed": true
+        },
+        {
+            "name": "test cleanup restores disabled original fixture and unpublished artifact pointer",
+            "passed": true
+        }
+    ],
+    "scope": "native container-wired FeedBuilder, real DAL selection, private Flysystem and direct native FeedController HTTPS Request objects; no TLS network or external image fetch",
+    "schema": "deliberately synthetic merchant-provided tags, no official Bazaraki contract",
+    "officialIapTests": false,
+    "remoteImportTests": false,
+    "nativeIap": "Basic, no mocked provider",
+    "php": "8.4.19"
+}

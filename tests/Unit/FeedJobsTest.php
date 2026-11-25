@@ -159,7 +159,7 @@ final class FeedJobsTest extends TestCase
         $handler(new GenerateFeedMessage($job['jobId']));
         $status = $fixture['jobs']->status($fixture['feed']->getId(), $job['jobId'], $fixture['context']);
         self::assertSame('complete', $status['status']);
-        self::assertSame(['remoteState' => null, 'selected' => 0, 'valid' => 0, 'invalid' => 0, 'excluded' => 0, 'contractComplete' => false, 'errors' => []], $status['result']);
+        self::assertSame(['remoteState' => null, 'selected' => 0, 'valid' => 0, 'invalid' => 0, 'excluded' => 0, 'contractComplete' => true, 'errors' => []], $status['result']);
         self::assertSame(['processed' => 0, 'valid' => 0, 'invalid' => 0, 'excluded' => 0], $status['progress']);
         self::assertCount(1, $fixture['state']->reports);
         self::assertSame('dry_run', $fixture['state']->reports[0]['state']);

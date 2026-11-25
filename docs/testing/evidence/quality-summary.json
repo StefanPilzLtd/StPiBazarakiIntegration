@@ -1,33 +1,43 @@
 {
-  "sourceCommit": "3a5626d2ae8662035205a2cc6335f39d7372cb73",
-  "runtimeCommit": "128e7f896dc9c4714df0deaba13afdb31e66bbac",
-  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739",
-  "recordedOn": "2026-11-25",
-  "shopware": "6.7.16.2",
-  "phpstanLevel": 8,
-  "phpstanErrors": 0,
-  "phpstanSourceScope": "all src, no baseline or service exclusions",
-  "psr12DryRun": "passed; 89 src and test PHP files, 0 fixable",
-  "coverageGateCheckerTests": 7,
-  "eslintAdministration": "passed",
-  "snippetKeysPerLocale": 268,
-  "snippetLocales": [
-    "de-DE",
-    "en-GB",
-    "el-GR"
-  ],
-  "fullStoreCli": {
-    "passed": true,
+  "date": "2026-11-25",
+  "status": "passed_with_documented_core_console_warning",
+  "phpunit": {
+    "tests": 382,
+    "assertions": 1259
+  },
+  "nativeAssertions": 245,
+  "adminBrowserChecks": 223,
+  "nativeIapResetChecks": 4,
+  "storefrontChecks": 68,
+  "phpStyleFilesChecked": 95,
+  "matchingLocaleKeys": 329,
+  "cliStoreCompliance": {
     "version": "0.21.0",
-    "errors": 0,
-    "warnings": 0,
-    "evidence": "shopware-cli-full.json"
+    "findings": 0,
+    "toolErrors": 0
   },
-  "runtimeArchivePatternCheck": {
-    "passed": true,
-    "sourceFiles": 91,
-    "fullSecurityAudit": false
+  "consoleAudit": {
+    "scope": "six native en-GB views",
+    "coreLoginDeprecations": 1,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "httpErrors": 0
   },
-  "remoteCiRun": false,
-  "productionApproved": false
+  "businessCoveragePercent": 94.84,
+  "fullRuntimeCoveragePercent": 92.99,
+  "minimumCoveragePercent": 90,
+  "archive": {
+    "files": 100,
+    "sha256": "3a53941f3dd9492dadf85b2d04007b90393d8bf87f40e9220d6cf88de3d2b405",
+    "lifecycleAssertions": 12
+  },
+  "gitleaks": {
+    "findings": 0,
+    "disabledRules": false,
+    "evidenceHashFalsePositives": "Four apparent generic keys verified against source SHA256; checksum records made explicit without hiding or excluding files."
+  },
+  "productionApproved": false,
+  "officialImportOrIapPurchaseProven": false,
+  "remoteCiPassed": false
 }

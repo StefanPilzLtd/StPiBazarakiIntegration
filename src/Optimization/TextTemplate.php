@@ -32,4 +32,19 @@ final readonly class TextTemplate
         }
         return $text;
     }
+    public static function validate(mixed $template): void
+    {
+        if (!is_string($template) || mb_strlen($template) > 10000) {
+            throw new IntegrationException('invalid_template');
+        }
+        $rest = preg_replace_callback('/\{\{\s*([a-zA-Z]+)\s*\}\}/u', static function (array $match): string {
+            if (!in_array($match[1], self::ALLOWED, true)) {
+                throw new IntegrationException('invalid_template');
+            }
+            return '';
+        }, $template);
+        if ($rest === null || str_contains($rest, '{{') || str_contains($rest, '}}')) {
+            throw new IntegrationException('invalid_template');
+        }
+    }
 }

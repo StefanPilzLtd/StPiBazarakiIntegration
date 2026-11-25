@@ -1,22 +1,22 @@
 {
   "scope": "all business services/controllers/queues and plugin lifecycle; excludes DAL boilerplate and schema migration",
-  "covered": 1290,
-  "statements": 1367,
-  "percent": 94.37,
+  "covered": 1471,
+  "statements": 1551,
+  "percent": 94.84,
   "evidence": "unit plus actual integration",
-  "integrationArtifacts": 3,
+  "integrationArtifacts": 5,
   "fullRuntime": {
-    "covered": 1371,
-    "statements": 1486,
-    "percent": 92.26
+    "covered": 1553,
+    "statements": 1670,
+    "percent": 92.99
   },
   "minimum": 90,
   "passed": true,
   "files": [
     {
       "file": "src/Administration/AdminController.php",
-      "covered": 45,
-      "statements": 60
+      "covered": 52,
+      "statements": 65
     },
     {
       "file": "src/Administration/MediaController.php",
@@ -35,13 +35,13 @@
     },
     {
       "file": "src/Catalog/ProductCatalog.php",
-      "covered": 197,
-      "statements": 201
+      "covered": 202,
+      "statements": 206
     },
     {
       "file": "src/Configuration/ConfigurationService.php",
-      "covered": 176,
-      "statements": 180
+      "covered": 218,
+      "statements": 226
     },
     {
       "file": "src/Configuration/ListingSelectionService.php",
@@ -105,8 +105,8 @@
     },
     {
       "file": "src/Feed/FeedBuilder.php",
-      "covered": 82,
-      "statements": 83
+      "covered": 83,
+      "statements": 84
     },
     {
       "file": "src/Feed/FeedCommand.php",
@@ -115,8 +115,8 @@
     },
     {
       "file": "src/Feed/FeedContract.php",
-      "covered": 8,
-      "statements": 10
+      "covered": 61,
+      "statements": 64
     },
     {
       "file": "src/Feed/FeedController.php",
@@ -194,9 +194,14 @@
       "statements": 45
     },
     {
+      "file": "src/Optimization/ListingRules.php",
+      "covered": 52,
+      "statements": 52
+    },
+    {
       "file": "src/Optimization/TextTemplate.php",
-      "covered": 11,
-      "statements": 12
+      "covered": 20,
+      "statements": 21
     },
     {
       "file": "src/Pricing/DecimalPrice.php",
@@ -205,8 +210,8 @@
     },
     {
       "file": "src/Pricing/PriceStrategy.php",
-      "covered": 32,
-      "statements": 35
+      "covered": 44,
+      "statements": 47
     },
     {
       "file": "src/Security/ExceptionSubscriber.php",

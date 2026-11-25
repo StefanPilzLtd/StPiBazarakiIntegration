@@ -10,7 +10,7 @@ Prepare and locally validate Bazaraki product listings in Shopware. Development 
 
 Prepare selected Shopware products for Bazaraki advertisements. Connect product groups, category and attribute mapping, native sales-channel prices and physical availability with a local preview. Resolve data issues before potential publication. Bazaraki is a classifieds platform; inquiries do not automatically become orders.
 
-This store entry is an unpublished draft. Public feed activation is disabled until the complete official transport contract and controlled import are confirmed. Local validation does not guarantee acceptance, moderation approval or publication.
+This store entry is an unpublished draft. A confirmed per-feed merchant format enables XML generation and HTTPS delivery. Business import enablement and controlled Bazaraki acceptance remain separate requirements. Local validation does not guarantee acceptance, moderation approval or publication.
 
 Basic is intended to stay permanently free. Proposed premium tools include templates, price rules and image copies; Advanced adds multiple local accounts/branches and local cost scenarios. Paid offers are not registered. Actual pricing and terms belong exclusively to the Shopware checkout. Confirm separate Bazaraki account and listing charges directly with the operator.
 

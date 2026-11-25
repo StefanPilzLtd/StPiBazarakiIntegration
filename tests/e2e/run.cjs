@@ -12,15 +12,20 @@ function redact(message) {
     for (const user of Object.values(credentials)) safe = safe.split(user.password).join('REDACTED');
     return safe;
 }
-function check(condition, name) { results.push({ name, passed: !!condition }); if (!condition) throw new Error(name); }
+function check(condition, name) { results.push({ name, passed: !!condition }); fs.mkdirSync(path.join(pluginRoot, 'artifacts'), { recursive: true }); fs.writeFileSync(path.join(pluginRoot, 'artifacts/e2e.json'), JSON.stringify({ status: 'running', results, remoteImportTests: false }, null, 2)); if (!condition) throw new Error(name); }
 (async () => {
     const browser = await chromium.launch({ headless: false });
+    let activePage;
     try {
-        const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+        const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'en-GB' });
         context.request.setTimeout?.(180000);
         const page = await context.newPage();
-        await page.addLocatorHandler(page.locator('.sw-notifications').getByText('A new Shopware version', { exact: false }).first(), async () => {
-            await page.locator('.sw-notifications').getByRole('button', { name: 'Cancel', exact: true }).click();
+        activePage = page;
+        await page.addLocatorHandler(page.locator('.sw-notifications').getByText(/new Shopware version|neue Shopware|νέα.*έκδοση/i).first(), async () => {
+            const alert = page.locator('.sw-notifications .sw-notification__alert').filter({ hasText: /new Shopware version|neue Shopware|νέα.*έκδοση/i }).first();
+            const close = alert.getByRole('button', { name: /close|schließen|κλείσιμο/i }).first();
+            if (await close.count()) await close.click();
+            else await alert.getByRole('button', { name: /^(Cancel|Abbrechen|Ακύρωση)$/i }).click();
         });
         page.setDefaultTimeout(60000);
         const errors = [];
@@ -59,16 +64,18 @@ function check(condition, name) { results.push({ name, passed: !!condition }); i
         await page.goto(`${TARGET_URL}/admin`, { waitUntil: 'domcontentloaded', timeout: 90000 });
         await page.locator('input[name="sw-field--username"]').fill(credentials.admin.username);
         await page.locator('input[name="sw-field--password"]').fill(credentials.admin.password);
-        const nativeReload = page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === '/admin' && response.status() === 200, { timeout: 90000 });
+        const nativeReload = page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname.replace(/\/$/, '').endsWith('/admin') && response.status() === 200, { timeout: 90000 });
+        nativeReload.catch(() => {});
         await page.getByRole('button', { name: 'Log in', exact: true }).click();
         await nativeReload;
         await page.locator('.sw-admin-menu').waitFor({ timeout: 90000 });
         check(true, 'Native administration reload completes after real UI login');
         const pageReady = page.waitForResponse(response => response.url().endsWith('/api/_action/stpi-bazaraki/plans') && response.status() === 200, { timeout: 90000 });
+        pageReady.catch(() => {});
         await page.goto(`${TARGET_URL}/admin#/stpi/bazaraki/index`, { waitUntil: 'domcontentloaded', timeout: 90000 });
         await pageReady;
         await page.getByRole('heading', { name: 'Bazaraki Listing Manager', exact: true }).waitFor({ timeout: 90000 });
-        check(await page.getByText('Development status:', { exact: false }).isVisible(), 'Unapproved XML status is visible');
+        check(await page.getByText('Manage Bazaraki Business XML data from Shopware.', { exact: false }).isVisible(), 'Business XML merchant workflow is visible');
         const shots = path.join(pluginRoot, 'store/assets/screenshots'); fs.mkdirSync(shots, { recursive: true });
         await page.screenshot({ path: path.join(shots, 'dashboard-en-GB.png'), fullPage: true });
         await page.getByText('Categories & attributes', { exact: true }).click();
@@ -85,6 +92,9 @@ function check(condition, name) { results.push({ name, passed: !!condition }); i
         await page.screenshot({ path: path.join(shots, 'plans-en-GB.png'), fullPage: true });
         check(errors.length === 0, `No browser page errors: ${errors.join('; ')}`);
         await context.close();
+    } catch (error) {
+        if (activePage && !activePage.isClosed()) await activePage.screenshot({ path: path.join(pluginRoot, 'artifacts/main-browser-failure.png'), fullPage: true }).catch(() => {});
+        throw error;
     } finally { await browser.close(); }
 })().then(() => {
     fs.mkdirSync(path.join(pluginRoot, 'artifacts'), { recursive: true });

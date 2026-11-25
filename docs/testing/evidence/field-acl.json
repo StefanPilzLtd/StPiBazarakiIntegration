@@ -1,0 +1,90 @@
+{
+    "status": "passed",
+    "assertions": 20,
+    "results": [
+        {
+            "name": "actual native OAuth authenticates the restricted test user",
+            "passed": true
+        },
+        {
+            "name": "feed editor may change an ordinary feed name without price or template permissions",
+            "passed": true
+        },
+        {
+            "name": "allowed HTTP edit is persisted in the actual native database",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects action_permission_required:prices",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects action_permission_required:templates",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects action_permission_required:prices",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects action_permission_required:templates",
+            "passed": true
+        },
+        {
+            "name": "HTTP override rejects action_permission_required:prices",
+            "passed": true
+        },
+        {
+            "name": "HTTP override rejects action_permission_required:templates",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects action_permission_required:prices",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects action_permission_required:templates",
+            "passed": true
+        },
+        {
+            "name": "numeric-looking literal feed template remains unchanged after forbidden HTTP edit",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects action_permission_required:templates",
+            "passed": true
+        },
+        {
+            "name": "HTTP override rejects action_permission_required:templates",
+            "passed": true
+        },
+        {
+            "name": "numeric-looking literal product override remains unchanged after forbidden HTTP edit",
+            "passed": true
+        },
+        {
+            "name": "actual native OAuth authenticates the restricted test user",
+            "passed": true
+        },
+        {
+            "name": "HTTP feed rejects entitlement_required",
+            "passed": true
+        },
+        {
+            "name": "HTTP override rejects entitlement_required",
+            "passed": true
+        },
+        {
+            "name": "ACL authorization alone never creates a paid override without a real entitlement",
+            "passed": true
+        },
+        {
+            "name": "temporary native test user and role removed",
+            "passed": true
+        }
+    ],
+    "scope": "real native HTTP, OAuth and granular field permissions; no IAP simulation or purchase",
+    "officialIapTests": false,
+    "remoteImportTests": false,
+    "php": "8.4.19"
+}

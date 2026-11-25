@@ -35,5 +35,5 @@
     "error": null,
     "scope": "three native database sessions; private Flysystem pointer and persistent job completion share one actual transaction; disabled synthetic fixture only",
     "remoteTests": false,
-    "checkedAt": "2026-11-25T01:26:24+00:00"
+    "checkedAt": "2026-11-25T20:23:54+00:00"
 }

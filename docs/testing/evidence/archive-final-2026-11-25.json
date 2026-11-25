@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-25",
+  "status": "passed",
+  "exactArchive": {
+    "passed": true,
+    "verifiedFiles": 100,
+    "exactSourceFromFinalZip": true,
+    "sha256": "3a53941f3dd9492dadf85b2d04007b90393d8bf87f40e9220d6cf88de3d2b405"
+  },
+  "phases": [
+    {
+      "phase": "installed",
+      "passed": true,
+      "checks": [
+        "Exact archive installs and activates six DAL tables and private artifact pointer",
+        "Services execute extracted ZIP source, not development checkout"
+      ],
+      "shopware": "v6.7.16.2",
+      "php": "8.4.19"
+    },
+    {
+      "phase": "inactive",
+      "passed": true,
+      "checks": [
+        "Deactivation preserves schema and data"
+      ],
+      "shopware": "v6.7.16.2",
+      "php": "8.4.19"
+    },
+    {
+      "phase": "retained",
+      "passed": true,
+      "checks": [
+        "Keep-user-data uninstall preserves all own tables",
+        "Keep-user-data preserves configuration and private files"
+      ],
+      "shopware": "v6.7.16.2",
+      "php": "8.4.19"
+    },
+    {
+      "phase": "reinstalled",
+      "passed": true,
+      "checks": [
+        "Reinstallation and activation succeeds with retained schema",
+        "Retained merchant configuration survives reinstall"
+      ],
+      "shopware": "v6.7.16.2",
+      "php": "8.4.19"
+    },
+    {
+      "phase": "removed",
+      "passed": true,
+      "checks": [
+        "Full uninstall removes all own tables",
+        "Full uninstall removes only own private feed directory",
+        "Full uninstall preserves private files outside the plugin directory"
+      ],
+      "shopware": "v6.7.16.2",
+      "php": "8.4.19"
+    },
+    {
+      "phase": "fresh",
+      "passed": true,
+      "checks": [
+        "Fresh reinstall after full uninstall recreates schema",
+        "Fresh reinstall contains no retained fixture"
+      ],
+      "shopware": "v6.7.16.2",
+      "php": "8.4.19"
+    }
+  ],
+  "lifecycleAssertions": 12,
+  "shopware": "6.7.16.2",
+  "php": "8.4.19",
+  "sourceFallback": false,
+  "database": "bazaraki_archive",
+  "scope": "Fresh core database prepared this session; final ZIP installed after full removal of earlier unpublished candidate and own schema; exact bytes and full lifecycle checked. No public upgrade guarantee."
+}

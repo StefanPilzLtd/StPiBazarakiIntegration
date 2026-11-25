@@ -156,6 +156,36 @@ final class ProductCatalogBoundaryTest extends TestCase
         self::assertSame('Native translated description & details.', $row['description']);
     }
 
+    public function testScopedRulesUseNativeGrossPriceOnceAndProductOverridesWin(): void
+    {
+        $f = $this->fixture(new MutablePurchases(['professional']));
+        $category = $f['product']->getCategoryIds()[0];
+        $location = $f['location']->getId();
+        $f['feed']->setSettings(['locationId' => $location, 'priceRule' => ['fixed' => '90'], 'titleTemplate' => 'Feed {{ name }}', 'rules' => [
+            ['id' => str_repeat('1', 32), 'priority' => 10, 'categoryId' => $category, 'priceRule' => ['percent' => '10'], 'titleTemplate' => 'Category {{ name }}'],
+            ['id' => str_repeat('2', 32), 'priority' => 0, 'locationId' => $location, 'categoryId' => $category, 'priceRule' => ['fixed' => '7.50']],
+        ]]);
+        $row = $this->row($f);
+        self::assertSame('107.50', $row['price']);
+        self::assertSame('Category Synthetic laptop', $row['title']);
+        $f['override']->setSettings(['enabled' => true, 'price' => '88.88', 'title' => 'Explicit product title']);
+        $row = $this->row($f);
+        self::assertSame('88.88', $row['price']);
+        self::assertSame('Explicit product title', $row['title']);
+        self::assertSame(100.0, $f['product']->getCalculatedPrice()->getUnitPrice(), 'rules never change native shop prices');
+    }
+
+    public function testSavedScopedRulesStopImmediatelyAfterDowngrade(): void
+    {
+        $purchases = new MutablePurchases(['professional']);
+        $f = $this->fixture($purchases);
+        $f['feed']->setSettings(['rules' => [['id' => str_repeat('1', 32), 'priority' => 0, 'categoryId' => $f['product']->getCategoryIds()[0], 'titleTemplate' => 'Scoped {{ name }}']]]);
+        self::assertSame('Scoped Synthetic laptop', $this->row($f)['title']);
+        $purchases->purchases = [];
+        $this->expectExceptionMessage('entitlement_required');
+        $this->row($f);
+    }
+
     /** @return array<string,array{string,string}> */
     public static function incompatibleContexts(): array
     {

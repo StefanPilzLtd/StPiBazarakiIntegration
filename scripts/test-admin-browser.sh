@@ -63,4 +63,4 @@ PYTHON
 compose --profile workers up -d worker
 wait "$browser_pid"
 browser_pid=
-for suite in run extended mapping-bulk editors-acl onboarding; do browser "tests/e2e/$suite.cjs"; done
+for suite in run extended mapping-bulk editors-acl onboarding xml-profile; do browser "tests/e2e/$suite.cjs"; done

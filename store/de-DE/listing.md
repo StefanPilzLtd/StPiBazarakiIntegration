@@ -14,7 +14,7 @@ Die lokale Prüfung umfasst acht recherchierte Kategorieprofile: Laptops, Sofas,
 
 ## Kostenlose Basis
 
-Basic ist dauerhaft kostenlos vorgesehen, ohne künstliche Produktbegrenzung. Kategorie- und Pflichtfeldzuordnung, Verfügbarkeitsprüfung, Vorschau, Validierung, Diagnoseberichte und notwendige Sicherheitsfunktionen gehören zur Basis. Der öffentliche Feed bleibt derzeit gesperrt, weil vollständiger XML-Vertrag, Berechtigungen und kontrollierter Import noch bestätigt werden müssen.
+Basic ist dauerhaft kostenlos vorgesehen, ohne künstliche Produktbegrenzung. Kategorie- und Pflichtfeldzuordnung, Verfügbarkeitsprüfung, Vorschau, Validierung, Diagnoseberichte und notwendige Sicherheitsfunktionen gehören zur Basis. Ein pro Feed konfigurierbares und ausdrücklich bestätigtes Händlerformat ermöglicht XML-Generierung und HTTPS-Abruf. Der Händler benötigt die Bazaraki-Importfreigabe; eine offizielle Importabnahme ist noch nicht erfolgt.
 
 ## Vorgesehene Erweiterungen
 

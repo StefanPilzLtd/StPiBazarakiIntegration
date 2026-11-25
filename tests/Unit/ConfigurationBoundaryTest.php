@@ -11,7 +11,7 @@ use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\{EntityCollection, EntityRepository};
 use Shopware\Core\Framework\DataAbstractionLayer\Search\{Criteria, EntitySearchResult, IdSearchResult};
 use StPiBazarakiIntegration\Configuration\ConfigurationService;
-use StPiBazarakiIntegration\Core\Content\{AccountEntity, FeedEntity, LocationEntity};
+use StPiBazarakiIntegration\Core\Content\{AccountEntity, FeedEntity, LocationEntity, MappingEntity};
 use StPiBazarakiIntegration\Core\IntegrationException;
 use StPiBazarakiIntegration\Entitlements\{EntitlementService, FeatureAccessGuard, FeatureDependencyResolver};
 use StPiBazarakiIntegration\Security\FeedToken;
@@ -139,11 +139,114 @@ final class ConfigurationBoundaryTest extends TestCase
         $this->rejects('entitlement_required', fn () => $f['config']->save('override', ['feedId' => self::FEED, 'productId' => self::PRODUCT, 'settings' => ['title' => 'Merchant text']], Context::createDefaultContext()));
     }
 
+    public function testScopedRulesRequireAnActivePurchaseBeforeAnyWrite(): void
+    {
+        $f = $this->fixture();
+        $f['db']->expects(self::never())->method('transactional');
+        foreach (['priceRule' => ['fixed' => '1.00'], 'titleTemplate' => '{{ name }}'] as $action => $value) {
+            $settings = ['rules' => [['id' => str_repeat('2', 32), 'priority' => 0, 'categoryId' => self::CATEGORY, $action => $value]]];
+            $this->rejects('entitlement_required', fn () => $f['config']->save('feed', ['accountId' => self::ACCOUNT, 'name' => 'Feed', 'salesChannelId' => self::CATEGORY, 'languageId' => self::PRODUCT, 'settings' => $settings], Context::createDefaultContext()));
+        }
+    }
+
+    public function testScopedRulesCannotReferToAnotherAccountsLocation(): void
+    {
+        $f = $this->fixture(new MutablePurchases(['professional']));
+        $f['location']->setAccountId(str_repeat('e', 32));
+        $f['db']->expects(self::never())->method('transactional');
+        $settings = ['rules' => [['id' => str_repeat('2', 32), 'priority' => 0, 'locationId' => $f['location']->getId(), 'priceRule' => ['fixed' => '1.00']]]];
+        $this->rejects('invalid_location', fn () => $f['config']->save('feed', ['accountId' => self::ACCOUNT, 'name' => 'Feed', 'salesChannelId' => self::CATEGORY, 'languageId' => self::PRODUCT, 'settings' => $settings], Context::createDefaultContext()));
+    }
+
+    public function testNativeAdminSourceNeedsFieldSpecificPermissionsIncludingRemoval(): void
+    {
+        $f = $this->fixture(new MutablePurchases(['professional']));
+        $source = new \Shopware\Core\Framework\Api\Context\AdminApiSource(self::PRODUCT);
+        $source->setPermissions(['stpi_bazaraki.feeds', 'stpi_bazaraki.listings']);
+        $context = Context::createDefaultContext($source);
+        $f['db']->expects(self::never())->method('transactional');
+        $base = ['id' => self::FEED, 'accountId' => self::ACCOUNT, 'name' => 'Feed', 'salesChannelId' => self::CATEGORY, 'languageId' => self::PRODUCT];
+        $this->rejects('action_permission_required:prices', fn () => $f['config']->save('feed', [...$base, 'settings' => ['priceRule' => ['fixed' => '1']]], $context));
+        $this->rejects('action_permission_required:templates', fn () => $f['config']->save('feed', [...$base, 'settings' => ['titleTemplate' => '{{ name }}']], $context));
+        $f['feed']->setSettings(['rules' => [['id' => str_repeat('1', 32), 'priority' => 0, 'categoryId' => self::CATEGORY, 'priceRule' => ['fixed' => '1']]]]);
+        $this->rejects('action_permission_required:prices', fn () => $f['config']->save('feed', [...$base, 'settings' => []], $context));
+    }
+
+    /** @return array<string,array{string,string}> */
+    public static function distinctNumericTemplates(): array
+    {
+        return ['leading zero' => ['01', '1'], 'decimal notation' => ['1.0', '1'], 'magic zero' => ['0e123', '0e456']];
+    }
+
+    #[DataProvider('distinctNumericTemplates')]
+    public function testNumericLiteralTemplateChangesRequireFieldPermission(string $previous, string $next): void
+    {
+        $f = $this->fixture(new MutablePurchases(['professional']));
+        $source = new \Shopware\Core\Framework\Api\Context\AdminApiSource(self::PRODUCT);
+        $source->setPermissions(['stpi_bazaraki.feeds']);
+        $f['feed']->setSettings(['titleTemplate' => $previous]);
+        $f['db']->expects(self::never())->method('transactional');
+        $this->rejects('action_permission_required:templates', fn () => $f['config']->save('feed', ['id' => self::FEED, 'accountId' => self::ACCOUNT, 'name' => 'Feed', 'salesChannelId' => self::CATEGORY, 'languageId' => self::PRODUCT, 'settings' => ['titleTemplate' => $next]], Context::createDefaultContext($source)));
+    }
+
+    public function testScopedNumericLiteralAndScalarTypeChangesRequireFieldPermission(): void
+    {
+        $f = $this->fixture(new MutablePurchases(['professional']));
+        $source = new \Shopware\Core\Framework\Api\Context\AdminApiSource(self::PRODUCT);
+        $source->setPermissions(['stpi_bazaraki.feeds']);
+        $rule = ['id' => str_repeat('1', 32), 'priority' => 1, 'categoryId' => self::CATEGORY, 'titleTemplate' => '01'];
+        $f['feed']->setSettings(['rules' => [$rule]]);
+        $f['db']->expects(self::never())->method('transactional');
+        $base = ['id' => self::FEED, 'accountId' => self::ACCOUNT, 'name' => 'Feed', 'salesChannelId' => self::CATEGORY, 'languageId' => self::PRODUCT];
+        foreach ([['titleTemplate' => '1'], ['priority' => '1']] as $change) {
+            $this->rejects('action_permission_required:templates', fn () => $f['config']->save('feed', [...$base, 'settings' => ['rules' => [array_replace($rule, $change)]]], Context::createDefaultContext($source)));
+        }
+    }
+
+    public function testObjectKeyAndRuleOrderChangesPreserveSemanticPermissions(): void
+    {
+        $f = $this->fixture(new MutablePurchases(['professional']));
+        $source = new \Shopware\Core\Framework\Api\Context\AdminApiSource(self::PRODUCT);
+        $source->setPermissions(['stpi_bazaraki.feeds']);
+        $rules = [
+            ['id' => str_repeat('1', 32), 'priority' => 0, 'categoryId' => self::CATEGORY, 'priceRule' => ['fixed' => '1', 'percent' => '10']],
+            ['id' => str_repeat('2', 32), 'priority' => 1, 'categoryId' => self::CATEGORY, 'priceRule' => ['fixed' => '2', 'percent' => '20']],
+        ];
+        $f['feed']->setSettings(['rules' => $rules]);
+        $f['db']->expects(self::once())->method('transactional')->willReturnCallback(static fn (callable $run) => $run());
+        $f['feedRepository']->expects(self::once())->method('upsert');
+        $reordered = array_map(static function (array $rule): array {
+            $rule['priceRule'] = array_reverse($rule['priceRule'], true);
+            return array_reverse($rule, true);
+        }, array_reverse($rules));
+        self::assertSame(['id' => self::FEED], $f['config']->save('feed', ['id' => self::FEED, 'accountId' => self::ACCOUNT, 'name' => 'Feed', 'salesChannelId' => self::CATEGORY, 'languageId' => self::PRODUCT, 'settings' => ['rules' => $reordered]], Context::createDefaultContext($source)));
+    }
+
+    public function testAuthorizedFieldPermissionStillRequiresRealEntitlement(): void
+    {
+        $f = $this->fixture();
+        $source = new \Shopware\Core\Framework\Api\Context\AdminApiSource(self::PRODUCT);
+        $source->setPermissions(['stpi_bazaraki.feeds', 'stpi_bazaraki.prices', 'stpi_bazaraki.templates']);
+        $f['db']->expects(self::never())->method('transactional');
+        $this->rejects('entitlement_required', fn () => $f['config']->save('feed', ['accountId' => self::ACCOUNT, 'name' => 'Feed', 'salesChannelId' => self::CATEGORY, 'languageId' => self::PRODUCT, 'settings' => ['priceRule' => ['fixed' => '1']]], Context::createDefaultContext($source)));
+    }
+
     public function testPremiumPurchaseDoesNotPermitInvalidDecimalOverride(): void
     {
         $f = $this->fixture(new MutablePurchases(['professional']));
         $f['db']->expects(self::never())->method('transactional');
         $this->rejects('invalid_price', fn () => $f['config']->save('override', ['feedId' => self::FEED, 'productId' => self::PRODUCT, 'settings' => ['price' => '1e6']], Context::createDefaultContext()));
+    }
+
+    public function testExistingNativeMappingWithoutSettingsCanBeUpdated(): void
+    {
+        $f = $this->fixture();
+        $source = new \Shopware\Core\Framework\Api\Context\AdminApiSource(self::PRODUCT);
+        $source->setPermissions(['stpi_bazaraki.mapping']);
+        $f['db']->expects(self::once())->method('transactional')->willReturnCallback(static fn (callable $run) => $run());
+        $data = ['id' => str_repeat('2', 32), 'feedId' => self::FEED, 'shopwareCategoryId' => self::CATEGORY, 'bazarakiCategory' => '263', 'attributes' => ['condition' => ['source' => 'static', 'value' => '1']]];
+        $f['mappingRepository']->expects(self::once())->method('upsert')->with([$data], self::isInstanceOf(Context::class));
+        self::assertSame(['id' => $data['id']], $f['config']->save('mapping', $data, Context::createDefaultContext($source)));
     }
 
     public function testSecondAccountQuotaIsCheckedInsideTransactionBeforeSystemWrite(): void
@@ -178,12 +281,18 @@ final class ConfigurationBoundaryTest extends TestCase
         $location = new LocationEntity();
         $location->setId(str_repeat('1', 32));
         $location->setAccountId(self::ACCOUNT);
+        $mapping = new MappingEntity();
+        $mapping->setId(str_repeat('2', 32));
+        $mapping->setFeedId(self::FEED);
+        $mapping->setShopwareCategoryId(self::CATEGORY);
+        $mapping->setBazarakiCategory('263');
+        $mapping->setAttributes(['condition' => ['source' => 'static', 'value' => '2']]);
         $repos = [];
-        foreach (['feed' => $feed, 'account' => $account, 'location' => $location] as $name => $entity) {
+        foreach (['feed' => $feed, 'account' => $account, 'location' => $location, 'mapping' => $mapping] as $name => $entity) {
             $repos[$name] = $this->createMock(EntityRepository::class);
             $repos[$name]->method('search')->willReturn(new EntitySearchResult($entity->getApiAlias(), 1, new EntityCollection([$entity]), null, new Criteria(), Context::createDefaultContext()));
         }
         $guard = new FeatureAccessGuard(new EntitlementService($purchases ?? new MutablePurchases([]), new FeatureDependencyResolver()));
-        return ['config' => new ConfigurationService($repos, $db, $guard, Taxonomy::bundled(), new FeedToken()), 'db' => $db, 'feed' => $feed, 'location' => $location, 'accountRepository' => $repos['account']];
+        return ['config' => new ConfigurationService($repos, $db, $guard, Taxonomy::bundled(), new FeedToken()), 'db' => $db, 'feed' => $feed, 'location' => $location, 'accountRepository' => $repos['account'], 'feedRepository' => $repos['feed'], 'mappingRepository' => $repos['mapping']];
     }
 }

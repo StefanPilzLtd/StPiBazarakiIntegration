@@ -1,0 +1,374 @@
+{
+  "date": "2026-11-25",
+  "status": "passed",
+  "environment": {
+    "shopware": "6.7.16.2",
+    "php": "8.4.19",
+    "playwright": "1.58.0",
+    "chromium": "145.0.7632.6",
+    "browser": "host headless, matching browser/library pair",
+    "nativeHttp": true,
+    "mockedHttpRoutes": false
+  },
+  "completeBasicHarness": {
+    "command": "BAZARAKI_TEST_INSTALLATION=1 sh scripts/test-admin-browser.sh with documented host browser variables",
+    "exitCode": 0,
+    "checks": 203,
+    "suites": {
+      "asyncJobs": {
+        "checks": 30,
+        "status": "passed"
+      },
+      "main": {
+        "checks": 23,
+        "status": "passed"
+      },
+      "locales": {
+        "checks": 20,
+        "status": "passed"
+      },
+      "mappingBulk": {
+        "checks": 18,
+        "status": "passed"
+      },
+      "editorsAcl": {
+        "checks": 51,
+        "status": "passed"
+      },
+      "onboarding": {
+        "checks": 38,
+        "status": "passed"
+      },
+      "xmlProfile": {
+        "checks": 23,
+        "status": "passed"
+      }
+    }
+  },
+  "syntheticPremium": {
+    "checks": 20,
+    "status": "passed",
+    "provider": "Temporary App provider in ignored disposable shop only; strict bazaraki database guard",
+    "runtimeProviderRemoved": true,
+    "officialShopwarePurchase": false
+  },
+  "nativeEntitlementRestoration": {
+    "status": "passed",
+    "results": [
+      {
+        "passed": true,
+        "name": "Native owned synthetic administrator login after provider cleanup"
+      },
+      {
+        "passed": true,
+        "name": "Original native Shopware Basic entitlements restored"
+      },
+      {
+        "passed": true,
+        "name": "Native price-preview denied after synthetic provider removal"
+      },
+      {
+        "passed": true,
+        "name": "Native template-preview denied after synthetic provider removal"
+      }
+    ],
+    "officialPurchases": false,
+    "syntheticProviderRemoved": true
+  },
+  "screenshots": {
+    "syntheticData": true,
+    "officialImportEvidence": false,
+    "files": [
+      "store/assets/screenshots/xml-profile-top-en-GB.png",
+      "store/assets/screenshots/xml-profile-preview-en-GB.png"
+    ]
+  },
+  "sourceSha256": {
+    "src/Administration/AdminController.php": {
+      "sha256": "d04515185529b096dba08f4d170d3fa02e6c476f001adc72349a761fa96b62b9"
+    },
+    "src/Administration/MediaController.php": {
+      "sha256": "a3544e22669127593acc37a1dd60a039985f1293edfad925d4eb67a408a339b8"
+    },
+    "src/Analytics/ProfitabilityCalculator.php": {
+      "sha256": "d7fa0f195f362b075f79435e3d2a1ec6f5b47da850d9d8b9c5a8b4f6bcd3a403"
+    },
+    "src/Availability/AvailabilityPolicy.php": {
+      "sha256": "c88c528b613446d8f4e71b3604c6013abf2738d75a8a5f5fbf36f7e99a808367"
+    },
+    "src/Catalog/ProductCatalog.php": {
+      "sha256": "37af4e847cb1e749cdb4db45918283042653dc5e4db384bb1207acce48143766"
+    },
+    "src/Configuration/ConfigurationService.php": {
+      "sha256": "f476fc814ce3994b71b322d54aef85875e7a2dbafac7c69702f78468cc851dd5"
+    },
+    "src/Configuration/ListingSelectionService.php": {
+      "sha256": "906dfbbde74877c68e0d78af54b99789fd06af773756cc67f11519bc3db1c7a7"
+    },
+    "src/Core/Content/AccountDefinition.php": {
+      "sha256": "ee087899bb108c4934dd0898add2a56c07f1a541b3631de5a101df714df1937b"
+    },
+    "src/Core/Content/AccountEntity.php": {
+      "sha256": "2f7dbbf72bb1aa60e8a4523e237bad1b6709fa6b94fd2ce1423698fc5e4c7681"
+    },
+    "src/Core/Content/BuildDefinition.php": {
+      "sha256": "357578e7aa6f3da91f09ed9dcfa872a9d13642f25940603a2136b749e7fd83d1"
+    },
+    "src/Core/Content/BuildEntity.php": {
+      "sha256": "c3d61fa1ed23bc5ea03cf7d1462a5b03635a837bbac627bb6ba0425569fc2c2f"
+    },
+    "src/Core/Content/FeedDefinition.php": {
+      "sha256": "fb4bbd78c89d8e7ac0ff986262c78bc12defb4f614a1e5186d8952a816c65c45"
+    },
+    "src/Core/Content/FeedEntity.php": {
+      "sha256": "77a85ce75ed55a781ed1f5a9a8d9635a0ccaafa1eaa0b4bc6bf997fa8e88964d"
+    },
+    "src/Core/Content/ListingOverrideDefinition.php": {
+      "sha256": "6e29eb359bfe37bdb1e10287b8ad1c54589ca526787d4440517badaad5d6b3c8"
+    },
+    "src/Core/Content/ListingOverrideEntity.php": {
+      "sha256": "cbc32ab424f76f19134e8e028fa711757ab7c56dbe81e4d7407319e760045947"
+    },
+    "src/Core/Content/LocationDefinition.php": {
+      "sha256": "96d5aad17c01e90f5b126ddd1d883408ec0a8b941976a392e6a66a11703b60cb"
+    },
+    "src/Core/Content/LocationEntity.php": {
+      "sha256": "35ab42dd22bf0d426cfd1e7d1c930d800eb5826fe1eeebe958b8323fdf48aa0a"
+    },
+    "src/Core/Content/MappingDefinition.php": {
+      "sha256": "6e2c0f938d271fd3e8ec7f4bd9dc0d0104531b24e49df9ff22302f4ab8f614d5"
+    },
+    "src/Core/Content/MappingEntity.php": {
+      "sha256": "ba6f1d3c900ed2f69a2de4ad683a772cfd47f7e4e49a280c7a66cabc4dea3f53"
+    },
+    "src/Core/IntegrationException.php": {
+      "sha256": "96a642ae8d9f2a49db7f587fef018eb8fc25ddc424b67f8a9a16dd8720783d4c"
+    },
+    "src/Entitlements/EntitlementService.php": {
+      "sha256": "287d56370afb929a2bd20f5a419b27ceed515f2bf6ed39fc803ca2da1fe52661"
+    },
+    "src/Entitlements/Feature.php": {
+      "sha256": "399acdf87aaf971c96fe65438c9f18d008e2dc114a0d43a00854768cf8cf3558"
+    },
+    "src/Entitlements/FeatureAccessGuard.php": {
+      "sha256": "ab4cc6a31fb522d958923199317734ee410465f303f8501c78106fef49888cac"
+    },
+    "src/Entitlements/FeatureDependencyResolver.php": {
+      "sha256": "c4773c45bee708f41de36cb5421c7d6d616ffb8585acdb42e441dcbf0bdf39c0"
+    },
+    "src/Entitlements/PurchaseProvider.php": {
+      "sha256": "136e17627f4ed10641ed755635baab22f0ed58e00dec4836ba88f3421f002681"
+    },
+    "src/Entitlements/ShopwareInAppPurchaseAdapter.php": {
+      "sha256": "db1bff547f12ebcaab7ce2fe1cdd31c21a12905817009fda1c21b42815b49043"
+    },
+    "src/Entitlements/SubscriptionStatusService.php": {
+      "sha256": "fa6438ae840b3c4a3eac002cca4b6c1caec9f45f8866f5833e14242be0395762"
+    },
+    "src/Entitlements/SubscriptionTier.php": {
+      "sha256": "77abe965252f1caef5977c3aa3290297fac2a66dabf813db2c495ecf0dbff80a"
+    },
+    "src/Feed/AtomicFeedStore.php": {
+      "sha256": "46132f53e53f2bbe9507fe9d9f985546de50144e209523ef8ed1165611e5ffe2"
+    },
+    "src/Feed/FeedArtifactGarbageCollector.php": {
+      "sha256": "28dca54e1b5b186d54b346ab109f553c10f22782f075704007a05b0db71ce506"
+    },
+    "src/Feed/FeedBuilder.php": {
+      "sha256": "383f91a6db5da20e697e629923e958f3c4f608971704fd173784aa9640290ff4"
+    },
+    "src/Feed/FeedCommand.php": {
+      "sha256": "cdf7d330460086466289bda3dc1fc350d3cd08b283c8b422be2d65bd649cf0ce"
+    },
+    "src/Feed/FeedContract.php": {
+      "sha256": "048b3a5d3b0eb0f6c53eabd314eb0771d2170e4368adffa489663497631be215"
+    },
+    "src/Feed/FeedController.php": {
+      "sha256": "c29581453cf53ee106a8389c29a47cb843753436dad970a07a3800472f713d0e"
+    },
+    "src/Feed/FeedJobFailedSubscriber.php": {
+      "sha256": "31e48e7c66f81a7934035f04edc4d2a11a488c6f40636ec0c7fbb7836844a159"
+    },
+    "src/Feed/FeedJobStore.php": {
+      "sha256": "6dceb93a98c47f751ae859735393c7ab29eee7947d215b673b86cd9cc334ddb6"
+    },
+    "src/Feed/FeedJobs.php": {
+      "sha256": "c35bfa1bb5bb4b8af5e0396de2b7bb5816a3b590b33c6c364bc04f72eeff315c"
+    },
+    "src/Feed/GenerateFeedHandler.php": {
+      "sha256": "856982c5160210dda666d56c3237ce2554af7728fd8f0ea31cfc0523d0042e83"
+    },
+    "src/Feed/GenerateFeedMessage.php": {
+      "sha256": "4ed1311e23de4972441648207e1aa0f70174ab74db51610a685fa7c68d593ef1"
+    },
+    "src/Feed/GenerateFeedsTask.php": {
+      "sha256": "9339bba001cff50abf6d9fff04547325e82bdea24fdb6dc5eac8ff52cef9380d"
+    },
+    "src/Feed/GenerateFeedsTaskHandler.php": {
+      "sha256": "c5b568b7748c9fb883c97ad51f11c9af18d0a1e5c207f5f5296c1bd5563064ee"
+    },
+    "src/Feed/RemovalGuard.php": {
+      "sha256": "7b0b296dc73de1002bee3afad6c619a40c11c855f7d410286bb80df7beb3c280"
+    },
+    "src/Feed/StreamingXmlWriter.php": {
+      "sha256": "254d7370006c193f48fa0e34efb09fcc11660a2976fcff62a5507d91f37ba591"
+    },
+    "src/Listings/ListingIdentity.php": {
+      "sha256": "d7a0d0b65e1bed3d041b11d0ce0f6fcbac4ec9492ac686cd35864cc7ecb7fe24"
+    },
+    "src/Listings/ListingState.php": {
+      "sha256": "54ee6375b2ed66db7139e4b1a847c72e5763279416005d8964f8f442f6fa4a8d"
+    },
+    "src/Listings/ListingValidator.php": {
+      "sha256": "c76869dd647c7875571b666181ebc74e7f64590ee7f70ed8f1f0d36876c49ad0"
+    },
+    "src/Media/ImageOptimizer.php": {
+      "sha256": "8bf9d9ae43843c4fb377ad0cc6a382388322a6436690168139dca73b33f18edf"
+    },
+    "src/Media/MediaOptimizationService.php": {
+      "sha256": "38865dc155570c902f47b5598532fb341992172426d9ad747d8aec245cfbea76"
+    },
+    "src/Migration/Migration1795478400Initial.php": {
+      "sha256": "5fa22c4b567a2b55bdcc6a71473a4cd81af114228b2768f3a7c4e4d435e6239e"
+    },
+    "src/Migration/Migration1795564800PrivateFeedPointer.php": {
+      "sha256": "8bc5fbd18452f74e8460ba5a33131af25dce8d3ff3d2f2d90d7451a1d6602f2a"
+    },
+    "src/Optimization/ListingRules.php": {
+      "sha256": "da1449746089ee79583a79e5f8a6527de9c667ef0071ed02de3e9f6cdd83c40b"
+    },
+    "src/Optimization/TextTemplate.php": {
+      "sha256": "97cf1f838b5e08d7922cdd063b4a1ae354dda2c7d88899395a82b8378c5d3278"
+    },
+    "src/Pricing/DecimalPrice.php": {
+      "sha256": "3e05184f15ba307981f20620498853ba9a4dffa868da87e0488eb872171d2178"
+    },
+    "src/Pricing/PriceStrategy.php": {
+      "sha256": "ae942e249e4b02484b536b6eac7f11c3d9acc1e673c065644af1ea4c0b595367"
+    },
+    "src/Resources/app/administration/src/main.js": {
+      "sha256": "8b6c467da221f0b8fad180555e23b06c2c3ccb08599cae4488a18dac85421fad"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/index.js": {
+      "sha256": "8f625321d376c9ae877674afe608bd01a138e91ac7d7366c811e3784d5f14ce2"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/page/index.js": {
+      "sha256": "dbfa1601299c2ff1a602481853144fe0ad2e9e00514fcdbc9f7500a074e1def7"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/page/page.html.twig": {
+      "sha256": "c870c5b7d1b24f4de7cb41c94760ac33621f4b65d95f6648ad70f4a1ce59e85e"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/page/page.scss": {
+      "sha256": "4e51ede485952a8e0fbe323acb2ead4ce04c1f50a1e81fbbe9f3b8f63b619d2f"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/product/index.js": {
+      "sha256": "26c3d523519adf1f0fd3a68461e372cac1c1e234ac8ce6ebcc23ca29539d195e"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/product/product.html.twig": {
+      "sha256": "a5b6df64d0fd0f74637a5af5bcde2009718c5fa1b15fff8a678159a49f52d81e"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/product/tab.html.twig": {
+      "sha256": "47c075172f7ced66455180c77e6a7142f549e7082ab6057b92de17ce602c4a22"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/snippet/de-DE.json": {
+      "sha256": "681ebc3e9787c7b7a83cc0866fe1f8a77649bf8c552ad9cb9ed2bfac4fd434c6"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/snippet/el-GR.json": {
+      "sha256": "3d66dbcceaf87c3d1ec3980560cdc1a8f0fcbc527561dd3e79b65c0a7e084fbe"
+    },
+    "src/Resources/app/administration/src/module/stpi-bazaraki/snippet/en-GB.json": {
+      "sha256": "00fd6289af4561cbe9efdedfa67e7baa4b00530534d413081bff7f1286e84c19"
+    },
+    "src/Resources/config/plugin.png": {
+      "sha256": "781f147924c9ff43cd4083e035f4f11f3d923c9cdb824618adfa6a66478b55bc"
+    },
+    "src/Resources/config/routes.yaml": {
+      "sha256": "721e8e55fe4b7d4e65b3660654aa460939ade85fbe05f839275dff90e5920b52"
+    },
+    "src/Resources/config/services.yaml": {
+      "sha256": "ec23f15838f8d22932d839a5816416831e2b796cb3868df8bd22648b18ea66fb"
+    },
+    "src/Resources/public/administration/.vite/entrypoints.json": {
+      "sha256": "0bda53c235d76d3242d5d22ba0beaedd83277b4b6dcd63c20c5b918c388e4018"
+    },
+    "src/Resources/public/administration/.vite/manifest.json": {
+      "sha256": "5847bfb7da0291d6e115550427270b3d8a1acc8b325d40221db948ca68bf9181"
+    },
+    "src/Resources/public/administration/assets/st-pi-bazaraki-integration-BxA0aM2a.css": {
+      "sha256": "6823869e313d7b0dfb4380e5e6956c874b18a3ba360ac7431fabe0b9642b37a4"
+    },
+    "src/Resources/public/administration/assets/st-pi-bazaraki-integration-CAiqHsaX.js": {
+      "sha256": "6b2232a9e61b699ecaf9383696be19092439e798d5f790511248f1bcc00977af"
+    },
+    "src/Resources/store/configuration.de.html": {
+      "sha256": "afac5492cff449b56a839cdb4e4f193bf61f0169657a69c2fb437caa1a2f1fa2"
+    },
+    "src/Resources/store/configuration.el.html": {
+      "sha256": "5ddbd6516c1d8732b9f0bdfb071a0b262945baf5ac0c05b43223aa0c5a11986d"
+    },
+    "src/Resources/store/configuration.en.html": {
+      "sha256": "b1e6f2e9acca8f6d563db2d8bf3b69164b1e0f0e77c1d07bcb48205d9c79c0b7"
+    },
+    "src/Resources/store/description.de.html": {
+      "sha256": "368a6dc74d47d4b249748123c3faeef8da7c57088a1072bd1669f38d9ec2d3d9"
+    },
+    "src/Resources/store/description.el.html": {
+      "sha256": "b3350d825534ab384f028f66cf931df081b275ddb6922195050a89a0752612d5"
+    },
+    "src/Resources/store/description.en.html": {
+      "sha256": "98de5ea4cc1d47153eb583abd70a2117571ff5cf2fc30c18492bfe496a18aab4"
+    },
+    "src/Resources/store/images/listings-de-DE.png": {
+      "sha256": "a9267ff5aba91884403dd6d6d6b8e952288ee41535de19f7477bb0a8822ec63c"
+    },
+    "src/Resources/store/images/listings-el-GR.png": {
+      "sha256": "f8ea00ce6c47808c6821810ac650db3de41222c55b07a6fecb8e18d0ecca2e0c"
+    },
+    "src/Resources/store/images/listings-en-GB.png": {
+      "sha256": "b5e5a4410b72d6b298ed1c01da71be15617186583ee0257d4388af584d04cc6b"
+    },
+    "src/Resources/store/images/mapping-de-DE.png": {
+      "sha256": "e558b8195b76bc843514bac4e4ddf73055bdbdaa2d788ef7db562199469c9c29"
+    },
+    "src/Resources/store/images/mapping-el-GR.png": {
+      "sha256": "f5eda1a27a1f67f0dc1c177dc3ae540c74e12e5f43eff2c44a2a581687bdb8d8"
+    },
+    "src/Resources/store/images/mapping-en-GB.png": {
+      "sha256": "fda6360a58f2136a578127b58198f72cf0c1a0cd72c80654076f44a8c936c622"
+    },
+    "src/Resources/taxonomy/reviewed.json": {
+      "sha256": "600ab4fee5838db69b12e1185bccaddc20e4e33e39d900e95f2f246a211542a7"
+    },
+    "src/Security/ExceptionSubscriber.php": {
+      "sha256": "1bda97d2750f02a811e5acc059b22f1349b6a8822e1c0618bf9ea7395c7ecfd4"
+    },
+    "src/Security/FeedToken.php": {
+      "sha256": "b183a9747784f140ec4ee5654f68e27cdb21d741f48b16fc6d22dcb61862a929"
+    },
+    "src/Security/PublicUrl.php": {
+      "sha256": "b37b24f2337a08130e2790ef1421e2da6fda3837a77b1cfd33e8cbbed0172ae4"
+    },
+    "src/Security/SafeCsv.php": {
+      "sha256": "d03d4b158773863df4eff97b4c30f09747a51da7ec0b1b35574ce232330f8480"
+    },
+    "src/StPiBazarakiIntegration.php": {
+      "sha256": "934e4730f6d5bc382af155eec715831fcaaa5a7394f0d6f171f68980721e48ec"
+    },
+    "src/Taxonomy/Taxonomy.php": {
+      "sha256": "fef197c1d5cb22eddf998d5d8aaaef03584b8951d9ecf7e374d99d8655931073"
+    }
+  },
+  "officialBazarakiImport": false,
+  "remotePublicationProven": false,
+  "globalConsoleWarningAudit": false,
+  "boundedConsoleAudit": {
+    "report": "admin-console-audit.json",
+    "views": 6,
+    "nativeLoginWarnings": 1,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailures": 0,
+    "httpErrors": 0,
+    "globalWarningFreeClaim": false
+  }
+}

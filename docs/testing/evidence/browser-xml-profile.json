@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "Native synthetic administrator OAuth succeeds",
+      "passed": true
+    },
+    {
+      "name": "Native feed configuration can be read",
+      "passed": true
+    },
+    {
+      "name": "Only the disabled owned synthetic feed is used",
+      "passed": true
+    },
+    {
+      "name": "Selected feed loads the matching saved form immediately",
+      "passed": true
+    },
+    {
+      "name": "Delivery cannot be enabled without confirmed XML and merchant review",
+      "passed": true
+    },
+    {
+      "name": "An incomplete format cannot show a misleading XML preview",
+      "passed": true
+    },
+    {
+      "name": "Structure preview uses entered tag names and clearly fictitious values",
+      "passed": true
+    },
+    {
+      "name": "Structure preview explicitly distinguishes synthetic structure from import acceptance",
+      "passed": true
+    },
+    {
+      "name": "Merchant can explicitly confirm the entered template",
+      "passed": true
+    },
+    {
+      "name": "Confirmed format alone does not bypass merchant approval, image review and ownership",
+      "passed": true
+    },
+    {
+      "name": "Native persistence binds explicit confirmation to the profile fingerprint",
+      "passed": true
+    },
+    {
+      "name": "Saving a template never enables delivery automatically",
+      "passed": true
+    },
+    {
+      "name": "Native state reports readiness for the selected configured feed",
+      "passed": true
+    },
+    {
+      "name": "Confirmed template does not bypass the saved feed delivery and merchant-review gates",
+      "passed": true
+    },
+    {
+      "name": "Reopening the persisted profile retains its explicit confirmation",
+      "passed": true
+    },
+    {
+      "name": "Changing a format field invalidates prior confirmation immediately",
+      "passed": true
+    },
+    {
+      "name": "A changed unconfirmed format cannot enable delivery",
+      "passed": true
+    },
+    {
+      "name": "Two merchant confirmations cannot bypass the missing ownership confirmation",
+      "passed": true
+    },
+    {
+      "name": "All explicit confirmations make the delivery control available",
+      "passed": true
+    },
+    {
+      "name": "Completing review still does not switch delivery on automatically",
+      "passed": true
+    },
+    {
+      "name": "Basic pricing preview clearly reflects missing native IAP entitlement",
+      "passed": true
+    },
+    {
+      "name": "Basic text preview clearly reflects missing native IAP entitlement",
+      "passed": true
+    },
+    {
+      "name": "Format, review and gating workflow has no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "remoteImportTests": false,
+  "officialIapTests": false,
+  "xmlFormat": "explicitly synthetic, not an official Bazaraki template",
+  "assertions": 23
+}

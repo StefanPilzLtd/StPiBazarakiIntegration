@@ -18,20 +18,7 @@ final readonly class PriceStrategy
     {
         $this->guard->require(Feature::AdvancedPricing);
         $base = DecimalPrice::checked($base);
-        if (array_diff(array_keys($rule), ['fixed','percent','cost','marginPercent','stepCents','minimum','maximum']) !== []) {
-            throw new IntegrationException('invalid_price_rule');
-        }
-        foreach ($rule as $key => $value) {
-            if ($key !== 'stepCents' && !is_string($value)) {
-                throw new IntegrationException('invalid_price_rule');
-            }
-        }
-        if (isset($rule['stepCents']) && !is_int($rule['stepCents'])) {
-            throw new IntegrationException('invalid_rounding');
-        }
-        if (isset($rule['cost']) !== isset($rule['marginPercent'])) {
-            throw new IntegrationException('invalid_margin');
-        }
+        self::validate($rule);
         $minimum = null;
         $fixed = DecimalPrice::checked((string) ($rule['fixed'] ?? '0'));
         $percent = (string) ($rule['percent'] ?? '0');
@@ -63,5 +50,40 @@ final readonly class PriceStrategy
             throw new IntegrationException('invalid_price');
         }
         return $result;
+    }
+    /** Validate persisted rules before any configuration write, without licensing side effects.
+     * @param array<string,mixed> $rule */
+    public static function validate(array $rule): void
+    {
+        if (array_diff(array_keys($rule), ['fixed','percent','cost','marginPercent','stepCents','minimum','maximum']) !== []) {
+            throw new IntegrationException('invalid_price_rule');
+        }
+        foreach ($rule as $key => $value) {
+            if ($key !== 'stepCents' && !is_string($value)) {
+                throw new IntegrationException('invalid_price_rule');
+            }
+        }
+        if (isset($rule['stepCents']) && !is_int($rule['stepCents'])) {
+            throw new IntegrationException('invalid_rounding');
+        }
+        if (isset($rule['cost']) !== isset($rule['marginPercent'])) {
+            throw new IntegrationException('invalid_margin');
+        }
+        foreach (['fixed', 'cost', 'marginPercent', 'minimum', 'maximum'] as $key) {
+            if (isset($rule[$key])) {
+                DecimalPrice::checked($rule[$key]);
+            }
+        }
+        if (isset($rule['marginPercent']) && bccomp($rule['marginPercent'], '100', 6) >= 0) {
+            throw new IntegrationException('invalid_margin');
+        }
+        $percent = $rule['percent'] ?? '0';
+        if (!preg_match('/^-?\d{1,4}(\.\d{1,4})?$/D', $percent) || bccomp($percent, '-100', 4) <= 0) {
+            throw new IntegrationException('invalid_price_rule');
+        }
+        DecimalPrice::round('1', $rule['stepCents'] ?? 1);
+        if (isset($rule['minimum'], $rule['maximum']) && bccomp($rule['minimum'], $rule['maximum'], 6) > 0) {
+            throw new IntegrationException('invalid_price_rule');
+        }
     }
 }

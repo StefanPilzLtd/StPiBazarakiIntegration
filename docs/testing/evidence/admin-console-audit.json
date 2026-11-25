@@ -1,0 +1,97 @@
+{
+  "status": "findings",
+  "date": "2026-11-25",
+  "scope": "Bounded native Administration audit in one synthetic en-GB admin context; one-second observation after each ready view; intentional browser teardown excluded. No claim about other locales, premium runtime, long-running sessions, Storefront, or every possible browser warning.",
+  "environment": {
+    "shopware": "6.7.16.2",
+    "php": "8.4.19",
+    "playwright": "1.58.0",
+    "chromium": "145.0.7632.6",
+    "mode": "host headless"
+  },
+  "scopes": [
+    {
+      "name": "native-login",
+      "completed": true,
+      "observationMs": 1000,
+      "recordedEvents": 1
+    },
+    {
+      "name": "native-core-dashboard",
+      "completed": true,
+      "observationMs": 1000,
+      "recordedEvents": 0
+    },
+    {
+      "name": "plugin-overview",
+      "completed": true,
+      "observationMs": 1000,
+      "recordedEvents": 0
+    },
+    {
+      "name": "plugin-setup-xml-format-and-rules",
+      "completed": true,
+      "observationMs": 1000,
+      "recordedEvents": 0
+    },
+    {
+      "name": "plugin-plans-native-basic",
+      "completed": true,
+      "observationMs": 1000,
+      "recordedEvents": 0
+    },
+    {
+      "name": "native-product-detail-plugin-tab",
+      "completed": true,
+      "observationMs": 1000,
+      "recordedEvents": 0
+    }
+  ],
+  "counts": {
+    "console.warn": 1,
+    "console.error": 0,
+    "pageerror": 0,
+    "requestfailed": 0,
+    "httpError": 0
+  },
+  "events": [
+    {
+      "scope": "native-login",
+      "elapsedMs": 3489,
+      "type": "console.warn",
+      "attribution": "native-core-resource-or-api",
+      "message": "[MtCheckbox] The `checked` prop is deprecated and will be removed. Please use v-model (modelValue/update:modelValue) instead.",
+      "location": {
+        "url": "http://127.0.0.1:8179/bundles/administration/administration/assets/main-CQhTzQB9.js",
+        "lineNumber": 26,
+        "columnNumber": 42900
+      }
+    }
+  ],
+  "configurationSaved": false,
+  "feedKeyRotated": false,
+  "purchaseTriggered": false,
+  "syntheticIapProvider": false,
+  "officialImport": false,
+  "classificationEvidence": {
+    "warning": "Native Shopware login checkbox deprecation, observed before any plugin page opened",
+    "installedCoreSource": "vendor/shopware/administration/Resources/app/administration/src/module/sw-login/view/sw-login-login/sw-login-login.html.twig",
+    "sourceLines": [
+      103,
+      104
+    ],
+    "sourceSha256": "26271ac6f5b4b51f999d510216ddeb99a89f73788ab198718aaea5dc261e5ff5",
+    "sourceExcerpt": [
+      "<mt-checkbox",
+      "v-model:checked=\"rememberMe\""
+    ],
+    "pluginCheckboxOrCheckedBindingFound": false,
+    "attributionLimit": "Resource paths and source inspection identify this recorded warning; no claim about every warning in every environment."
+  },
+  "interpretation": {
+    "nativeLoginWarnings": 1,
+    "pluginViewRecordedWarnings": 0,
+    "pluginViewRecordedErrors": 0,
+    "scopeLimit": "Only the six recorded en-GB views and bounded observation windows; native Basic tier, without positive premium interactions or long-running observation."
+  }
+}

@@ -27,7 +27,7 @@ final class StreamingXmlWriter
                     $writer->writeElement($tag, (string) $listing[$key]);
                 }
             }
-            $writer->startElement('attrs');
+            $writer->startElement($contract->attributesContainer);
             foreach ($listing['attributes'] ?? [] as $key => $value) {
                 if (!preg_match('/^[a-z][a-z0-9-]*$/D', (string) $key)) {
                     throw new IntegrationException('invalid_attribute_key');

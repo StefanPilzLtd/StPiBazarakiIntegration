@@ -138,8 +138,8 @@
   "snapshots": {
     "homeHeading": "Home",
     "productHeading": "Synthetic laptop",
-    "canonicalPath": "/Synthetic-laptop/BZ-TEST-522240f2fedd",
-    "productPrice": "€110.00",
+    "canonicalPath": "/Synthetic-laptop/BZ-TEST-02efcf90cc01",
+    "productPrice": "\u20ac110.00",
     "cartProductCount": 1,
     "checkoutPath": "/checkout/register",
     "categoryProductPresent": true,
@@ -149,13 +149,6 @@
   "accountCreated": false,
   "mailSent": false,
   "scope": "isolated native storefront smoke comparison; not complete checkout/payment/cache-proxy regression",
-  "executionEnvironment": {
-    "playwright": "1.58.0",
-    "chromium": "145.0.7632.6",
-    "headless": true,
-    "location": "local host outside Docker VM",
-    "nativeShopwareHttp": true,
-    "routeMocks": false
-  },
-  "runtimePhpSourceSha256": "3c924ab3813faf3c29677acaf1d5ec742b4754ff30d90d30755887e141a31739"
+  "date": "2026-11-25",
+  "executionEnvironment": "HostPlaywright1.58.0 / Chromium145.0.7632.6 headless, native HTTP"
 }

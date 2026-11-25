@@ -15,10 +15,11 @@
     "businessCoverageAtLeast90": true,
     "fullStorefrontRegression": false,
     "freshFinalArchiveLifecycle": true,
-    "privateRemoteRepository": false,
+    "privateRemoteRepository": true,
     "remoteCiPassed": false,
     "storeAccountDraftVerified": false,
     "manufacturerLicenseAndPricingApproved": false,
     "fullStoreCliValidation": true
-  }
+  },
+  "verificationNote": "Current source:382 Unit/1259 assertions,245 distinct native assertions,223 admin browser checks plus4 native entitlement reset checks,94.84% business coverage,full Store CLI and exact ZIP lifecycle passed. Broader matrices and external/operator/IAP/Store approvals remain distinct open gates."
 }

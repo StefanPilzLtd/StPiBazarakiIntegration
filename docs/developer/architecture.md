@@ -15,14 +15,14 @@ flowchart TD
     R --> C[Unambiguous category / mapped attributes]
     C --> V[Stock, variants, media and listing policy]
     V --> D[Free local preview / dry run]
-    V --> G[Official complete contract and merchant review gate]
+    V --> G[Confirmed per-feed XML format and merchant review gate]
     G --> E[Entitlement checks at execution]
     E --> X[Streaming XMLWriter]
     X --> L[Removal / duplicate guard]
     L --> A[Private immutable objects then transactional pointer]
 ```
 
-Public generation is currently blocked by the deliberately incomplete `FeedContract::bundled()`. Do not bypass it with guessed fields. Synthetic transport fixtures exist only under tests. A complete official operator-supplied sample, required limits, XML validator result and nonpublic import must precede a transport implementation/release.
+The bundled format remains incomplete. `FeedContract::fromSettings()` loads a bounded, strictly validated merchant-provided profile; explicit confirmation is tied to its server-calculated hash. A changed profile cannot publish with stale confirmation. This allows real generation through normal services without DI overrides or code edits, while never representing merchant provenance as operator verification. Source URLs are not fetched. Synthetic profiles in tests prove mechanics only; operator import acceptance remains a release gate. See [format profiles](xml-contract-profile.md).
 
 Basic selection never defaults to the entire catalogue without an explicit product group. Gross EUR calculated prices are used, not raw database base prices. Out-of-stock and sold products are locally invalid. One representative variant per family is required; parent placeholders with children are not independently advertised. No automatic reactivation, remote status assertion or stock mutation occurs.
 
@@ -32,7 +32,7 @@ Mapping sources: static official value, allowlisted custom-field name with expli
 
 `ShopwareInAppPurchaseAdapter` delegates to the official Core service, which validates signed claims/domain/expiry. Reset cached claims before paid checks in long-running processes. `professional` includes templates/pricing/images; `advanced` adds multi-account and local scenario analytics. Lead management always fails closed without an official interface. No `.env` flag, query switch or private runtime licence server exists.
 
-When a previously configured paid action loses entitlement, hold its last valid feed and preserve configuration. Do not silently strip premium values and publish changed ads. An unaffected Basic feed can still be validated/generated once the external contract is implemented. Official wildcard purchase/upgrade/downgrade behavior remains an external release gate.
+When a previously configured paid action loses entitlement, hold its last valid feed and preserve configuration. Do not silently strip premium values and publish changed ads. An unaffected Basic feed can still be validated/generated with its confirmed merchant XML format. Official wildcard purchase/upgrade/downgrade behavior remains an external release gate.
 
 ## Tasks and operations
 

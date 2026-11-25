@@ -67,11 +67,11 @@ final readonly class FeedBuilder
                 foreach ($listings() as $_) {
                 }
                 $progress();
-                $report = ['selected' => $count,'valid' => count($ids),'invalid' => $invalid,'excluded' => $excluded,'errors' => $errors,'contractComplete' => false,'remoteState' => null];
+                $report = ['selected' => $count,'valid' => count($ids),'invalid' => $invalid,'excluded' => $excluded,'errors' => $errors,'contractComplete' => $this->contractFor($feed)->isComplete(),'remoteState' => null];
                 $this->config->recordBuild($id, 'dry_run', $report, $context);
                 return $report;
             }
-            $contract = $this->contract;
+            $contract = $this->contractFor($feed);
             $contract->requireComplete();
             $s = $feed->getSettings();
             if (($s['businessApproved'] ?? false) !== true || ($s['imageReviewed'] ?? false) !== true || ($s['ownershipConfirmed'] ?? false) !== true) {
@@ -121,13 +121,18 @@ final readonly class FeedBuilder
         }
         $this->config->assertFeedEntitlements($feed, $context);
         if (!$dryRun) {
-            $this->contract->requireComplete();
+            $this->contractFor($feed)->requireComplete();
             $settings = $feed->getSettings();
             if (($settings['businessApproved'] ?? false) !== true || ($settings['imageReviewed'] ?? false) !== true || ($settings['ownershipConfirmed'] ?? false) !== true) {
                 throw new IntegrationException('merchant_review_required', 409);
             }
         }
         return $feed;
+    }
+
+    private function contractFor(\StPiBazarakiIntegration\Core\Content\FeedEntity $feed): FeedContract
+    {
+        return array_key_exists('xmlContract', $feed->getSettings()) ? FeedContract::fromSettings($feed->getSettings()) : $this->contract;
     }
 
 }

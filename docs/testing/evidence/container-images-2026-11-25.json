@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-25",
+  "images": {
+    "app": {
+      "runningContainerImageId": "sha256:bb393fc39ccf8fc90b1859e717bd5d093e9b311ac56c5b164db98354aabc4d1a",
+      "repoDigests": [
+        "ghcr.io/shopware/docker-dev@sha256:bb393fc39ccf8fc90b1859e717bd5d093e9b311ac56c5b164db98354aabc4d1a"
+      ]
+    },
+    "database": {
+      "runningContainerImageId": "sha256:2f2b6bbcdbaf88afe53b76cb8d73927b623559180c5ab15db2049736f32ec590",
+      "repoDigests": [
+        "mariadb@sha256:2f2b6bbcdbaf88afe53b76cb8d73927b623559180c5ab15db2049736f32ec590"
+      ]
+    }
+  },
+  "verification": "Actual running owned containers image IDs inspected, then RepoDigests read from exactly those image IDs."
+}

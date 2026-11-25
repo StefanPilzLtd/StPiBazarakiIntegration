@@ -19,7 +19,7 @@ use StPiBazarakiIntegration\Core\Content\{FeedEntity,ListingOverrideEntity};
 use StPiBazarakiIntegration\Core\IntegrationException;
 use StPiBazarakiIntegration\Entitlements\{Feature,FeatureAccessGuard};
 use StPiBazarakiIntegration\Listings\{ListingIdentity,ListingValidator};
-use StPiBazarakiIntegration\Optimization\TextTemplate;
+use StPiBazarakiIntegration\Optimization\{ListingRules,TextTemplate};
 use StPiBazarakiIntegration\Pricing\{DecimalPrice,PriceStrategy};
 
 final readonly class ProductCatalog
@@ -288,21 +288,29 @@ final readonly class ProductCatalog
         if (!$this->availability->exportable((bool)$product->getActive(), $product->getStock(), $product->getMinPurchase() ?? 1, (int)($settings['stockBuffer'] ?? 0))) {
             $errors[] = 'product_unavailable';
         }
+        $locationId = $override['locationId'] ?? $settings['locationId'] ?? null;
+        $ignoredActions = [];
+        foreach (['price' => 'priceRule', 'title' => 'titleTemplate', 'description' => 'descriptionTemplate'] as $overrideKey => $action) {
+            if (isset($override[$overrideKey])) {
+                $ignoredActions[] = $action;
+            }
+        }
+        $actions = ListingRules::resolve($settings, array_values($categoryIds), is_string($locationId) ? $locationId : null, $ignoredActions);
         $price = DecimalPrice::round(number_format($product->getCalculatedPrice()->getUnitPrice(), 6, '.', ''));
         if (isset($override['price'])) {
             $this->guard->require(Feature::AdvancedPricing);
             $price = DecimalPrice::round((string)$override['price']);
-        } elseif (!empty($settings['priceRule'])) {
-            $price = $this->pricing->calculate($price, $settings['priceRule']);
+        } elseif (!empty($actions['priceRule'])) {
+            $price = $this->pricing->calculate($price, $actions['priceRule']);
         }
         $title = (string)$product->getTranslation('name');
         $description = trim(html_entity_decode(strip_tags((string)$product->getTranslation('description')), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $variables = ['name' => $title,'description' => $description,'manufacturer' => (string)($product->getManufacturer()?->getTranslation('name') ?? ''),'productNumber' => $product->getProductNumber()];
-        if (!empty($settings['titleTemplate'])) {
-            $title = $this->templates->render($settings['titleTemplate'], $variables);
+        if (!empty($actions['titleTemplate'])) {
+            $title = $this->templates->render($actions['titleTemplate'], $variables);
         }
-        if (!empty($settings['descriptionTemplate'])) {
-            $description = $this->templates->render($settings['descriptionTemplate'], $variables);
+        if (!empty($actions['descriptionTemplate'])) {
+            $description = $this->templates->render($actions['descriptionTemplate'], $variables);
         }
         foreach (['title','description'] as $key) {
             if (isset($override[$key])) {
@@ -332,7 +340,6 @@ final readonly class ProductCatalog
             }
         }
         $district = '';
-        $locationId = $override['locationId'] ?? $settings['locationId'] ?? null;
         if (is_string($locationId)) {
             if (isset($locations[$locationId])) {
                 $district = $locations[$locationId];

@@ -37,5 +37,5 @@
         "restored synthetic object again opens with its original hash",
         "cleanup restores fixture pointer to its initial unpublished state"
     ],
-    "checkedAt": "2026-11-25T01:25:33+00:00"
+    "checkedAt": "2026-11-25T20:23:47+00:00"
 }

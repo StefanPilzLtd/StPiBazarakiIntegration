@@ -28,6 +28,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
             mappings: [],
             builds: [],
             products: [],
+            productsRequest: 0,
             total: 0,
             page: 1,
             search: '',
@@ -35,6 +36,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
             report: null,
             preview: null,
             feedUrl: '',
+            showXmlPreview: false,
             plans: null,
             listingLoadedKey: '',
             listingRequest: 0,
@@ -67,9 +69,14 @@ Shopware.Component.register('stpi-bazaraki-page', {
             priceBase: '100.00',
             pricePercent: '0',
             priceFixed: '0',
+            priceRounding: 1,
+            priceAdvanced: {},
             priceResult: '',
             titleTemplate: '{{ name }}',
             templateName: '',
+            templateManufacturer: '',
+            templateProductNumber: '',
+            templateDescription: '',
             templateResult: '',
             mediaId: null,
             mediaResult: null,
@@ -152,9 +159,9 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 { id: 'xml', target: 'help', status: 'external' },
                 {
                     id: 'company',
-                    target: 'accounts',
-                    status: 'external',
-                    right: 'accounts',
+                    target: 'feed',
+                    status: configured(feed?.settings?.businessApproved),
+                    right: 'feeds',
                 },
                 {
                     id: 'channel',
@@ -212,7 +219,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 {
                     id: 'generate',
                     target: 'overview',
-                    status: !this.state.contractComplete
+                    status: !this.canGenerateFeed
                         ? 'locked'
                         : this.generatedFeedId === this.feedId && !!this.feedId
                           ? 'generated'
@@ -238,7 +245,16 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 { id: 'handoff', target: 'help', status: 'external' },
                 { id: 'test', target: 'help', status: 'external' },
                 { id: 'result', target: 'help', status: 'external' },
-                { id: 'automation', target: 'overview', status: 'locked' },
+                {
+                    id: 'automation',
+                    target: 'feed',
+                    status: feed?.enabled
+                        ? 'enabled'
+                        : this.selectedContractComplete
+                          ? 'todo'
+                          : 'locked',
+                    right: 'feeds',
+                },
             ];
         },
         onboardingStep() {
@@ -252,6 +268,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
                     'generated',
                     'validated',
                     'keyCreated',
+                    'enabled',
                 ].includes(step.status)
             ).length;
         },
@@ -276,6 +293,104 @@ Shopware.Component.register('stpi-bazaraki-page', {
             return this.locations
                 .filter((x) => x.accountId === this.feed.accountId)
                 .map((x) => ({ value: x.id, label: x.name }));
+        },
+        listingLocationOptions() {
+            return this.locations
+                .filter((row) => row.accountId === this.selectedFeed?.accountId)
+                .map((row) => ({ value: row.id, label: row.name }));
+        },
+        canGenerateFeed() {
+            return (
+                this.selectedContractComplete &&
+                this.state.feeds.find((row) => row.id === this.feedId)
+                    ?.enabled === true
+            );
+        },
+        selectedContractComplete() {
+            return (
+                this.state.feeds.find((row) => row.id === this.feedId)
+                    ?.contractComplete === true
+            );
+        },
+        advancedPriceFields() {
+            return ['cost', 'marginPercent', 'minimum', 'maximum'];
+        },
+        xmlProfileFields() {
+            return [
+                'externalId',
+                'category',
+                'title',
+                'description',
+                'price',
+                'district',
+            ];
+        },
+        xmlProfileComplete() {
+            const profile = this.feed.settings.xmlContract;
+            return (
+                !!profile?.version &&
+                !!profile?.source &&
+                [
+                    'root',
+                    'item',
+                    'imagesContainer',
+                    'image',
+                    'attributesContainer',
+                ].every((key) => this.validXmlTag(profile[key])) &&
+                this.xmlProfileFields.every((key) =>
+                    this.validXmlTag(profile.fields?.[key])
+                )
+            );
+        },
+        xmlStructurePreview() {
+            if (!this.xmlProfileComplete) return '';
+            const profile = this.feed.settings.xmlContract;
+            const lines = [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                `<${profile.root}>`,
+                `  <${profile.item}>`,
+            ];
+            const values = {
+                externalId: 'PRODUCT-ID',
+                category: 'CATEGORY-ID',
+                title: 'Product title',
+                description: 'Product description',
+                price: '100.00',
+                district: 'DISTRICT-ID',
+            };
+            for (const key of this.xmlProfileFields)
+                lines.push(
+                    `    <${profile.fields[key]}>${values[key]}</${profile.fields[key]}>`
+                );
+            lines.push(
+                `    <${profile.imagesContainer}>`,
+                `      <${profile.image}>https://example.com/image.jpg</${profile.image}>`,
+                `    </${profile.imagesContainer}>`,
+                `    <${profile.attributesContainer}>`,
+                '      <condition>2</condition>',
+                `    </${profile.attributesContainer}>`,
+                `  </${profile.item}>`,
+                `</${profile.root}>`
+            );
+            return lines.join('\n');
+        },
+        canEnableFeed() {
+            return (
+                this.xmlProfileComplete &&
+                this.feed.settings.xmlContractConfirmed === true &&
+                this.feed.settings.businessApproved === true &&
+                this.feed.settings.imageReviewed === true &&
+                this.feed.settings.ownershipConfirmed === true
+            );
+        },
+        ruleEditorAllowed() {
+            return (
+                this.acl.can('stpi_bazaraki.feeds') &&
+                ((this.acl.can('stpi_bazaraki.prices') &&
+                    this.plans?.features?.['advanced-pricing']) ||
+                    (this.acl.can('stpi_bazaraki.templates') &&
+                        this.plans?.features?.['listing-optimizer']))
+            );
         },
         feedOptions() {
             return this.state.feeds.map((x) => ({
@@ -374,6 +489,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
             handler() {
                 this.invalidateJobTracking();
                 this.closePreview();
+                ++this.productsRequest;
                 this.products = [];
                 this.total = 0;
                 this.page = 1;
@@ -383,7 +499,10 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 this.previewReviewedFeedId = '';
                 this.generatedFeedId = '';
                 this.feedUrl = '';
+                this.showXmlPreview = false;
                 this.newMapping();
+                const source = this.feeds.find((row) => row.id === this.feedId);
+                this.feed = source ? this.feedForm(source) : this.defaultFeed();
                 this.resumeJob();
             },
         },
@@ -664,8 +783,44 @@ Shopware.Component.register('stpi-bazaraki-page', {
                     locationId: '',
                     variantStrategy: 'representative',
                     removalLimitPercent: 10,
+                    rules: [],
+                    businessApproved: false,
+                    imageReviewed: false,
+                    ownershipConfirmed: false,
+                    xmlContract: this.emptyXmlContract(),
+                    xmlContractConfirmed: false,
                 },
             };
+        },
+        emptyXmlContract() {
+            return {
+                version: '',
+                source: '',
+                root: '',
+                item: '',
+                fields: {
+                    externalId: '',
+                    category: '',
+                    title: '',
+                    description: '',
+                    price: '',
+                    district: '',
+                },
+                imagesContainer: '',
+                image: '',
+                attributesContainer: 'attrs',
+            };
+        },
+        validXmlTag(value) {
+            return (
+                typeof value === 'string' &&
+                /^[A-Za-z_][A-Za-z0-9_-]{0,63}$/.test(value)
+            );
+        },
+        invalidateXmlContract() {
+            this.feed.settings.xmlContractConfirmed = false;
+            delete this.feed.settings.xmlContractConfirmedHash;
+            this.showXmlPreview = false;
         },
         newFeed() {
             if (!this.acl.can('stpi_bazaraki.feeds')) return;
@@ -795,8 +950,42 @@ Shopware.Component.register('stpi-bazaraki-page', {
                     this.applyMappingValues(payload);
                 }
                 if (resource === 'override') payload.feedId = this.feedId;
-                if (resource === 'feed' && !payload.settings.locationId)
-                    delete payload.settings.locationId;
+                if (resource === 'feed') {
+                    delete payload.settings.xmlContractConfirmedHash;
+                    if (!payload.settings.rules?.length)
+                        delete payload.settings.rules;
+                    if (!payload.settings.locationId)
+                        delete payload.settings.locationId;
+                    const profile = payload.settings.xmlContract;
+                    if (
+                        profile &&
+                        !profile.source &&
+                        !profile.version &&
+                        !profile.root &&
+                        !profile.item &&
+                        !profile.imagesContainer &&
+                        !profile.image &&
+                        this.xmlProfileFields.every(
+                            (key) => !profile.fields[key]
+                        )
+                    ) {
+                        delete payload.settings.xmlContract;
+                        delete payload.settings.xmlContractConfirmed;
+                        delete payload.settings.xmlContractConfirmedHash;
+                    }
+                    if (payload.settings.priceRule)
+                        this.cleanPriceRule(payload.settings.priceRule);
+                    for (const rule of payload.settings.rules || []) {
+                        if (rule.priceRule) this.cleanPriceRule(rule.priceRule);
+                        for (const key of [
+                            'categoryId',
+                            'locationId',
+                            'titleTemplate',
+                            'descriptionTemplate',
+                        ])
+                            if (!rule[key]) delete rule[key];
+                    }
+                }
                 if (resource === 'override') {
                     if (!payload.settings.category)
                         delete payload.settings.category;
@@ -849,10 +1038,8 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 )
             );
         },
-        editFeed(id) {
-            const source = this.feeds.find((x) => x.id === id);
-            if (!source) return;
-            this.feed = Object.fromEntries(
+        feedForm(source) {
+            const form = Object.fromEntries(
                 [
                     'id',
                     'name',
@@ -864,7 +1051,56 @@ Shopware.Component.register('stpi-bazaraki-page', {
                     'settings',
                 ].map((key) => [key, this.clone(source[key])])
             );
+            form.settings = {
+                ...this.defaultFeed().settings,
+                ...form.settings,
+            };
+            form.settings.rules = (form.settings.rules || []).map((rule) => ({
+                ...rule,
+            }));
+            form.settings.xmlContract = {
+                ...this.emptyXmlContract(),
+                ...form.settings.xmlContract,
+                fields: {
+                    ...this.emptyXmlContract().fields,
+                    ...form.settings.xmlContract?.fields,
+                },
+            };
+            return form;
+        },
+        editFeed(id) {
+            const source = this.feeds.find((row) => row.id === id);
+            if (!source) return;
+            this.feedId = id;
+            this.feed = this.feedForm(source);
             this.tab = 'setup';
+        },
+        addRule() {
+            if (
+                !this.ruleEditorAllowed ||
+                this.feed.settings.rules.length >= 200
+            )
+                return;
+            this.feed.settings.rules.push({
+                id: Shopware.Utils.createId(),
+                priority: 0,
+            });
+        },
+        removeRule(id) {
+            if (!this.ruleEditorAllowed) return;
+            this.feed.settings.rules = this.feed.settings.rules.filter(
+                (row) => row.id !== id
+            );
+        },
+        toggleRulePricing(rule, active) {
+            if (
+                !this.acl.can('stpi_bazaraki.prices') ||
+                !this.plans?.features?.['advanced-pricing']
+            )
+                return;
+            if (active)
+                rule.priceRule = { percent: '0', fixed: '0', stepCents: 1 };
+            else delete rule.priceRule;
         },
         async editMapping(row) {
             this.mapping = Object.fromEntries(
@@ -876,7 +1112,7 @@ Shopware.Component.register('stpi-bazaraki-page', {
                     'attributes',
                 ].map((key) => [key, this.clone(row[key])])
             );
-            this.mapping.attributes ||= {};
+            this.mapping.attributes = { ...this.mapping.attributes };
             this.mappingValueRows = {};
             this.mappingCustomFieldIds = {};
             const mapping = this.mapping;
@@ -1066,10 +1302,14 @@ Shopware.Component.register('stpi-bazaraki-page', {
         },
         async loadProducts() {
             if (!this.feedId) return;
+            const feedId = this.feedId;
+            const request = ++this.productsRequest;
             await this.work(async () => {
                 const data = await this.api(
-                    `feed/${this.feedId}/products?page=${this.page}&limit=25&search=${encodeURIComponent(this.search)}`
+                    `feed/${feedId}/products?page=${this.page}&limit=25&search=${encodeURIComponent(this.search)}`
                 );
+                if (feedId !== this.feedId || request !== this.productsRequest)
+                    return;
                 this.products = data.items;
                 this.total = data.total;
             });
@@ -1078,18 +1318,16 @@ Shopware.Component.register('stpi-bazaraki-page', {
             await this.startJob('validate');
         },
         async generate() {
-            if (!this.state.contractComplete) return;
+            if (!this.canGenerateFeed) return;
             await this.startJob('generate');
         },
         async token() {
-            if (!this.feedId) return;
+            if (!this.feedId || this.feed.id !== this.feedId) return;
+            const feedId = this.feedId;
             await this.work(async () => {
-                const data = await this.api(
-                    `feed/${this.feedId}/token`,
-                    {},
-                    'post'
-                );
-                this.feedUrl = `${window.location.origin}${Shopware.Context.api.basePath || ''}/stpi-bazaraki/feed/${this.feedId}/${data.token}.xml`;
+                const data = await this.api(`feed/${feedId}/token`, {}, 'post');
+                if (feedId !== this.feedId) return;
+                this.feedUrl = `${window.location.origin}${Shopware.Context.api.basePath || ''}/stpi-bazaraki/feed/${feedId}/${data.token}.xml`;
             });
         },
         closePreview() {
@@ -1162,6 +1400,9 @@ Shopware.Component.register('stpi-bazaraki-page', {
                               attributes: { ...row.attributes },
                           },
                       };
+                this.listing.settings.attributes = {
+                    ...this.listing.settings.attributes,
+                };
                 this.listingLoadedKey = `${feedId}:${row.productId}`;
             } catch (error) {
                 if (request === this.listingRequest) {
@@ -1194,6 +1435,11 @@ Shopware.Component.register('stpi-bazaraki-page', {
                 anchor.click();
                 URL.revokeObjectURL(url);
             });
+        },
+        cleanPriceRule(rule) {
+            for (const key of this.advancedPriceFields)
+                if (rule[key] === '' || rule[key] === null) delete rule[key];
+            return rule;
         },
         togglePricing(active) {
             if (active)
@@ -1232,6 +1478,8 @@ Shopware.Component.register('stpi-bazaraki-page', {
                         rule: {
                             percent: this.pricePercent,
                             fixed: this.priceFixed,
+                            stepCents: this.priceRounding,
+                            ...this.cleanPriceRule({ ...this.priceAdvanced }),
                         },
                     },
                     'post'
@@ -1245,7 +1493,12 @@ Shopware.Component.register('stpi-bazaraki-page', {
                     'template-preview',
                     {
                         template: this.titleTemplate,
-                        variables: { name: this.templateName },
+                        variables: {
+                            name: this.templateName,
+                            manufacturer: this.templateManufacturer,
+                            productNumber: this.templateProductNumber,
+                            description: this.templateDescription,
+                        },
                     },
                     'post'
                 );

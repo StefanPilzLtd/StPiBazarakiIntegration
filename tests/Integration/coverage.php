@@ -7,8 +7,8 @@ if (getenv('BAZARAKI_TEST_INSTALLATION') !== '1' || !extension_loaded('xdebug') 
     exit(2);
 }
 $mode = $argv[1] ?? 'smoke';
-if (!in_array($mode, ['smoke', 'storage', 'queue-reliability'], true) || count($argv) > 2) {
-    fwrite(STDERR, "Usage: coverage.php [smoke|storage|queue-reliability]\n");
+if (!in_array($mode, ['smoke', 'storage', 'queue-reliability', 'variants-pricing', 'merchant-feed'], true) || count($argv) > 2) {
+    fwrite(STDERR, "Usage: coverage.php [smoke|storage|queue-reliability|variants-pricing|merchant-feed]\n");
     exit(2);
 }
 $pluginRoot = dirname(__DIR__, 2);
@@ -55,10 +55,14 @@ if (!is_dir($directory)) {
 $name = match ($mode) {
     'storage' => 'storage-line-coverage.json',
     'queue-reliability' => 'queue-line-coverage.json',
+    'variants-pricing' => 'variants-line-coverage.json',
+    'merchant-feed' => 'merchant-feed-line-coverage.json',
     default => 'integration-line-coverage.json',
 };
 $scope = match ($mode) {
     'storage' => 'actual native private storage and two database connections; synthetic transport only; no official Bazaraki import',
+    'variants-pricing' => 'actual native DAL variants, inheritance, physical stock, gross prices and merchant XML configuration; test-process premium provider only, no official IAP',
+    'merchant-feed' => 'native container-wired FeedBuilder and direct native HTTPS Request FeedController, real private filesystem; synthetic merchant XML profile, no TLS network or official import',
     'queue-reliability' => 'actual three native DBAL sessions and atomic pointer/job recovery; in-process hits only, no child-worker coverage or official import',
     default => 'actual synthetic Shopware DAL integration; no official IAP or Bazaraki import',
 };

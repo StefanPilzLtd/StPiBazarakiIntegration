@@ -1,6 +1,6 @@
 # Händlerhandbuch
 
-**Entwicklungsstand 1.0.0. Keine Produktions- oder Store-Freigabe.** Öffentliche Feeds bleiben gesperrt, bis die vollständige XML-Spezifikation und ein kontrollierter Bazaraki-Testimport bestätigt sind. Die Administration dient bereits der lokalen Vorbereitung und Prüfung.
+**Entwicklungsstand 1.0.0. Keine Produktions- oder Store-Freigabe.** Das Plugin erzeugt XML anhand eines pro Feed hinterlegten und ausdrücklich bestätigten Händlerformats. Ein vollständiges Standardformat und ein kontrollierter Bazaraki-Testimport sind noch nicht bestätigt.
 
 ## Voraussetzungen und Händlerkonto
 
@@ -17,7 +17,7 @@ Installieren und aktivieren Sie das exakt geprüfte ZIP zunächst in einer Stagi
 
 Öffnen Sie Kataloge → Bazaraki Anzeigen & Produktintegration → Einrichtung. Der Assistent führt durch 18 Schritte; Sie können Schritte auswählen und mit Zurück/Weiter navigieren. Er unterscheidet gespeicherte lokale Einstellungen, Vorschau und lokale Validierung von ausstehenden Betreiberprüfungen. Er bestätigt weder ein Geschäftskonto noch XML-Freischaltung oder Import. Wählen Sie Neuer Feed, um ein neues Formular zu beginnen; gespeicherte Feeds bleiben erhalten. Legen Sie Händlerbezeichnung und tatsächlichen Standort anhand der dokumentierten Orts-IDs an. Wählen Sie einen Brutto-EUR-Verkaufskanal und eine konfigurierte Anzeigensprache. Speichern Sie einen Basic-Feed. Wählen Sie eine dynamische Produktgruppe oder geben Sie einzelne Produkte im Bazaraki-Bereich des Produktdetails ausdrücklich frei. Ohne Produktgruppe wird niemals stillschweigend das gesamte Sortiment ausgewählt. Es gibt keine künstliche Produktanzahlgrenze.
 
-Die öffentliche Aktivierung bleibt derzeit technisch gesperrt. Es gibt keinen erfundenen API-Schlüssel oder vorgetäuschten Verbindungstest. Nach Umsetzung des bestätigten Transportvertrags müssen Händler-/Importfreigabe, Verfügungsberechtigung und Bildprüfung vor Aktivierung bestätigt werden. Hinterlegen Sie eine Feed-URL nur im abgestimmten Bazaraki-Importverfahren.
+Öffnen Sie im Feedformular „XML-Format“. Tragen Sie die Elementnamen aus Ihrer Bazaraki-Vorlage ein: Wurzel, Anzeige, sechs Pflichtfelder, Bilder und Attribute. Geben Sie die Quelle und Versionsbezeichnung an und prüfen Sie die Strukturvorschau. Bestätigen Sie ausdrücklich, dass die Namen Ihrer Vorlage entsprechen. Beim Speichern bindet der Server die Bestätigung an dieses genaue Format; Änderungen erfordern eine erneute Bestätigung. Die Quellenangabe wird nicht heruntergeladen und bestätigt keine Betreiberprüfung. Bestätigen Sie außerdem Händler-/Importfreigabe, Verfügungsberechtigung und Bildprüfung. Aktivieren und speichern Sie anschließend den Feed, starten Sie die Generierung und hinterlegen Sie die geschützte HTTPS-URL nur im abgestimmten Bazaraki-Importverfahren.
 
 ## Kategorien und Pflichtattribute
 
@@ -43,7 +43,7 @@ Generierung und Ablage verwenden Batches, XML-Streaming, eine Datenbanksperre un
 
 ## Validierung und Generierung im Hintergrund
 
-Starten Sie die lokale Validierung in der Übersicht ausdrücklich. Der Auftrag wird zunächst angenommen und zur Hintergrundverarbeitung vorgemerkt. **Angenommen bedeutet nicht abgeschlossen oder erfolgreich.** Sie können währenddessen andere Bereiche öffnen; die Oberfläche bleibt bedienbar. XML-Generierung verwendet denselben Ablauf, sobald die offiziellen Voraussetzungen erfüllt sind. Sie bleibt in dieser Evaluierungsfassung gesperrt.
+Starten Sie die lokale Validierung in der Übersicht ausdrücklich. Der Auftrag wird zunächst angenommen und zur Hintergrundverarbeitung vorgemerkt. **Angenommen bedeutet nicht abgeschlossen oder erfolgreich.** Sie können währenddessen andere Bereiche öffnen; die Oberfläche bleibt bedienbar. XML-Generierung verwendet denselben Ablauf für aktivierte Feeds mit bestätigtem XML-Format und vollständig bestätigten Händlerprüfungen.
 
 Die Karte „Hintergrundverarbeitung“ zeigt „Wartet“, „Wird verarbeitet“, „Lokal abgeschlossen“, „Mit Fehler gestoppt“ oder „Abgebrochen“. Während der Verarbeitung erscheinen die tatsächlich geprüften, gültigen, ungültigen und ausgeschlossenen Produkte, sobald diese Zahlen vorliegen. Es werden weder ein erfundener Fertigstellungsgrad noch eine geschätzte Restzeit angezeigt. Ein dauerhaft wartender Auftrag erfordert eine Prüfung der Shopware-Hintergrundverarbeitung durch den Administrator; wiederholtes Klicken ersetzt keinen laufenden Worker.
 

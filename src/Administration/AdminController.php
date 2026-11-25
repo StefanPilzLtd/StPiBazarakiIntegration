@@ -28,8 +28,13 @@ final class AdminController extends AbstractController
     #[Route(path:'/api/_action/stpi-bazaraki/state', name:'api.action.stpi_bazaraki.state', methods:['GET'], defaults:['_acl' => ['stpi_bazaraki.viewer']])]
     public function state(Context $context): JsonResponse
     {
-        $feeds = array_map(static fn (array $row): array => array_intersect_key($row, array_flip(['id','name','enabled','salesChannelId'])), $this->config->list('feed', $context));
-        return new JsonResponse(['feeds' => $feeds,'contractComplete' => false,'remoteInterfaces' => ['xml' => 'business_access_required','status' => 'not_verified','leads' => 'not_verified','analytics' => 'local_only'],'taxonomyVersion' => $this->taxonomy->all()['version']]);
+        $contracts = [];
+        $feeds = array_map(static function (array $row) use (&$contracts): array {
+            $contract = \StPiBazarakiIntegration\Feed\FeedContract::fromSettings($row['settings'] ?? []);
+            $contracts[$row['id']] = $contract->describe();
+            return [...array_intersect_key($row, array_flip(['id','name','enabled','salesChannelId'])), 'contractComplete' => $contract->isComplete()];
+        }, $this->config->list('feed', $context));
+        return new JsonResponse(['feeds' => $feeds,'contracts' => $contracts,'contractComplete' => false,'remoteInterfaces' => ['xml' => 'business_access_required','status' => 'not_verified','leads' => 'not_verified','analytics' => 'local_only'],'taxonomyVersion' => $this->taxonomy->all()['version']]);
     }
     #[Route(path:'/api/_action/stpi-bazaraki/taxonomy', name:'api.action.stpi_bazaraki.taxonomy', methods:['GET'], defaults:['_acl' => ['stpi_bazaraki.viewer']])]
     public function taxonomy(): JsonResponse

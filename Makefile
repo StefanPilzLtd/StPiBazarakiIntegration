@@ -3,7 +3,7 @@ APP = $(COMPOSE) exec -T app
 PLUGIN = custom/plugins/StPiBazarakiIntegration
 TOOLS = $(PLUGIN)/dev/tools/vendor/bin
 SHOPWARE_CLI = $(PLUGIN)/dev/bin/shopware-cli
-.PHONY: setup start stop workers install build lint test test-unit test-integration test-queue test-queue-coverage test-integration-coverage test-storage-coverage test-storage test-e2e test-editors-acl test-onboarding test-storefront test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
+.PHONY: setup start stop workers install build lint test test-unit test-integration test-queue test-queue-coverage test-integration-coverage test-storage-coverage test-variants-coverage test-merchant-feed-coverage test-field-acl test-storage test-e2e test-premium-admin test-editors-acl test-onboarding test-storefront test-security test-feed test-taxonomy test-listings test-pricing test-media test-iap test-live validate screenshots package
 setup:
 	sh scripts/setup.sh
 start:
@@ -31,6 +31,12 @@ test-integration:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php -d variables_order=EGPCS $(PLUGIN)/tests/Integration/smoke.php
 test-integration-coverage:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php
+test-variants-coverage:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php variants-pricing
+test-merchant-feed-coverage:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php merchant-feed
+test-field-acl:
+	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/field-acl.php
 test-storage-coverage:
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 -e XDEBUG_MODE=coverage app /usr/local/bin/php -d zend_extension=xdebug $(PLUGIN)/tests/Integration/coverage.php storage
 test-storage: test-integration
@@ -41,6 +47,8 @@ test-queue: test-integration
 	BAZARAKI_TEST_INSTALLATION=1 sh scripts/test-native-queue.sh
 test-e2e: test-integration
 	BAZARAKI_TEST_INSTALLATION=1 sh scripts/test-admin-browser.sh
+test-premium-admin:
+	BAZARAKI_TEST_INSTALLATION=1 sh scripts/test-premium-admin-browser.sh
 test-editors-acl: test-integration
 	$(COMPOSE) exec -T -e BAZARAKI_TEST_INSTALLATION=1 app /usr/local/bin/php $(PLUGIN)/tests/Integration/browser-users.php
 	$(COMPOSE) --profile browser run --rm -e BAZARAKI_TEST_INSTALLATION=1 browser tests/e2e/editors-acl.cjs

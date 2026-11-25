@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "passed": true,
+      "name": "Native owned synthetic administrator login after provider cleanup"
+    },
+    {
+      "passed": true,
+      "name": "Original native Shopware Basic entitlements restored"
+    },
+    {
+      "passed": true,
+      "name": "Native price-preview denied after synthetic provider removal"
+    },
+    {
+      "passed": true,
+      "name": "Native template-preview denied after synthetic provider removal"
+    }
+  ],
+  "officialPurchases": false,
+  "syntheticProviderRemoved": true
+}

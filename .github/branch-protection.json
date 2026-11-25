@@ -2,7 +2,7 @@
   "required_status_checks": {
     "strict": true,
     "contexts": [
-      "php-and-admin-quality",
+      "php-and-admin-quality (8.4, 6.7.16.2)",
       "integration-tests",
       "business-coverage"
     ]

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-25",
+  "scope": "Additional documentation-only retrieval attempts; failed responses do not establish schema absence. Successful public-guide observations are recorded separately.",
+  "requests": [
+    {
+      "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=1854",
+      "errorType": "HTTPError"
+    },
+    {
+      "url": "https://www.bazaraki.com/business-xml-guide/?rubric_id=2364",
+      "errorType": "HTTPError"
+    }
+  ]
+}

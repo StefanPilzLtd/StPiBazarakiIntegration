@@ -1,0 +1,133 @@
+{
+  "private": true,
+  "runsHttpStatus": 200,
+  "runs": [
+    {
+      "id": 45690655727,
+      "name": "github_actions in /. - Update #1731026564",
+      "status": "in_progress",
+      "conclusion": null,
+      "headSha": "237f60f80f793db21d8d2f470ebf6fafb7ba722a",
+      "jobs": [
+        {
+          "name": "Dependabot",
+          "conclusion": null,
+          "steps": 5
+        }
+      ],
+      "annotations": [
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        }
+      ]
+    },
+    {
+      "id": 45690655310,
+      "name": "npm_and_yarn in /. - Update #1731026558",
+      "status": "in_progress",
+      "conclusion": null,
+      "headSha": "237f60f80f793db21d8d2f470ebf6fafb7ba722a",
+      "jobs": [
+        {
+          "name": "Dependabot",
+          "conclusion": null,
+          "steps": 5
+        }
+      ],
+      "annotations": [
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        }
+      ]
+    },
+    {
+      "id": 45690654896,
+      "name": "composer in /dev/tools - Update #1731026555",
+      "status": "in_progress",
+      "conclusion": null,
+      "headSha": "237f60f80f793db21d8d2f470ebf6fafb7ba722a",
+      "jobs": [
+        {
+          "name": "Dependabot",
+          "conclusion": null,
+          "steps": 5
+        }
+      ],
+      "annotations": [
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        }
+      ]
+    },
+    {
+      "id": 45690643663,
+      "name": "quality",
+      "status": "completed",
+      "conclusion": "failure",
+      "headSha": "237f60f80f793db21d8d2f470ebf6fafb7ba722a",
+      "jobs": [
+        {
+          "name": "php-and-admin-quality (8.4, 6.7.16.2)",
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "integration-tests",
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "business-coverage",
+          "conclusion": "failure",
+          "steps": 0
+        }
+      ],
+      "annotations": [
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        },
+        {
+          "title": "",
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+        }
+      ]
+    }
+  ],
+  "branchProtection": {
+    "httpStatus": 403,
+    "applied": false,
+    "message": "Upgrade to GitHub Pro or make this repository public to enable this feature."
+  }
+}
