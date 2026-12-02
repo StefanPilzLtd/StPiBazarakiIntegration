@@ -10,7 +10,7 @@ jobs:
         php: ['8.4']
         shopware: ['6.7.16.2']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -52,7 +52,7 @@ jobs:
     name: integration-tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: {node-version: '24'}
       - name: Prepare pinned native CLI 0.21.0 and private development environment
@@ -87,7 +87,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with: {name: quality-evidence, path: coverage-input/unit}
       - uses: actions/download-artifact@v4
