@@ -1,5 +1,21 @@
-Proprietary licence draft — manufacturer approval required before distribution.
+MIT License
 
-Copyright (c) Stefan Pilz Ltd. All rights reserved.
+Copyright (c) 2026 Stefan Pilz Ltd
 
-This private development copy may be used only by the manufacturer and its authorized developers for evaluation and testing. No right to redistribute this development copy, Bazaraki taxonomy documentation, third-party trademarks or Shopware components is granted by this draft. The final merchant licence and Store distribution terms must be approved by Stefan Pilz Ltd before publication. Free Basic functionality and optional Shopware subscriptions describe the planned commercial model, not a transfer of intellectual-property rights.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

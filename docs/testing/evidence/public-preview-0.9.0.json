@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.0",
+  "license": "MIT",
+  "publicPreviewAuthorized": true,
+  "productionApproved": false,
+  "unitTests": 382,
+  "unitAssertions": 1259,
+  "unitResult": "passed; existing local PHP 8.4 / Shopware autoloader reused; no DB test invoked",
+  "eslint": "passed",
+  "snippetKeysPerLocale": 329,
+  "snippetLocales": [
+    "de-DE",
+    "en-GB",
+    "el-GR"
+  ],
+  "coverageToolTests": 7,
+  "composerValidation": "passed with advisory warnings for explicit package version and deliberately exact Shopware version constraints",
+  "newFullIntegrationBrowserOrStoreCliRun": false,
+  "historicalFullAcceptanceDate": "2026-11-25",
+  "containersCreated": 0,
+  "persistentTestVolumesCreated": 0,
+  "fullShopwareInstallationsCreated": 0,
+  "gitHistorySecretScan": {
+    "allAvailableRefs": true,
+    "commits": 26,
+    "findings": 0
+  },
+  "artifact": {
+    "name": "StPiBazarakiIntegration-0.9.0.zip",
+    "files": 104,
+    "bytes": 753181,
+    "sha256": "0d05a7d84942e5391c89154a1ee1abc9c26a9c7f91f88a97b6ff181b76391fd8",
+    "crcVerified": true,
+    "versionsAndLicenseChecked": true,
+    "localReadmeLinksPackaged": true
+  },
+  "publicationStatus": "prepared; verify remote state after publishing",
+  "remainingOperatorLimits": [
+    "complete verified XML specification missing",
+    "merchant XML enablement not granted to this project",
+    "no accepted real import/update/removal test",
+    "no authorized platform API"
+  ],
+  "contact": "https://stefanpilz.ltd"
+}

@@ -3,7 +3,7 @@ import json
 from urllib.parse import quote
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];meta=json.loads((root/'composer.json').read_text());components=[]
-components.append({'type':'application','name':'StPiBazarakiIntegration','version':meta['version'],'purl':'pkg:composer/'+meta['name']+'@'+meta['version'],'licenses':[{'license':{'name':'proprietary draft'}}]})
+components.append({'type':'application','name':'StPiBazarakiIntegration','version':meta['version'],'purl':'pkg:composer/'+meta['name']+'@'+meta['version'],'licenses':[{'license':{'id':meta['license']}}]})
 lock=root/'dev/tools/composer.lock'
 if lock.exists():
  for package in json.loads(lock.read_text()).get('packages',[]):

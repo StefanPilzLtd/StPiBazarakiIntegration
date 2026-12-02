@@ -1,6 +1,6 @@
 # Händlerhandbuch
 
-**Entwicklungsstand 1.0.0. Keine Produktions- oder Store-Freigabe.** Das Plugin erzeugt XML anhand eines pro Feed hinterlegten und ausdrücklich bestätigten Händlerformats. Ein vollständiges Standardformat und ein kontrollierter Bazaraki-Testimport sind noch nicht bestätigt.
+**Entwicklungsstand 0.9.0. Keine Produktions- oder Store-Freigabe.** Das Plugin erzeugt XML anhand eines pro Feed hinterlegten und ausdrücklich bestätigten Händlerformats. Ein vollständiges Standardformat und ein kontrollierter Bazaraki-Testimport sind noch nicht bestätigt.
 
 ## Voraussetzungen und Händlerkonto
 

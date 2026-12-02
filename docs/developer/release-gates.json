@@ -1,8 +1,8 @@
 {
   "extension": "StPiBazarakiIntegration",
-  "targetVersion": "1.0.0",
+  "targetVersion": "0.9.0",
   "productionApproved": false,
-  "publicReleaseAuthorized": false,
+  "publicReleaseAuthorized": true,
   "gates": {
     "completeOfficialXmlContract": false,
     "taxonomyRightsConfirmed": false,
@@ -15,11 +15,15 @@
     "businessCoverageAtLeast90": true,
     "fullStorefrontRegression": false,
     "freshFinalArchiveLifecycle": true,
-    "privateRemoteRepository": true,
-    "remoteCiPassed": false,
     "storeAccountDraftVerified": false,
     "manufacturerLicenseAndPricingApproved": false,
     "fullStoreCliValidation": true
   },
-  "verificationNote": "Current source:382 Unit/1259 assertions,245 distinct native assertions,223 admin browser checks plus4 native entitlement reset checks,94.84% business coverage,full Store CLI and exact ZIP lifecycle passed. Broader matrices and external/operator/IAP/Store approvals remain distinct open gates."
+  "verificationNote": "Public MIT preview authorized by the manufacturer. Historical full runtime acceptance remains recorded separately; public availability does not establish production/operator/IAP/Store approval. Remote CI is optional and is not a local completion or operation prerequisite.",
+  "publicPreviewOnly": true,
+  "publicReleaseAuthorizedOn": "2026-12-02",
+  "optionalRemoteChecks": {
+    "repositoryAvailable": true,
+    "remoteCiPassed": false
+  }
 }

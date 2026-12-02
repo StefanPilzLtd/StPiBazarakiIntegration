@@ -1,5 +1,5 @@
 {
-  "reviewDate": "2026-11-25",
+  "reviewDate": "2026-12-02",
   "statusVocabulary": [
     "nicht verfügbar",
     "recherchiert",
@@ -170,13 +170,13 @@
       "scope": "Hersteller hat Betreiberantwort übermittelt: XML für berechtigte Geschäftskonten; keine API. Kein Testkonto, keine projektbezogene XML-Freigabe oder Zertifizierung erhalten."
     },
     {
-      "feature": "Privates GitHub / Remote-CI",
+      "feature": "Öffentliches GitHub / optionale CI",
       "statuses": [
         "implementiert",
         "aufgrund fehlender Berechtigungen blockiert"
       ],
-      "evidence": "docs/testing/evidence/github-remote-2026-11-25.json",
-      "scope": "Privates Repository angelegt und Ausgangsstand gepusht. Actions lehnt Jobs wegen Kontoabrechnung vor Schritt1 ab; privater Branchschutz verlangt GitHub Pro. Keine bezahlte oder öffentliche Änderung vorgenommen."
+      "evidence": "docs/public-preview-0.9.0.md",
+      "scope": "Öffentliche MIT-Vorabversion 0.9.0 vom Hersteller beauftragt. Remote-Veröffentlichung wird separat verifiziert. Qualitäts-CI nur manuell; Remote-CI ist keine Voraussetzung für lokale Nutzung oder Betrieb."
     },
     {
       "feature": "Store-/Marketing-/IAP-Texte",
@@ -195,7 +195,7 @@
         "lokal getestet"
       ],
       "evidence": "docs/api/monitor-baseline.json",
-      "scope": "Neun offizielle Quellen mit erfolgreichem Abruf/Hash. Geplanter Workflow ohne Remote nicht aktiv."
+      "scope": "Auf ausdrücklichen Herstellerwunsch deaktiviert. Der geplante Workflow ist entfernt und darf nicht automatisch reaktiviert werden."
     },
     {
       "feature": "Storefront-Vergleich",
@@ -402,5 +402,12 @@
       "httpErrors": 0,
       "scope": "bounded en-GB audit, see admin-console-audit.json"
     }
+  },
+  "publicPreview": {
+    "version": "0.9.0",
+    "license": "MIT",
+    "authorized": true,
+    "evidence": "docs/testing/evidence/public-preview-0.9.0.json",
+    "productionApproved": false
   }
 }

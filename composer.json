@@ -1,9 +1,9 @@
 {
     "name": "stefanpilzltd/bazaraki-integration",
     "description": "Native Bazaraki listing preparation and controlled XML integration for Shopware 6",
-    "version": "1.0.0",
+    "version": "0.9.0",
     "type": "shopware-platform-plugin",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Stefan Pilz Ltd",

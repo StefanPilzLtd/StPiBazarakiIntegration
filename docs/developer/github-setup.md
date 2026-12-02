@@ -1,7 +1,9 @@
-# Private GitHub repository
+# Public GitHub repository — 0.9.0 preview
 
-The manufacturer-requested private repository `StefanPilzLtd/StPiBazarakiIntegration` was created and its private visibility and push permission were read back through the official GitHub REST API on 25 November 2026. The existing Git credential helper was used without printing or storing its credentials. Origin points to that repository. After creation, a fresh connected GitHub plugin read returned the private repository successfully with admin and push rights. The earlier 404 was resolved by creating the requested repository.
+The manufacturer authorized making `StefanPilzLtd/StPiBazarakiIntegration` public on 2 December 2026 and selected the MIT license. The preview is not a production or Shopware Store release. See the root README and public-preview report for current state.
 
-Source upload, actual Actions results and branch-policy API responses are recorded in the final completion evidence. No public visibility, paid account change or public release is authorized by this setup.
+The default branch is `main`. Repository visibility and the public release must be read back after publication. Use the existing authenticated account/tools without printing tokens. Never make another repository public or change billing/account plans.
 
-The tested code commit is `cb3604bf979a33c229a1e28e56707b3995b2d663` in private draft PR8. A private unpublished candidate release holds the exact ZIP and checksum; its uploaded SHA256 was verified. The current PR Actions run has three failed jobs with zero executed steps and the original account-billing annotation. See `docs/testing/evidence/private-delivery-2026-11-25.json` and `remote-ci-final.json`. No failed required checks were bypassed or represented as a green hosted run.
+The earlier private-delivery receipts and candidate reports are historical. The original source monitor must remain disabled; its scheduled workflow is removed. Quality CI is manual-only and is not a local completion prerequisite. No container, worker, scheduler or persistent volume should be provisioned just to publish the repository.
+
+For later updates, review source/history and release artifacts for secrets, retain the exact supported Shopware/PHP constraints, update version/license metadata and documentation, run applicable existing local checks, package and verify the checksum, and keep preview status distinct from operator/IAP/Store approval.

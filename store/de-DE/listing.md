@@ -38,7 +38,7 @@ Erstellt das Plugin ein Bazaraki-Konto? Nein. Garantiert eine fehlerfreie Prüfu
 
 ## Support und Einreichung
 
-Händlerhandbuch: docs/merchant/de-DE/guide.md. Datenschutz: docs/security/privacy.md. Änderungsverlauf: CHANGELOG.md. Support: https://stefanpilz.ltd/kontakt. Lizenz: proprietärer Entwurf zur Herstellerentscheidung. Store-Kategorie, Feldlängen, endgültige Bildmaße und Account-Anforderungen müssen im authentifizierten Herstellerkonto geprüft werden. Unabhängiges Produkt ohne behauptete Bazaraki-Partnerschaft oder Zertifizierung.
+Händlerhandbuch: docs/merchant/de-DE/guide.md. Datenschutz: docs/security/privacy.md. Änderungsverlauf: CHANGELOG.md. Support: https://stefanpilz.ltd/kontakt. Lizenz: MIT für eigenen Projektcode und eigene Dokumentation; Rechte Dritter bleiben getrennt. Store-Kategorie, Feldlängen, endgültige Bildmaße und Account-Anforderungen müssen im authentifizierten Herstellerkonto geprüft werden. Unabhängiges Produkt ohne behauptete Bazaraki-Partnerschaft oder Zertifizierung.
 
 ## Höhepunkte
 

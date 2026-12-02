@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — public preview — 2 December 2026
+
+- Publish the existing implementation for community evaluation under the MIT license.
+- Add complete English/German READMEs with installation, configuration, limitations and contact at https://stefanpilz.ltd.
+- Explain that the complete Bazaraki XML specification and real operator import/update/removal acceptance are missing; the support response did not resolve the technical questions.
+- Remove scheduled source monitoring and make quality CI manual-only.
+- Relabel the earlier unpublished 1.0.0 candidate as the public 0.9.0 preview; no downgrade path or production/Store approval is asserted. Historical entries and test results below retain their original labels.
+
 ## 1.0.0 candidate completion — 25 November 2026
 
 - Add per-feed merchant XML format editing, structure preview and hash-bound explicit confirmation, required merchant review and delivery activation.

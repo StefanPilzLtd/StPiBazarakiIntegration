@@ -6,12 +6,12 @@
     {
       "type": "application",
       "name": "StPiBazarakiIntegration",
-      "version": "1.0.0",
-      "purl": "pkg:composer/stefanpilzltd/bazaraki-integration@1.0.0",
+      "version": "0.9.0",
+      "purl": "pkg:composer/stefanpilzltd/bazaraki-integration@0.9.0",
       "licenses": [
         {
           "license": {
-            "name": "proprietary draft"
+            "id": "MIT"
           }
         }
       ]

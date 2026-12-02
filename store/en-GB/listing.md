@@ -28,7 +28,7 @@ See the matching complete merchant guide at `docs/merchant/en-GB/guide.md` for p
 
 System target: Self-hosted Shopware 6.7.16.2 / PHP 8.4; formal compatibility only after complete archive tests. Eight reviewed category profiles; no production import acceptance yet. No external Bazaraki status, lead or promotion API is claimed.
 
-External services: Bazaraki Business XML only after approval; native Shopware Account IAP. No manufacturer telemetry. Bazaraki terms, merchant eligibility and possible account/listing costs remain separate. Support: https://stefanpilz.ltd/kontakt. Privacy: `docs/security/privacy.md`. Changelog: `CHANGELOG.md`. Licence: proprietary draft awaiting manufacturer approval.
+External services: Bazaraki Business XML only after approval; native Shopware Account IAP. No manufacturer telemetry. Bazaraki terms, merchant eligibility and possible account/listing costs remain separate. Support: https://stefanpilz.ltd/kontakt. Privacy: `docs/security/privacy.md`. Changelog: `CHANGELOG.md`. License: MIT for original project code and documentation; third-party rights remain separate.
 
 Category proposal: one suitable marketplace/product-data category from the actual Store catalogue; ID not invented. Up to five keywords: Bazaraki, XML feed, Shopware Cyprus, Listing manager, Product data.
 

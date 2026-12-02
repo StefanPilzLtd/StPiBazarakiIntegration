@@ -1,4 +1,8 @@
-# Isolated development environment
+# Development with existing tools and an authorized test installation
+
+**Public preview 0.9.0.** Reuse available PHP/Node/dependencies and an existing suitable disposable Shopware 6.7.16.2 installation. Do not recreate deleted plugin test stacks, allocate persistent test volumes or duplicate Shopware installations without explicit authorization. Never substitute a merchant shop. The legacy Compose commands below are optional historical tooling, not automatic prerequisites; they create containers/storage and require a deliberate operator decision. No new containers were used for preparing this public preview.
+
+The documentation monitor is disabled and its scheduled workflow removed. Quality Actions is manual-only. Remote CI is optional and is not required for local completion or operation.
 
 The development target is exact Shopware **6.7.16.2 / PHP 8.4**. Production and Store approval are separate gates. Use only this disposable environment, never an existing merchant installation. The Basic public feed remains disabled until the complete official Bazaraki transport contract and controlled import process are implemented and approved.
 
@@ -32,7 +36,7 @@ Test targets run in the dedicated `bazaraki` database and may replace synthetic 
 - `make test-storefront`: compares disabled and enabled plugin behavior and restores activation.
 - `make test`: unit, storage, full browser sequence and storefront checks.
 
-Destructive native fixtures and the mapping/editor browser scripts receive `BAZARAKI_TEST_INSTALLATION=1` explicitly. Browser tests use a visible browser under Xvfb and random runtime-only credentials; passwords are not printed. Do not run them against real users or merchant data. The CI integration job declares the storage target and full browser sequence, and uploads their artifacts even on failure. This configuration is not evidence of a successful remote workflow; actual GitHub CI runs require an accessible private repository.
+Destructive native fixtures and the mapping/editor browser scripts receive `BAZARAKI_TEST_INSTALLATION=1` explicitly. Browser tests use a visible browser under Xvfb and random runtime-only credentials; passwords are not printed. Do not run them against real users or merchant data. The CI integration job declares the storage target and full browser sequence, and uploads their artifacts even on failure. This configuration is not evidence of a successful remote workflow; actual GitHub CI runs require separately authorized manual execution and suitable account/environment resources.
 
 `make test-live` checks prerequisites and reports missing operator or IAP access. It never publishes synthetic ads or buys licences. There is no production mock API. The synthetic XML contract belongs only to test fixtures. `make package` creates an evaluation ZIP; it does not grant production approval.
 

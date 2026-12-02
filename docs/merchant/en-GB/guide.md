@@ -1,6 +1,6 @@
 # Merchant guide
 
-**Development build 1.0.0. No production release or operator approval.** XML generation and HTTPS delivery use an explicitly confirmed per-feed merchant format. A complete default Bazaraki schema and controlled import acceptance remain unconfirmed.
+**Development build 0.9.0. No production release or operator approval.** XML generation and HTTPS delivery use an explicitly confirmed per-feed merchant format. A complete default Bazaraki schema and controlled import acceptance remain unconfirmed.
 
 ## Accounts and prerequisites
 

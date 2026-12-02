@@ -10,16 +10,16 @@ for file in required:
 if not list((root/'src/Resources/public/administration').rglob('*.js')):raise SystemExit('Administration build missing')
 out=root/'artifacts';out.mkdir(exist_ok=True)
 archive=out/f'StPiBazarakiIntegration-{meta["version"]}.zip'
-files=[*sorted((root/'src').rglob('*')),*[root/p for p in ['composer.json','README.md','CHANGELOG.md','LICENSE','THIRD-PARTY-NOTICES.md','docs/security/privacy.md']],*sorted((root/'docs/merchant').rglob('guide.md'))]
+files=[*sorted((root/'src').rglob('*')),*[root/p for p in ['composer.json','README.md','README.de.md','CHANGELOG.md','LICENSE','THIRD-PARTY-NOTICES.md','docs/security/privacy.md']],*sorted((root/'docs/merchant').rglob('guide.md')),*[root/p for p in ['docs/developer/xml-contract-profile.md','docs/developer/listing-rules.md','docs/api/capabilities.md']]]
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,9) as zip:
  for file in files:
   if not file.is_file():continue
   relative=file.relative_to(root)
   if any(p in {'node_modules','vendor','.git','.env'} for p in relative.parts):raise SystemExit('Forbidden package input: '+str(relative))
   info=zipfile.ZipInfo('StPiBazarakiIntegration/'+relative.as_posix(),date_time=(2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
-  zip.writestr(info,(root/'store/package-README.md').read_bytes() if relative.as_posix()=='README.md' else file.read_bytes())
+  zip.writestr(info,file.read_bytes())
 digest=hashlib.sha256(archive.read_bytes()).hexdigest();archive.with_suffix('.zip.sha256').write_text(digest+'  '+archive.name+'\n')
 with zipfile.ZipFile(archive) as zip:
  if zip.testzip() is not None:raise SystemExit('Archive CRC failure')
  if any('/tests/' in f or '/dev/' in f or '/.env' in f for f in zip.namelist()):raise SystemExit('Forbidden release contents')
-print(str(archive));print('SHA-256 '+digest);print('Evaluation artifact only: external XML/IAP/import/Store gates are NOT approved.')
+print(str(archive));print('SHA-256 '+digest);print('Public 0.9.0 preview artifact: operator XML/import, IAP and Store approval remain unconfirmed.')
