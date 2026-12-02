@@ -23,8 +23,9 @@
   "fullShopwareInstallationsCreated": 0,
   "gitHistorySecretScan": {
     "allAvailableRefs": true,
-    "commits": 26,
-    "findings": 0
+    "commits": 27,
+    "findings": 0,
+    "scope": "all available refs through release source commit b07349a86c25da41fc09ca76f2e9c7696c37cf91"
   },
   "artifact": {
     "name": "StPiBazarakiIntegration-0.9.0.zip",
@@ -35,12 +36,66 @@
     "versionsAndLicenseChecked": true,
     "localReadmeLinksPackaged": true
   },
-  "publicationStatus": "prepared; verify remote state after publishing",
+  "publicationStatus": "published and anonymously verified",
   "remainingOperatorLimits": [
     "complete verified XML specification missing",
     "merchant XML enablement not granted to this project",
     "no accepted real import/update/removal test",
     "no authorized platform API"
   ],
-  "contact": "https://stefanpilz.ltd"
+  "contact": "https://stefanpilz.ltd",
+  "remoteRecordsReviewed": {
+    "issuesAndPrs": 9,
+    "workflowRunsReviewed": 27,
+    "workflowLogFiles": 22,
+    "artifactArchives": 2,
+    "secretFindings": 0
+  },
+  "publication": {
+    "date": "2026-12-02",
+    "repository": "https://github.com/StefanPilzLtd/StPiBazarakiIntegration",
+    "visibility": "public",
+    "anonymousRepositoryRead": true,
+    "defaultBranch": "main",
+    "sourceCommit": "b07349a86c25da41fc09ca76f2e9c7696c37cf91",
+    "tag": "v0.9.0",
+    "release": "https://github.com/StefanPilzLtd/StPiBazarakiIntegration/releases/tag/v0.9.0",
+    "releaseId": 466331320,
+    "draft": false,
+    "prerelease": true,
+    "anonymousReadmeAndLicenseReads": {
+      "README.md": true,
+      "README.de.md": true,
+      "LICENSE": true,
+      "composer.json": true
+    },
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "assets": [
+      {
+        "name": "StPiBazarakiIntegration-0.9.0.zip",
+        "sha256": "0d05a7d84942e5391c89154a1ee1abc9c26a9c7f91f88a97b6ff181b76391fd8",
+        "bytes": 753181,
+        "anonymousDownloadVerified": true,
+        "url": "https://github.com/StefanPilzLtd/StPiBazarakiIntegration/releases/download/v0.9.0/StPiBazarakiIntegration-0.9.0.zip"
+      },
+      {
+        "name": "StPiBazarakiIntegration-0.9.0.zip.sha256",
+        "sha256": "feadc108cc66198cc02bd698c451919e6ad2e34da4e70c93efa1748345794553",
+        "bytes": 100,
+        "anonymousDownloadVerified": true,
+        "url": "https://github.com/StefanPilzLtd/StPiBazarakiIntegration/releases/download/v0.9.0/StPiBazarakiIntegration-0.9.0.zip.sha256"
+      }
+    ],
+    "monitorState": "deleted",
+    "automaticWorkflowsForPreviewCommit": 0,
+    "productionApproved": false,
+    "contact": "https://stefanpilz.ltd"
+  },
+  "publicReadmeContactBacklinkVerified": true
 }

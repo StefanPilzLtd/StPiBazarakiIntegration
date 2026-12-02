@@ -22,6 +22,12 @@ No new container, persistent test volume or complete Shopware installation was c
 
 A complete verified Bazaraki XML contract, project-specific business/XML enablement, accepted real import/update/removal and operator rights remain unconfirmed. The operator reply confirms eligible-business XML and says there is no platform/partner API; it did not supply the detailed contract or test procedure requested. A configurable merchant profile and synthetic tests cannot establish operator acceptance. Official IAP/Store and broader operational/compatibility acceptance are separate future work.
 
-## Delivery state
+## Verified public delivery
 
-The public distribution is prepared. Repository visibility, default-branch version, disabled monitor and prerelease download checks are recorded after actual remote publication. This preparation note does not by itself prove a live release.
+Repository: [StefanPilzLtd/StPiBazarakiIntegration](https://github.com/StefanPilzLtd/StPiBazarakiIntegration), visibility **public**, default branch **main**. Original-code license is detected by GitHub as **MIT**. English/German README, LICENSE and Composer metadata were fetched without authentication and matched the local files. The rendered public repository page links to https://stefanpilz.ltd.
+
+Public prerelease: [v0.9.0](https://github.com/StefanPilzLtd/StPiBazarakiIntegration/releases/tag/v0.9.0), published from commit `b07349a86c25da41fc09ca76f2e9c7696c37cf91`. ZIP and checksum were downloaded anonymously; both match the local files and server-side digests. ZIP: **104 files**, **753,181 bytes**, SHA-256 `0d05a7d84942e5391c89154a1ee1abc9c26a9c7f91f88a97b6ff181b76391fd8`. It remains explicitly marked as a preview.
+
+The original monitor's GitHub state is now **deleted** because its workflow file was removed. It has not been reactivated. Quality workflow has manual dispatch only; no automatic workflow was created for the release source commit. The previous unpublished 1.0.0 candidate is not the public release.
+
+Pre-publication secret review covered all 27 available-ref commits through the release source, current Git-visible files, nine issue/PR records and associated comments, 27 workflow runs/22 log files and two artifact archives. No secret findings were returned. No full private correspondence archive, confirmation token or authenticated download link is added to the public delivery record.

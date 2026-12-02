@@ -1,3 +1,5 @@
+> Aktualisierung 2. Dezember 2026: Die aktuelle autorisierte Lieferung ist die [öffentliche MIT-Vorabversion 0.9.0](public-preview-0.9.0.md). Repository, README/Lizenz und Release-Downloads sind öffentlich geprüft. Frühere private Lieferung, Versionslabel 1.0.0 und vollständige Laufzeitmetriken in der folgenden ursprünglichen Checkliste sind historische Nachweise. Der Monitoring-Workflow ist auf Herstellerwunsch entfernt. Remote-CI ist optional und keine Voraussetzung für lokale Fertigstellung oder Betrieb. Produktions-/Betreiber-/IAP-/Storefreigaben bleiben getrennt offen.
+
 # Auftrags- und Freigabecheckliste
 
 Stand: 25.11.2026. Der Auftrag ist **nicht vollständig abgeschlossen** und die Definition of Done ist nicht erfüllt. Diese Matrix bewahrt auch interne offene Arbeiten; sie erklärt nicht alles pauschal zum externen Blocker. Konkrete Messwerte und finale Laufzustände stehen im [Abschlussbericht](release-report-1.0.0.md).

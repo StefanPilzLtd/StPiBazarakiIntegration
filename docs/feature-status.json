@@ -173,10 +173,10 @@
       "feature": "Öffentliches GitHub / optionale CI",
       "statuses": [
         "implementiert",
-        "aufgrund fehlender Berechtigungen blockiert"
+        "lokal getestet"
       ],
       "evidence": "docs/public-preview-0.9.0.md",
-      "scope": "Öffentliche MIT-Vorabversion 0.9.0 vom Hersteller beauftragt. Remote-Veröffentlichung wird separat verifiziert. Qualitäts-CI nur manuell; Remote-CI ist keine Voraussetzung für lokale Nutzung oder Betrieb."
+      "scope": "Öffentliches Repository und MIT-Vorabversion 0.9.0 veröffentlicht; README/Lizenz/ZIP/Prüfsumme anonym erreichbar und geprüft. Qualitäts-CI nur manuell; Remote-CI ist keine Voraussetzung für lokale Nutzung oder Betrieb."
     },
     {
       "feature": "Store-/Marketing-/IAP-Texte",
@@ -408,6 +408,10 @@
     "license": "MIT",
     "authorized": true,
     "evidence": "docs/testing/evidence/public-preview-0.9.0.json",
-    "productionApproved": false
+    "productionApproved": false,
+    "published": true,
+    "repository": "https://github.com/StefanPilzLtd/StPiBazarakiIntegration",
+    "release": "https://github.com/StefanPilzLtd/StPiBazarakiIntegration/releases/tag/v0.9.0",
+    "anonymousAccessVerified": true
   }
 }
