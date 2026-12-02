@@ -88,9 +88,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: {name: quality-evidence, path: coverage-input/unit}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: {name: integration-evidence, path: coverage-input/integration}
       - run: mkdir -p artifacts
       - run: python3 scripts/check-coverage.py coverage-input/unit/coverage.xml --integration coverage-input/integration/integration-line-coverage.json --integration coverage-input/integration/storage-line-coverage.json --integration coverage-input/integration/queue-line-coverage.json --integration coverage-input/integration/variants-line-coverage.json --integration coverage-input/integration/merchant-feed-line-coverage.json > artifacts/business-coverage.json
