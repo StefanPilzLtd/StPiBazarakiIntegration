@@ -126,7 +126,7 @@ The scheduled documentation monitor is disabled and its scheduled workflow is re
 
 Useful contributions include an operator-accepted complete feed example, documented update/removal behavior, additional carefully sourced category mappings, further native compatibility/locale/media/worker tests and fixes with reproducible cases. Keep synthetic examples clearly marked. Preserve backend ACL/IAP checks and last-valid-feed safeguards. Do not add guessed official fields, scraping or hidden portal endpoints.
 
-Open an [issue](https://github.com/StefanPilzLtd/StPiBazarakiIntegration/issues) for a reproducible technical problem or propose a pull request. Include versions, sanitized error codes and whether a result was local, synthetic or operator-confirmed. For questions, an accepted XML example, commercial assistance or private information, contact **[Stefan Pilz Ltd — stefanpilz.ltd](https://stefanpilz.ltd)**. Support is by enquiry; no response time, certification or publication guarantee is promised.
+Open an [issue](https://github.com/StefanPilzLtd/StPiBazarakiIntegration/issues) for a reproducible technical problem or propose a pull request. Include versions, sanitized error codes and whether a result was local, synthetic or operator-confirmed. For questions, an accepted XML example, commercial assistance or private information, contact **[Stefan Pilz Ltd — stefanpilz.ltd](https://stefanpilz.ltd)**. Support is by enquiry; no response time, certification or publication guarantee is promised. For related Shopware 6 development and integration services, see the [English services overview](https://stefanpilz.ltd/en/).
 
 ## License and names
 
